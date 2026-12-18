@@ -16,7 +16,11 @@ Lizenzen dieses Repositorys
    latex/qr-github-unger-robotics.svg (Logo und QR-Code von Jan Unger).
    Wer die Vorlage für eigene Notizen nutzt, ersetzt sie (siehe README.md).
 
-4. Schriften in latex/fonts/: eigene Lizenzen, siehe latex/fonts/LICENSES/.
+4. Schriften in latex/fonts/: Schriften Dritter, jeweils mit Lizenztext daneben:
+   JetBrains Mono und Oswald – SIL Open Font License 1.1 (OFL-JetBrainsMono.txt,
+   OFL-Oswald.txt), DejaVu Sans/Serif – Bitstream-Vera-/Arev-Lizenz
+   (LICENSE-DejaVu.txt), TeX Gyre Pagella – GUST Font License
+   (GUST-FONT-LICENSE-TeXGyre.txt).
 
 5. Zitate und Abbildungsangaben aus fremden Werken in den Notizen bleiben
    Eigentum ihrer Urheber und sind mit Quelle belegt.

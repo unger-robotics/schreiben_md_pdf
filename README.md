@@ -128,4 +128,4 @@ Werkzeuge zum Prüfen, nicht im Build:
 
 ## Lizenz
 
-Code (Makefile, Lua-Filter, Python-Helfer, Style, Skripte) unter MIT, Notizen und Grafiken unter CC BY 4.0. Logo und QR-Code sind ausgenommen, die Schriften in `latex/fonts/` haben eigene Lizenzen (`latex/fonts/LICENSES/`). Einzelheiten in `LICENSE`.
+Code (Makefile, Lua-Filter, Python-Helfer, Style, Skripte) unter MIT, Notizen und Grafiken unter CC BY 4.0. Logo und QR-Code sind ausgenommen, die Schriften in `latex/fonts/` haben eigene Lizenzen, die Texte liegen daneben. Einzelheiten in `LICENSE`.
