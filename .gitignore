@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Anweisungen für Claude Code, nur lokal
+/CLAUDE.md
+
+# Von make erzeugt: Notiz-PDFs in docs/ und docs/<ordner>/, SVG-PDFs in images/
+# und images/<ordner>/
+/*.pdf
+docs/*.pdf
+docs/*/*.pdf
+images/*.pdf
+images/*/*.pdf
+
+# Bild-Backups von scripts/optimize_project_images.sh und scripts/optimize_pngs.sh
+images/originals_backup/
+
+# LaTeX-Hilfsdateien
+*.aux
+*.log
+*.out
+*.toc
