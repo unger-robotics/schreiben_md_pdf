@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto" role="img" aria-labelledby="t d">
+<title id="t">Lernweg Buch</title>
+<desc id="d">Zehn Lernwege zu einem Fachbuch in vier Gruppen: einmal je Buch die Orientierung; je Lernblock Stichworte, Erklären, Lernnotiz und Exzerpt; fürs ganze Buch Lernkarten und Lernwerkstatt; bei Anlass Laborbericht, Vortrag und Referat. Darunter die Aufrufe mit ihrer Wirkung und was von Lernweg zu Lernweg weitergereicht wird.</desc>
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" fill="#FFFFFF"/>
+<text x="30.0" y="50.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="30" font-weight="700" fill="#0B131E" letter-spacing="0.6">Lernweg Buch</text>
+<text x="278.2" y="50.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="17.5" fill="#1A2430">Jeder Lernweg übernimmt Leitfrage, roten Faden und Begriffsnetz vom vorigen.</text>
+<line x1="30.0" y1="66.0" x2="1570.0" y2="66.0" stroke="#C9D5E2" stroke-width="1.0"/>
+<rect x="30.0" y="64.5" width="178.1" height="3.0" fill="#007A99"/>
+<text x="32.0" y="91.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="11" font-weight="700" fill="#007A99" letter-spacing="1.3">EINMAL JE BUCH</text>
+<rect x="30.0" y="99.0" width="146.8" height="146.0" rx="10" fill="#F2F6FA" stroke="#C9D5E2" stroke-width="1.0"/>
+<text x="206.8" y="91.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="11" font-weight="700" fill="#0B8A3E" letter-spacing="1.3">JE LERNBLOCK WIEDERHOLEN</text>
+<rect x="204.8" y="99.0" width="581.2" height="146.0" rx="10" fill="#F2F6FA" stroke="#C9D5E2" stroke-width="1.0"/>
+<text x="816.0" y="91.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="11" font-weight="700" fill="#5B4FC4" letter-spacing="1.3">FÜRS GANZE BUCH</text>
+<rect x="814.0" y="99.0" width="291.6" height="146.0" rx="10" fill="#F2F6FA" stroke="#C9D5E2" stroke-width="1.0"/>
+<text x="1135.6" y="91.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="11" font-weight="700" fill="#C25E0F" letter-spacing="1.3">BEI ANLASS, FÜR ANDERE</text>
+<rect x="1133.6" y="99.0" width="436.4" height="146.0" rx="10" fill="#F2F6FA" stroke="#C9D5E2" stroke-width="1.0"/>
+<line x1="170.8" y1="189.5" x2="203.8" y2="189.5" stroke="#5C6E82" stroke-width="1.6"/>
+<polygon points="210.8,189.5 201.8,185.0 201.8,194.0" fill="#5C6E82"/>
+<line x1="345.6" y1="189.5" x2="348.6" y2="189.5" stroke="#5C6E82" stroke-width="1.6"/>
+<polygon points="355.6,189.5 346.6,185.0 346.6,194.0" fill="#5C6E82"/>
+<line x1="490.4" y1="189.5" x2="493.4" y2="189.5" stroke="#5C6E82" stroke-width="1.6"/>
+<polygon points="500.4,189.5 491.4,185.0 491.4,194.0" fill="#5C6E82"/>
+<line x1="635.2" y1="189.5" x2="638.2" y2="189.5" stroke="#5C6E82" stroke-width="1.6"/>
+<polygon points="645.2,189.5 636.2,185.0 636.2,194.0" fill="#5C6E82"/>
+<line x1="780.0" y1="189.5" x2="813.0" y2="189.5" stroke="#5C6E82" stroke-width="1.6"/>
+<polygon points="820.0,189.5 811.0,185.0 811.0,194.0" fill="#5C6E82"/>
+<line x1="954.8" y1="189.5" x2="957.8" y2="189.5" stroke="#5C6E82" stroke-width="1.6"/>
+<polygon points="964.8,189.5 955.8,185.0 955.8,194.0" fill="#5C6E82"/>
+<path d="M 712.6,143.0 V 128.0 Q 712.6,121.0 705.6,121.0 H 285.2 Q 278.2,121.0 278.2,128.0 V 135.0" fill="none" stroke="#0B8A3E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="278.2,143.0 273.7,134.0 282.7,134.0" fill="#0B8A3E"/>
+<text x="495.4" y="125.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-style="italic" fill="#0B8A3E" text-anchor="middle" stroke="#F2F6FA" stroke-width="7" paint-order="stroke" stroke-linejoin="round">nächster Lernblock</text>
+<rect x="40.0" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#007A99" stroke-width="1.4"/>
+<path d="M 40.0,174.0 V 154.0 Q 40.0,146.0 48.0,146.0 H 158.8 Q 166.8,146.0 166.8,154.0 V 174.0 Z" fill="#007A99"/>
+<text x="103.4" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">1 Orientierung</text>
+<text x="103.4" y="192.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Überblick,</text>
+<text x="103.4" y="207.8" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Lernblöcke,</text>
+<text x="103.4" y="223.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Leitfragen</text>
+<rect x="214.8" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#0B8A3E" stroke-width="1.4"/>
+<path d="M 214.8,174.0 V 154.0 Q 214.8,146.0 222.8,146.0 H 333.6 Q 341.6,146.0 341.6,154.0 V 174.0 Z" fill="#0B8A3E"/>
+<text x="278.2" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">2 Stichworte</text>
+<text x="278.2" y="200.1" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Begriffe und</text>
+<text x="278.2" y="215.6" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Begriffsnetz</text>
+<rect x="359.6" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#0B8A3E" stroke-width="1.4"/>
+<path d="M 359.6,174.0 V 154.0 Q 359.6,146.0 367.6,146.0 H 478.4 Q 486.4,146.0 486.4,154.0 V 174.0 Z" fill="#0B8A3E"/>
+<text x="423.0" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">3 Erklären</text>
+<text x="423.0" y="200.1" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Grundlagen, dann</text>
+<text x="423.0" y="215.6" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Schlüsselthemen</text>
+<rect x="504.4" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#0B8A3E" stroke-width="1.4"/>
+<path d="M 504.4,174.0 V 154.0 Q 504.4,146.0 512.4,146.0 H 623.2 Q 631.2,146.0 631.2,154.0 V 174.0 Z" fill="#0B8A3E"/>
+<text x="567.8" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">4 Lernnotiz</text>
+<text x="567.8" y="200.1" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Selbst erarbeiten</text>
+<text x="567.8" y="215.6" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">und abrufen</text>
+<rect x="649.2" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#0B8A3E" stroke-width="1.4"/>
+<path d="M 649.2,174.0 V 154.0 Q 649.2,146.0 657.2,146.0 H 768.0 Q 776.0,146.0 776.0,154.0 V 174.0 Z" fill="#0B8A3E"/>
+<text x="712.6" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">5 Exzerpt</text>
+<text x="712.6" y="200.1" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Wiedereinstieg</text>
+<text x="712.6" y="215.6" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">in Minuten</text>
+<rect x="824.0" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#5B4FC4" stroke-width="1.4"/>
+<path d="M 824.0,174.0 V 154.0 Q 824.0,146.0 832.0,146.0 H 942.8 Q 950.8,146.0 950.8,154.0 V 174.0 Z" fill="#5B4FC4"/>
+<text x="887.4" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">6 Lernkarten</text>
+<text x="887.4" y="200.1" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Behalten durch</text>
+<text x="887.4" y="215.6" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Abrufen</text>
+<rect x="968.8" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#5B4FC4" stroke-width="1.4"/>
+<path d="M 968.8,174.0 V 154.0 Q 968.8,146.0 976.8,146.0 H 1087.6 Q 1095.6,146.0 1095.6,154.0 V 174.0 Z" fill="#5B4FC4"/>
+<text x="1032.2" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">7 Lernwerkstatt</text>
+<text x="1032.2" y="192.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Rechnen,</text>
+<text x="1032.2" y="207.8" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">zeichnen,</text>
+<text x="1032.2" y="223.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">frei erklären</text>
+<rect x="1143.6" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#C25E0F" stroke-width="1.4"/>
+<path d="M 1143.6,174.0 V 154.0 Q 1143.6,146.0 1151.6,146.0 H 1262.4 Q 1270.4,146.0 1270.4,154.0 V 174.0 Z" fill="#C25E0F"/>
+<text x="1207.0" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">8 Laborbericht</text>
+<text x="1207.0" y="200.1" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Erwartung an</text>
+<text x="1207.0" y="215.6" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Messung prüfen</text>
+<rect x="1288.4" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#C25E0F" stroke-width="1.4"/>
+<path d="M 1288.4,174.0 V 154.0 Q 1288.4,146.0 1296.4,146.0 H 1407.2 Q 1415.2,146.0 1415.2,154.0 V 174.0 Z" fill="#C25E0F"/>
+<text x="1351.8" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">9 Vortrag</text>
+<text x="1351.8" y="200.1" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Eigenes Projekt</text>
+<text x="1351.8" y="215.6" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">vertreten</text>
+<rect x="1433.2" y="146.0" width="126.8" height="87.0" rx="8" fill="#FFFFFF" stroke="#C25E0F" stroke-width="1.4"/>
+<path d="M 1433.2,174.0 V 154.0 Q 1433.2,146.0 1441.2,146.0 H 1552.0 Q 1560.0,146.0 1560.0,154.0 V 174.0 Z" fill="#C25E0F"/>
+<text x="1496.6" y="165.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">10 Referat</text>
+<text x="1496.6" y="200.1" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">Stoff für andere</text>
+<text x="1496.6" y="215.6" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="12.5" fill="#1A2430" text-anchor="middle">aufbereiten</text>
+<text x="46.0" y="288.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="11.5" font-weight="700" fill="#5C6E82" letter-spacing="1.3">LERNWEG</text>
+<text x="224.0" y="288.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="11.5" font-weight="700" fill="#5C6E82" letter-spacing="1.3">AUFRUF</text>
+<text x="660.0" y="288.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="11.5" font-weight="700" fill="#5C6E82" letter-spacing="1.3">WAS ES MACHT</text>
+<line x1="30.0" y1="298.0" x2="1048.0" y2="298.0" stroke="#1A2430" stroke-width="1.4"/>
+<rect x="30.0" y="298.0" width="5.0" height="36.0" fill="#007A99"/>
+<rect x="46.0" y="305.0" width="26.0" height="22.0" rx="5" fill="#007A99"/>
+<text x="59.0" y="320.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="82.0" y="321.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Orientierung</text>
+<text x="224.0" y="320.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-orientierung<tspan fill="#5C6E82"> &lt;buch&gt;</tspan></text>
+<text x="660.0" y="320.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Überblick, Lernblöcke und Lernplan fürs ganze Buch</text>
+<line x1="30.0" y1="334.0" x2="1048.0" y2="334.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="334.0" width="1018.0" height="36.0" fill="#EDF4F6"/>
+<rect x="30.0" y="334.0" width="5.0" height="36.0" fill="#0B8A3E"/>
+<rect x="46.0" y="341.0" width="26.0" height="22.0" rx="5" fill="#0B8A3E"/>
+<text x="59.0" y="356.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="82.0" y="357.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Stichworte</text>
+<text x="224.0" y="356.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-stichworte<tspan fill="#5C6E82"> &lt;buch&gt; &lt;kap&gt;</tspan></text>
+<text x="660.0" y="356.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Begriffe und Begriffsnetz des Lernblocks</text>
+<line x1="30.0" y1="370.0" x2="1048.0" y2="370.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="370.0" width="5.0" height="72.0" fill="#0B8A3E"/>
+<rect x="46.0" y="395.0" width="26.0" height="22.0" rx="5" fill="#0B8A3E"/>
+<text x="59.0" y="410.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="82.0" y="411.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Erklären</text>
+<text x="224.0" y="392.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-erklaeren grundlage<tspan fill="#5C6E82"> &lt;buch&gt; G&lt;n&gt;</tspan></text>
+<text x="660.0" y="392.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">erklärt eine Grundlage, die das Buch voraussetzt</text>
+<line x1="212.0" y1="406.0" x2="1048.0" y2="406.0" stroke="#C9D5E2" stroke-width="0.7"/>
+<text x="224.0" y="428.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-erklaeren<tspan fill="#5C6E82"> &lt;buch&gt; &lt;kap&gt; &lt;abschnitt&gt;</tspan></text>
+<text x="660.0" y="428.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">erklärt ein Schlüsselthema mit Grafiken</text>
+<line x1="30.0" y1="442.0" x2="1048.0" y2="442.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="442.0" width="1018.0" height="36.0" fill="#EDF4F6"/>
+<rect x="30.0" y="442.0" width="5.0" height="36.0" fill="#0B8A3E"/>
+<rect x="46.0" y="449.0" width="26.0" height="22.0" rx="5" fill="#0B8A3E"/>
+<text x="59.0" y="464.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="82.0" y="465.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Lernnotiz</text>
+<text x="224.0" y="464.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-lernnotiz<tspan fill="#5C6E82"> &lt;buch&gt; &lt;kap&gt;</tspan></text>
+<text x="660.0" y="464.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Arbeitsblatt zum Erarbeiten des Lernblocks</text>
+<line x1="30.0" y1="478.0" x2="1048.0" y2="478.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="478.0" width="5.0" height="36.0" fill="#0B8A3E"/>
+<rect x="46.0" y="485.0" width="26.0" height="22.0" rx="5" fill="#0B8A3E"/>
+<text x="59.0" y="500.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="82.0" y="501.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Exzerpt</text>
+<text x="224.0" y="500.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-exzerpt<tspan fill="#5C6E82"> &lt;buch&gt; &lt;kap&gt;</tspan></text>
+<text x="660.0" y="500.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Merkzettel mit Selbsttest</text>
+<line x1="30.0" y1="514.0" x2="1048.0" y2="514.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="514.0" width="1018.0" height="36.0" fill="#EDF4F6"/>
+<rect x="30.0" y="514.0" width="5.0" height="36.0" fill="#5B4FC4"/>
+<rect x="46.0" y="521.0" width="26.0" height="22.0" rx="5" fill="#5B4FC4"/>
+<text x="59.0" y="536.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="82.0" y="537.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Lernkarten</text>
+<text x="224.0" y="536.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-lernkarten<tspan fill="#5C6E82"> &lt;buch&gt;</tspan></text>
+<text x="660.0" y="536.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Karten zum Abrufen fürs ganze Buch</text>
+<line x1="30.0" y1="550.0" x2="1048.0" y2="550.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="550.0" width="5.0" height="36.0" fill="#5B4FC4"/>
+<rect x="46.0" y="557.0" width="26.0" height="22.0" rx="5" fill="#5B4FC4"/>
+<text x="59.0" y="572.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="82.0" y="573.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Lernwerkstatt</text>
+<text x="224.0" y="572.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-lernwerkstatt<tspan fill="#5C6E82"> &lt;buch&gt;</tspan></text>
+<text x="660.0" y="572.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">fünf Stationen: rechnen, zeichnen, erklären</text>
+<line x1="30.0" y1="586.0" x2="1048.0" y2="586.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="586.0" width="1018.0" height="36.0" fill="#EDF4F6"/>
+<rect x="30.0" y="586.0" width="5.0" height="36.0" fill="#C25E0F"/>
+<rect x="46.0" y="593.0" width="26.0" height="22.0" rx="5" fill="#C25E0F"/>
+<text x="59.0" y="608.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="82.0" y="609.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Laborbericht</text>
+<text x="224.0" y="608.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-laborbericht<tspan fill="#5C6E82"> &lt;projekt&gt; &lt;versuch&gt;</tspan></text>
+<text x="660.0" y="608.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Messprotokoll, nach der Messung der Bericht</text>
+<line x1="30.0" y1="622.0" x2="1048.0" y2="622.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="622.0" width="5.0" height="36.0" fill="#C25E0F"/>
+<rect x="46.0" y="629.0" width="26.0" height="22.0" rx="5" fill="#C25E0F"/>
+<text x="59.0" y="644.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="82.0" y="645.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Vortrag</text>
+<text x="224.0" y="644.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-vortrag<tspan fill="#5C6E82"> &lt;projekt&gt; [&lt;minuten&gt;]</tspan></text>
+<text x="660.0" y="644.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Folienplan und Sprechnotizen zum Projekt</text>
+<line x1="30.0" y1="658.0" x2="1048.0" y2="658.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="658.0" width="1018.0" height="72.0" fill="#EDF4F6"/>
+<rect x="30.0" y="658.0" width="5.0" height="72.0" fill="#C25E0F"/>
+<rect x="46.0" y="683.0" width="26.0" height="22.0" rx="5" fill="#C25E0F"/>
+<text x="59.0" y="698.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+<text x="82.0" y="699.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Referat</text>
+<text x="224.0" y="680.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-referat<tspan fill="#5C6E82"> &lt;buch&gt; &lt;kap&gt; [&lt;minuten&gt;]</tspan></text>
+<text x="660.0" y="680.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Text für 15 Minuten, für Zuhörende ohne Buch</text>
+<line x1="212.0" y1="694.0" x2="1048.0" y2="694.0" stroke="#C9D5E2" stroke-width="0.7"/>
+<text x="224.0" y="716.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-referat<tspan fill="#5C6E82"> „Thema“ &lt;buch&gt; &lt;kap&gt;, &lt;buch&gt; &lt;kap&gt;</tspan></text>
+<text x="660.0" y="716.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">ein Thema über mehrere Kapitel oder Bücher</text>
+<line x1="30.0" y1="730.0" x2="1048.0" y2="730.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<line x1="30.0" y1="730.0" x2="1048.0" y2="730.0" stroke="#5C6E82" stroke-width="1.0"/>
+<text x="46.0" y="745.3" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="10.5" font-weight="700" fill="#5C6E82" letter-spacing="1.3">BEGLEITEND, BEI BEDARF</text>
+<line x1="220.5" y1="741.5" x2="1036.0" y2="741.5" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="752.0" width="5.0" height="36.0" fill="#5C6E82"/>
+<rect x="46.0" y="759.0" width="26.0" height="22.0" rx="5" fill="#FFFFFF" stroke="#5C6E82" stroke-width="1.3"/>
+<line x1="53.5" y1="770.0" x2="64.5" y2="770.0" stroke="#5C6E82" stroke-width="1.8"/>
+<line x1="59.0" y1="764.5" x2="59.0" y2="775.5" stroke="#5C6E82" stroke-width="1.8"/>
+<text x="82.0" y="775.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Lernpartner</text>
+<text x="224.0" y="774.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch-lernpartner<tspan fill="#5C6E82"> &lt;modus&gt; …</tspan></text>
+<text x="660.0" y="774.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">prüft Vorwissen, klärt Hänger, fragt ab, rechnet mit</text>
+<line x1="30.0" y1="788.0" x2="1048.0" y2="788.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="788.0" width="1018.0" height="36.0" fill="#EDF4F6"/>
+<rect x="30.0" y="788.0" width="5.0" height="36.0" fill="#5C6E82"/>
+<rect x="46.0" y="795.0" width="26.0" height="22.0" rx="5" fill="#FFFFFF" stroke="#5C6E82" stroke-width="1.3"/>
+<line x1="53.5" y1="806.0" x2="64.5" y2="806.0" stroke="#5C6E82" stroke-width="1.8"/>
+<line x1="59.0" y1="800.5" x2="59.0" y2="811.5" stroke="#5C6E82" stroke-width="1.8"/>
+<text x="82.0" y="811.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Frage</text>
+<text x="224.0" y="810.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch frage<tspan fill="#5C6E82"> &lt;frage&gt;</tspan></text>
+<text x="660.0" y="810.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Antwort im Chat mit Buchquelle</text>
+<line x1="30.0" y1="824.0" x2="1048.0" y2="824.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<rect x="30.0" y="824.0" width="5.0" height="36.0" fill="#5C6E82"/>
+<rect x="46.0" y="831.0" width="26.0" height="22.0" rx="5" fill="#FFFFFF" stroke="#5C6E82" stroke-width="1.3"/>
+<line x1="53.5" y1="842.0" x2="64.5" y2="842.0" stroke="#5C6E82" stroke-width="1.8"/>
+<line x1="59.0" y1="836.5" x2="59.0" y2="847.5" stroke="#5C6E82" stroke-width="1.8"/>
+<text x="82.0" y="847.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15.5" font-weight="700" fill="#0B131E" letter-spacing="0.2">Formel</text>
+<text x="224.0" y="846.4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#0B131E" xml:space="preserve">/fachbuch formel<tspan fill="#5C6E82"> &lt;buch&gt; &lt;gleichung&gt;</tspan></text>
+<text x="660.0" y="846.9" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" fill="#1A2430">Formel-Notiz mit Idee und Beispielrechnung</text>
+<line x1="30.0" y1="860.0" x2="1048.0" y2="860.0" stroke="#C9D5E2" stroke-width="0.8"/>
+<line x1="30.0" y1="860.0" x2="1048.0" y2="860.0" stroke="#5C6E82" stroke-width="1.0"/>
+<rect x="1074.0" y="270.0" width="496.0" height="590.0" rx="10" fill="#F2F6FA" stroke="#C9D5E2" stroke-width="1.0"/>
+<text x="1094.0" y="303.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="15" font-weight="700" fill="#0B131E" letter-spacing="1.5">WAS WEITERGEREICHT WIRD</text>
+<text x="1094.0" y="325.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14.5" font-style="italic" fill="#5C6E82">übernehmen statt neu erfinden</text>
+<rect x="1092.0" y="344.0" width="460.0" height="114.0" rx="8" fill="#FFFFFF" stroke="#007A99" stroke-width="1.4"/>
+<path d="M 1156.0,344.0 H 1100.0 Q 1092.0,344.0 1092.0,352.0 V 450.0 Q 1092.0,458.0 1100.0,458.0 H 1156.0 Z" fill="#007A99"/>
+<text x="1124.0" y="382.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.6">AUS</text>
+<text x="1124.0" y="421.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="1174.0" y="370.8" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="10.5" font-weight="700" fill="#007A99" letter-spacing="1.4">ORIENTIERUNG</text>
+<text x="1174.0" y="395.2" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="16" font-weight="700" fill="#1A2430">Lernblöcke,</text>
+<text x="1174.0" y="415.8" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="16" font-weight="700" fill="#1A2430">Leitfragen der Schlüsselthemen,</text>
+<text x="1174.0" y="436.2" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="16" font-weight="700" fill="#1A2430">roter Faden des Buchs</text>
+<rect x="1092.0" y="472.0" width="460.0" height="114.0" rx="8" fill="#FFFFFF" stroke="#0B8A3E" stroke-width="1.4"/>
+<path d="M 1156.0,472.0 H 1100.0 Q 1092.0,472.0 1092.0,480.0 V 578.0 Q 1092.0,586.0 1100.0,586.0 H 1156.0 Z" fill="#0B8A3E"/>
+<text x="1124.0" y="510.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.6">AUS</text>
+<text x="1124.0" y="549.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="1174.0" y="519.2" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="10.5" font-weight="700" fill="#0B8A3E" letter-spacing="1.4">STICHWORTE</text>
+<text x="1174.0" y="543.8" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="16" font-weight="700" fill="#1A2430">Begriffe und Begriffsnetz</text>
+<rect x="1092.0" y="600.0" width="460.0" height="114.0" rx="8" fill="#FFFFFF" stroke="#0B8A3E" stroke-width="1.4"/>
+<path d="M 1156.0,600.0 H 1100.0 Q 1092.0,600.0 1092.0,608.0 V 706.0 Q 1092.0,714.0 1100.0,714.0 H 1156.0 Z" fill="#0B8A3E"/>
+<text x="1124.0" y="638.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.6">AUS</text>
+<text x="1124.0" y="677.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="1174.0" y="637.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="10.5" font-weight="700" fill="#0B8A3E" letter-spacing="1.4">LERNNOTIZ</text>
+<text x="1174.0" y="661.5" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="16" font-weight="700" fill="#1A2430">Leitfrage und roter Faden</text>
+<text x="1174.0" y="682.0" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="16" font-weight="700" fill="#1A2430">des Lernblocks</text>
+<rect x="1092.0" y="728.0" width="460.0" height="114.0" rx="8" fill="#FFFFFF" stroke="#0B131E" stroke-width="1.4"/>
+<path d="M 1156.0,728.0 H 1100.0 Q 1092.0,728.0 1092.0,736.0 V 834.0 Q 1092.0,842.0 1100.0,842.0 H 1156.0 Z" fill="#0B131E"/>
+<path d="M 1111.0,786.0 L 1120.0,795.0 L 1138.0,775.0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1174.0" y="765.8" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="10.5" font-weight="700" fill="#0B131E" letter-spacing="1.4">PROBE</text>
+<text x="1174.0" y="790.2" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="16" font-weight="700" fill="#1A2430">Ohne Buch verständlich</text>
+<text x="1174.0" y="811.2" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif" font-size="14" fill="#5C6E82">Probe vor jedem nächsten Lernweg</text>
+</svg>
