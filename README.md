@@ -12,7 +12,7 @@ Obsidian-Markdown aus `docs/` und seinen Themenordnern (`docs/<ordner>/`) wird m
 | `latex/` | Style, Lua-Filter, Python-Helfer, Schriften, Logo und QR-Code |
 | `scripts/` | Bildskripte außerhalb des Builds |
 
-`latex/` und `Makefile` stammen aus den Projekten `rc-servo-roboterarm` und `logo3`; Änderungen an Style oder Filter dort abgleichen.
+Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit den Repositorys [logo](https://github.com/unger-robotics/logo) und [roboterarm](https://github.com/unger-robotics/roboterarm), abgeglichen am 19.12.2026 (zuletzt `querformat.lua` und `feinsatz.lua` aus roboterarm). Eine Änderung daran zuerst hier an `docs/testnotiz.md` prüfen (`make -B docs/testnotiz.pdf`, PDF ansehen), dann in beide Projekte übernehmen. Je Projekt verschieden sind `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile`.
 
 ## Schreibregeln für Notizen, die der Build verlangt
 
@@ -23,7 +23,7 @@ Obsidian-Markdown aus `docs/` und seinen Themenordnern (`docs/<ordner>/`) wird m
 - Messwerte als `\qty{12}{\volt}`, Bereiche als `\qtyrange{0,5}{1}{\volt}`, Einheiten allein als `\unit{\ohm}`. Eigene Einheiten (`\oszidiv`, `\amperehour`, `\baud` …) sind im Style deklariert; nicht `\div` für Oszi-„Div“ verwenden.
 - Inline-Mathe darf `$…$` oder `\(…\)` sein.
 - Tiefgestellte Ziffern als `$\mathrm{C_3H_2F_4}$`, nicht als Unicode `₃`. Griechisch außerhalb von `\mathrm`: `\mathrm{k}\Omega` (§11).
-- SVG-Grafiken als eigener Absatz mit Alt-Text: `![Bildunterschrift](images/<ordner>/datei.svg){width=100%}` (oder `{.quer}`) gibt eine Querformatseite, `{width=70%}` (unter 100 %, oder cm/mm/in/pt) setzt die Grafik skaliert in den Text, `{.hoch}` in voller Breite. Breite Tabellen kommen in einen Block `::: quer … :::`. Die SVG selbst nur mit `viewBox`, ohne feste `width`/`height`. Nie `![[images/datei.svg]]` (§10).
+- SVG-Grafiken als eigener Absatz mit Alt-Text: `![Bildunterschrift](images/<ordner>/datei.svg){width=100%}` (oder `{.quer}`) gibt eine Querformatseite, `{width=70%}` (unter 100 %, oder cm/mm/in/pt) setzt die Grafik skaliert in den Text, `{.hoch}` in voller Breite. Breite Tabellen kommen in einen Block `::: quer … :::`, Tabellen mit sehr vielen Spalten in `::: {.quer .eng} … :::` (engerer Spaltenabstand). Die SVG selbst nur mit `viewBox`, ohne feste `width`/`height`. Nie `![[images/datei.svg]]` (§10).
 - Ein Einleitungssatz direkt vor Codeblock, Tabelle, Grafik, Zitat oder Callout endet auf „:“. Nur dann hält der Build ihn samt Überschrift mit dem Block zusammen (§14, §16, §19).
 - Lösungen in `<details><summary>Lösung</summary> … </details>`; das Kurzlabel des Sprungknopfs kommt aus der letzten Überschrift `Aufgabe <Kennung>` (§12).
 - Fehlt ein Zeichen in der Schrift, eine `\newunicodechar`-Zeile im Glyphen-Fallback-Block des Styles ergänzen (§2).
