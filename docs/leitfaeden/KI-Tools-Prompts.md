@@ -14,6 +14,37 @@ datum: 2026-12-05
 - Markdown-Datei mit YAML-Metadaten
 - strukturierte Liste
 
+
+
+KiCad-10-Projekt einschließlich Bibliotheken
+
+- Schaltpläne in KiCad, DIN A3, PDF und SVG
+- gerouteten Leiterplattenlayouts
+- Leiterplattenlayouts mit Ober- und Unterseite
+- Bemaßte Leiterplattenzeichnungen DIN A4 im Maßstab 1:1
+- Stücklisten und Anschlussverzeichnisse
+- Normenübersicht und verlinkte Datenblätter
+- Prüfberichte und Hinweise zur Inbetriebnahme
+
+| Norm                     | Umsetzung                                      |
+|--------------------------|------------------------------------------------|
+| DIN EN 61082-1           | Stromlauf- und Verbindungspläne                |
+| IEC 60617                | Schaltzeichen                                  |
+| DIN EN IEC 81346         | Betriebsmittelkennzeichnung                    |
+| DIN EN 61666             | Anschlusskennzeichnung                         |
+| DIN EN ISO 7200 und 5457 | Schriftfelder, Zeichnungsrahmen und Suchraster |
+| DIN EN ISO 129-1         | Leiterplattenbemaßung                          |
+| IPC-2221C und IPC-2222B  | Leiterplattenentwurf                           |
+| ISO 11898-1 und -2       | CAN-Kommunikation und physikalischer Bus       |
+| DIN 72552-2              | Kfz-Klemmenbezeichnungen                       |
+
+
+KiCad: technischen Prüfung, Elektrische Regelprüfung (ERC), Layoutregelprüfung (DRC), Unverbundene Pads, Abweichungen zum Schaltplan
+
+Lochrasterplatine, Leiterplatte
+
+GitHub-Repository
+
 ### Claude Code
 
 **Fachbuch bearbeiten**:
