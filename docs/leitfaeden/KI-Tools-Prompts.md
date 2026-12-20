@@ -14,12 +14,14 @@ datum: 2026-12-05
 - Markdown-Datei mit YAML-Metadaten
 - strukturierte Liste
 
-### KiCad
+### KiCad - Gerber - JLCPCB
 
-KiCad-10-Projekt einschließlich Bibliotheken
+Lochrasterplatine, Leiterplatte, GitHub-Repository
+
+**KiCad-10-Projekt** einschließlich Bibliotheken
 
 - Schaltpläne in KiCad, DIN A3, PDF und SVG
-- gerouteten Leiterplattenlayouts
+- gerouteten Leiterplattenlayouts 
 - Leiterplattenlayouts mit Ober- und Unterseite
 - Bemaßte Leiterplattenzeichnungen DIN A4 im Maßstab 1:1
 - Stücklisten und Anschlussverzeichnisse
@@ -38,12 +40,49 @@ KiCad-10-Projekt einschließlich Bibliotheken
 | ISO 11898-1 und -2       | CAN-Kommunikation und physikalischer Bus       |
 | DIN 72552-2              | Kfz-Klemmenbezeichnungen                       |
 
+technischen Prüfung, Elektrische Regelprüfung (ERC), Layoutregelprüfung (DRC), Unverbundene Pads, Abweichungen zum Schaltplan
 
-KiCad: technischen Prüfung, Elektrische Regelprüfung (ERC), Layoutregelprüfung (DRC), Unverbundene Pads, Abweichungen zum Schaltplan
 
-Lochrasterplatine, Leiterplatte
 
-GitHub-Repository
+Prüfe das Leiterplattenlayout auf Fertigbarkeit bei JLCPCB, insbesondere die Randabstände und Bohrungen, und erstelle mir die Gerber-ZIP einschließlich Bohrdateien.
+
+### Konstruktion - FreeCAD, technische Zeichnung, FEM und 3D-Druck
+
+Lernmethode
+
+1. Physikalische Grundlagen verstehen.
+2. Mathematischen Zusammenhang herleiten.
+3. Beispielaufgabe von Hand berechnen.
+4. Bauteil mit FreeCAD und KI konstruieren.
+5. Verhalten mit Python oder MATLAB simulieren.
+6. Bauteil fertigen.
+7. Messversuch durchführen.
+8. Theorie und Messung vergleichen.
+9. Konstruktion verbessern.
+10. Ergebnisse dokumentieren.
+
+
+**Roboterarm** – FreeCAD, technische Zeichnungen und FEM
+
+ZIP-Datei
+
+- FreeCAD (.FCStd) – bearbeitbare parametrische 3D-Modelle
+- TechDraw – technische Zeichnungen mit Bemaßung und Schriftfeld
+- FEM – Volumennetze, Werkstoff, Einspannung, Belastung und Ergebnisse
+- PDF – Zeichnungen im Maßstab 1:1 und Berechnungsbericht
+- STEP – CAD-Austauschformat
+- 3MF – Modelle für den 3D-Druck
+- Python – vollständiger FEM-Berechnungscode
+- README – Anleitung zur Bedienung und Neuberechnung
+
+
+| Norm                  | Anwendungsbereich                               |
+|-----------------------|-------------------------------------------------|
+| DIN EN ISO/ASTM 52910 | Konstruktion für additive Fertigung             |
+| DIN EN ISO 129-1      | Angabe von Maßen und Toleranzen                 |
+| ISO 10303 – STEP      | Austausch technischer Produktdaten              |
+| ISO/IEC 25422:2025    | 3MF-Dateiformat                                 |
+| ISO/ASTM 52900        | Grundlagen und Begriffe der additiven Fertigung |
 
 ### Claude Code
 
