@@ -14,6 +14,14 @@ datum: 2026-12-05
 - Markdown-Datei mit YAML-Metadaten
 - strukturierte Liste
 
+
+### Laborheft
+
+Robotik systematisch erarbeiten
+Erstelle einen aufbauenden Versuch für Roboterarm (GitHub-Repository)  vorbereiten - von der Drehmomentmessung bis zur kameragestützten Bewegungsplanung. 
+Mit Rechenbeispielen und Auswertungstabellen (JupyterLab)
+Infografiken im 16:9-Format als skalierbare (viewBox mit preserveAspectRatio), bearbeitbare SVG-Dateien
+
 ### KiCad - Gerber - JLCPCB
 
 Lochrasterplatine, Leiterplatte, GitHub-Repository
