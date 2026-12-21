@@ -17,10 +17,10 @@ datum: 2026-12-05
 
 ### Laborheft
 
-Robotik systematisch erarbeiten
-Erstelle einen aufbauenden Versuch für Roboterarm (GitHub-Repository)  vorbereiten - von der Drehmomentmessung bis zur kameragestützten Bewegungsplanung. 
-Mit Rechenbeispielen und Auswertungstabellen (JupyterLab)
-Infografiken im 16:9-Format als skalierbare (viewBox mit preserveAspectRatio), bearbeitbare SVG-Dateien
+- Robotik systematisch erarbeiten
+- Erstelle eine aufbauende Versuchsreihe für den Roboterarm (GitHub-Repository), von der Drehmomentmessung bis zur kameragestützten Bewegungsplanung
+- Rechenbeispiele und Auswertungstabellen in JupyterLab
+- Infografiken im 16:9-Format als skalierbare, bearbeitbare SVG-Dateien (viewBox mit preserveAspectRatio)
 
 ### KiCad - Gerber - JLCPCB
 
