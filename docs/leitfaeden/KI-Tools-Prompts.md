@@ -10,7 +10,7 @@ datum: 2026-12-05
 ### ChatGPT
 
 - Erklären
-- Infografik in 16:9-SVG, skalierbar
+- Infografik in 16:9-SVG, skalierbar (viewBox mit preserveAspectRatio)
 - Markdown-Datei mit YAML-Metadaten
 - strukturierte Liste
 
@@ -18,6 +18,7 @@ datum: 2026-12-05
 ### Laborheft
 
 - Robotik systematisch erarbeiten
+- Laborheft.pdf und erstelle eine bearbeitbare LaTeX-Fassung.
 - Erstelle eine aufbauende Versuchsreihe für den Roboterarm (GitHub-Repository), von der Drehmomentmessung bis zur kameragestützten Bewegungsplanung
 - Rechenbeispiele und Auswertungstabellen in JupyterLab
 - Infografiken im 16:9-Format als skalierbare, bearbeitbare SVG-Dateien (viewBox mit preserveAspectRatio)
