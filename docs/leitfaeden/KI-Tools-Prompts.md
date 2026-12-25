@@ -17,10 +17,10 @@ datum: 2026-12-25
 
 - Sicherheitscheck VPS, Github
 
-**Entwicklung** Ideen schneller in funktionierende Software umsetzen
+**Entwicklung:** Ideen schneller in funktionierende Software umsetzen
 
 - von Roadmap zum Iterationsprozess
-- Problem: fehlerfreiem Code
+- Problem: fehlerfreier Code
 - Hauptarbeit: Idee präzise zu formulieren, was gebaut werden soll: das Produktproblem, den Systemaufbau, die Prüfung der Annahmen.
 
 
@@ -64,7 +64,8 @@ technischen Prüfung, Elektrische Regelprüfung (ERC), Layoutregelprüfung (DRC)
 
 Prüfe das Leiterplattenlayout auf Fertigbarkeit bei JLCPCB, insbesondere die Randabstände und Bohrungen, und erstelle mir die Gerber-ZIP einschließlich Bohrdateien.
 
-JLCPCB: DFM-Prüfung (Design for Manufacturing) - technischen Prüfung der Fertigbarkeit
+JLCPCB: DFM-Prüfung (Design for Manufacturing) - technische Prüfung der Fertigbarkeit
+
 Lade zip bitte direkt bei JLCDFM hoch, starte die Fertigbarkeitsprüfung und werte alle Fehler und Warnungen aus. Lade auch den PDF-Prüfbericht herunter. Nicht bestellen oder bezahlen.
 
 ### Konstruktion - FreeCAD, technische Zeichnung, FEM und 3D-Druck
