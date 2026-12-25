@@ -1,6 +1,6 @@
 ---
 title: "KI-Tools-Prompts"
-datum: 2026-12-05
+datum: 2026-12-25
 ---
 
 # KI-Tools-Prompts
@@ -9,16 +9,25 @@ datum: 2026-12-05
 
 ### ChatGPT
 
+- Vektordatenbank – lokal & VPS
 - Erklären
 - Infografik in 16:9-SVG, skalierbar (viewBox mit preserveAspectRatio)
 - Markdown-Datei mit YAML-Metadaten
 - strukturierte Liste
 
+- Sicherheitscheck VPS, Github
+
+**Entwicklung** Ideen schneller in funktionierende Software umsetzen
+
+- von Roadmap zum Iterationsprozess
+- Problem: fehlerfreiem Code
+- Hauptarbeit: Idee präzise zu formulieren, was gebaut werden soll: das Produktproblem, den Systemaufbau, die Prüfung der Annahmen.
+
 
 ### Laborheft
 
 - Robotik systematisch erarbeiten
-- Laborheft.pdf und erstelle eine bearbeitbare LaTeX-Fassung.
+- Laborheft.pdf und erstelle eine bearbeitbare LaTeX-Fassung mit TikZ-Grafiken.
 - Erstelle eine aufbauende Versuchsreihe für den Roboterarm (GitHub-Repository), von der Drehmomentmessung bis zur kameragestützten Bewegungsplanung
 - Rechenbeispiele und Auswertungstabellen in JupyterLab
 - Infografiken im 16:9-Format als skalierbare, bearbeitbare SVG-Dateien (viewBox mit preserveAspectRatio)
@@ -54,6 +63,9 @@ technischen Prüfung, Elektrische Regelprüfung (ERC), Layoutregelprüfung (DRC)
 
 
 Prüfe das Leiterplattenlayout auf Fertigbarkeit bei JLCPCB, insbesondere die Randabstände und Bohrungen, und erstelle mir die Gerber-ZIP einschließlich Bohrdateien.
+
+JLCPCB: DFM-Prüfung (Design for Manufacturing) - technischen Prüfung der Fertigbarkeit
+Lade zip bitte direkt bei JLCDFM hoch, starte die Fertigbarkeitsprüfung und werte alle Fehler und Warnungen aus. Lade auch den PDF-Prüfbericht herunter. Nicht bestellen oder bezahlen.
 
 ### Konstruktion - FreeCAD, technische Zeichnung, FEM und 3D-Druck
 
