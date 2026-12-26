@@ -19,9 +19,9 @@ datum: 2026-12-25
 
 **Entwicklung:** Ideen schneller in funktionierende Software umsetzen
 
-- von Roadmap zum Iterativen Projektdurchführung
-- **Idee präzise zu formulieren**: Anforderungsauftrag – Entwurf V0.1 - Noch keine Ausführungsfreigabe
-- **Idee präzise zu formulieren**: was soll gebaut werden: das Problem, den Systemaufbau, die Prüfung der Annahmen.
+- von Roadmap zur iterativen Projektdurchführung
+- **Idee präzise formulieren**: Anforderungsauftrag – Entwurf V0.1 - Noch keine Ausführungsfreigabe
+- **Idee präzise formulieren**: was soll gebaut werden: das Problem, den Systemaufbau, die Prüfung der Annahmen.
 - Problem: fehlerfreier Code
 
 ### Laborheft
@@ -124,11 +124,13 @@ ZIP-Datei
 
 ![Lernweg Buch](images/leitfaeden/lernweg-buch.svg){width=100%}
 
+```text
 /fachbuch-stichworte winner-handbuch 4.1 4.3
 /fachbuch-exzerpt winner-handbuch 4.1 4.3
 /fachbuch-stichworte winner-handbuch 02
 /fachbuch-lernnotiz winner-handbuch 02
 /fachbuch-exzerpt winner-handbuch 02
+```
 
 | Aufruf                                                 | Was es macht                                         |
 |--------------------------------------------------------|------------------------------------------------------|
