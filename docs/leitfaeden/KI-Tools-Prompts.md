@@ -9,7 +9,7 @@ datum: 2026-12-25
 
 ### ChatGPT
 
-- Vektordatenbank – lokal & VPS
+- Multimediale-Fachbibliothek-Vektordatenbank – lokal & VPS (erfasse die Abbildungen und Tabellen)
 - Erklären
 - Infografik in 16:9-SVG, skalierbar (viewBox mit preserveAspectRatio)
 - Markdown-Datei mit YAML-Metadaten
@@ -19,10 +19,10 @@ datum: 2026-12-25
 
 **Entwicklung:** Ideen schneller in funktionierende Software umsetzen
 
-- von Roadmap zum Iterationsprozess
+- von Roadmap zum Iterativen Projektdurchführung
+- **Idee präzise zu formulieren**: Anforderungsauftrag – Entwurf V0.1 - Noch keine Ausführungsfreigabe
+- **Idee präzise zu formulieren**: was soll gebaut werden: das Problem, den Systemaufbau, die Prüfung der Annahmen.
 - Problem: fehlerfreier Code
-- Hauptarbeit: Idee präzise zu formulieren, was gebaut werden soll: das Produktproblem, den Systemaufbau, die Prüfung der Annahmen.
-
 
 ### Laborheft
 
@@ -124,6 +124,11 @@ ZIP-Datei
 
 ![Lernweg Buch](images/leitfaeden/lernweg-buch.svg){width=100%}
 
+/fachbuch-stichworte winner-handbuch 4.1 4.3
+/fachbuch-exzerpt winner-handbuch 4.1 4.3
+/fachbuch-stichworte winner-handbuch 02
+/fachbuch-lernnotiz winner-handbuch 02
+/fachbuch-exzerpt winner-handbuch 02
 
 | Aufruf                                                 | Was es macht                                         |
 |--------------------------------------------------------|------------------------------------------------------|
