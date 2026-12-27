@@ -78,11 +78,11 @@ Ausgabe von `hallo.py` und `hallo`: **Hallo Welt!**
 
 Beide Programme liefern dieselbe Ausgabe:
 
-![Terminal-Sitzung: Python direkt, C++ nach dem Übersetzen](images/hallo-welt-terminal.svg){width=70%}
+![Terminal-Sitzung: Python direkt, C++ nach dem Übersetzen](../images/hallo-welt-terminal.svg){width=70%}
 
 ## Ablauf im Überblick
 
-![Vom Quelltext zur Ausgabe „Hallo Welt!“: C++ wird vorab übersetzt (Compiler, Linker), Python zur Laufzeit interpretiert](images/hallo-welt-ablauf.svg){.hoch}
+![Vom Quelltext zur Ausgabe „Hallo Welt!“: C++ wird vorab übersetzt (Compiler, Linker), Python zur Laufzeit interpretiert](../images/hallo-welt-ablauf.svg){.hoch}
 
 # Python und C++ im Vergleich
 

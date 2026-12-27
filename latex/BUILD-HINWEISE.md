@@ -9,13 +9,13 @@ Die Notizen liegen eine Ebene tief in Themenordnern `docs/<ordner>/` (projekt,
 hardware, messungen, lernen, buecher, leitfaeden), ihre PDFs entstehen daneben.
 Das Makefile findet jeden Unterordner von `docs/` selbst; `make liste` zeigt die
 gefundenen Notizen. `make` läuft trotzdem im Root: Style, Filter und Schriften
-werden über `latex/…` geladen, und Bildpfade in den Notizen sind relativ zum Root
-(`images/<ordner>/datei.svg`, nicht `../../images/…`). Eine einzelne Notiz baut
+werden über `latex/…` geladen. Pfade ab Projektstamm bleiben für Titelbilder und
+ältere Notizen gültig. Neue Bilder im Text werden relativ zur Notiz eingebunden
+(`../../images/leitfaeden/datei.svg` unter `docs/leitfaeden/`, `../images/datei.svg` unter `docs/`). Eine einzelne Notiz baut
 `make docs/<ordner>/<notiz>.pdf`.
 
 **Grundsatz:** Ein PDF unter `docs/` mit gleichnamiger `.md` ist ein Artefakt; `make
-clean` löscht es. Ausnahme ist die Aufgabenstellung `docs/projekt/RC-Servo-Roboterarm.pdf`
-ohne `.md`. Nach jeder Änderung an Style oder Filter erst neu bauen
+clean` löscht es. Nach jeder Änderung an Style oder Filter erst neu bauen
 (`make -B docs/<ordner>/<notiz>.pdf`), dann Fehler suchen.
 
 **Abschnittsnummern sind fest.** Filter, Style und `README.md` verweisen darauf
@@ -54,35 +54,28 @@ im PDF.
 
 ## Prüfliste nach Änderungen an Style oder Filter
 
-Eine eigene Testnotiz gibt es in diesem Projekt nicht. Geprüft wird an
-`docs/projekt/rc-servo-plaene.md`: Sie enthält Tabellen, Listen, Code, Callout, Wikilinks,
-Quellenverzeichnis und sechs SVG-Grafiken als Querformatseiten. Nicht abgedeckt
-sind SVG-Grafiken im Text (`{width=70%}`, §10, §14) und `<details>`-Lösungen
-(§12); sie kommen in keiner Notiz vor. Nach jeder Änderung erst alle Notizen,
-dann die Plan-Notiz prüfen. Im Design-Ordner `logo3` gibt es die Testnotiz
-`notizen/testnotiz.md`; sie deckt zusätzlich Grafiken im Text (`{.hoch}`), einen
-`::: quer`-Block (§10), Gefahr-Kasten, KI-Zeile (§18) und Literaturverzeichnis
-(§19) ab. Dort `N=notizen/testnotiz` setzen.
+Die [Testnotiz](../docs/testnotiz.md) enthält Beispiele für den Satz von Tabellen,
+Grafiken und Lösungen. Nach Änderungen die PDF-Datei neu bauen und prüfen.
 
 ```bash
 make -B > build.log 2>&1
 grep -n '^\[WARNING\]' build.log                    # §2, §11: muss leer bleiben
-N=docs/projekt/rc-servo-plaene
+N=docs/testnotiz
 pdftotext -layout $N.pdf - > text.txt
 grep -n 'qty\|textbackslash' text.txt              # §7: muss leer bleiben
 grep -n '\^[:<>+&/=-]' text.txt                    # §13: muss leer bleiben
-grep -c 'zurück zur Aufgabe' text.txt              # §12: = Zahl der <details>-Blöcke (0)
+grep -c 'zurück zur Aufgabe' text.txt              # §12: = Zahl der <details>-Blöcke
 qpdf --json=2 --json-key=qpdf $N.pdf \
   | python3 latex/linkziele.py                     # §12: Exit 0, kein „fehlt:“
 pdffonts $N.pdf                                    # Spalte emb überall „yes“
 python3 latex/prewiki.py < $N.md | pandoc - -f markdown -t latex \
   --lua-filter=latex/tabellenumbruch.lua \
-  | grep -c 'AmrBrauchtPlatz'                       # §16: = Zahl der Tabellen (8)
+  | grep -c 'AmrBrauchtPlatz'                       # §16: = Zahl der Tabellen
 ```
 
 `grep 'WARN'` ohne `^\[` träfe auch die Rezeptzeile mit der Titelbild-Warnung,
 die `make` vor jeder Notiz ausgibt. Danach die Seiten ansehen
-(`pdftoppm -r 60 -png docs/projekt/rc-servo-plaene.pdf s`), besonders Seitenumbrüche
+(`pdftoppm -r 60 -png docs/testnotiz.pdf s`), besonders Seitenumbrüche
 (§14, §16), die Querformatseiten (§10) und Seite 1 (§15).
 
 ## 1. `Undefined control sequence \hypersetup`
@@ -263,8 +256,8 @@ zur Bildunterschrift. Die Attribute wählen die Art, dieselbe Angabe wirkt in
 Obsidian:
 
 ```markdown
-![Blatt 1, Übersichtsschaltplan …](images/plaene/rc-servo-uebersichtsplan.svg){width=100%}
-![Bildunterschrift …](images/datei.svg){width=70%}
+![Blatt 1, Übersichtsschaltplan …](../../images/plaene/rc-servo-uebersichtsplan.svg){width=100%}
+![Bildunterschrift …](../../images/datei.svg){width=70%}
 ```
 
 | Angabe in der Notiz                                       | Ergebnis im PDF                                                                 |

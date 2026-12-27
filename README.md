@@ -8,7 +8,7 @@ Obsidian-Markdown aus `docs/` und seinen Themenordnern (`docs/<ordner>/`) wird m
 |:--|:--|
 | `docs/` | Notizen; `testnotiz.md` deckt alle Bausteine des Builds ab |
 | `docs/leitfaeden/` | Leitfäden zu Quellen, Normen, Vorlesungen und KI-Prompts |
-| `images/`, `images/<ordner>/` | SVG-Grafiken der Notizen, Pfade in den Notizen Root-relativ (`images/leitfaeden/datei.svg`) |
+| `images/`, `images/<ordner>/` | SVG-Grafiken der Notizen, Pfade relativ zur Notiz, z. B. `../../images/leitfaeden/datei.svg` in `docs/leitfaeden/` |
 | `latex/` | Style, Lua-Filter, Python-Helfer, Schriften, Logo und QR-Code |
 | `scripts/` | Bildskripte außerhalb des Builds |
 
@@ -23,7 +23,7 @@ Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schrift
 - Messwerte als `\qty{12}{\volt}`, Bereiche als `\qtyrange{0,5}{1}{\volt}`, Einheiten allein als `\unit{\ohm}`. Eigene Einheiten (`\oszidiv`, `\amperehour`, `\baud` …) sind im Style deklariert; nicht `\div` für Oszi-„Div“ verwenden.
 - Inline-Mathe darf `$…$` oder `\(…\)` sein.
 - Tiefgestellte Ziffern als `$\mathrm{C_3H_2F_4}$`, nicht als Unicode `₃`. Griechisch außerhalb von `\mathrm`: `\mathrm{k}\Omega` (§11).
-- SVG-Grafiken als eigener Absatz mit Alt-Text: `![Bildunterschrift](images/<ordner>/datei.svg){width=100%}` (oder `{.quer}`) gibt eine Querformatseite, `{width=70%}` (unter 100 %, oder cm/mm/in/pt) setzt die Grafik skaliert in den Text, `{.hoch}` in voller Breite. Breite Tabellen kommen in einen Block `::: quer … :::`, Tabellen mit sehr vielen Spalten in `::: {.quer .eng} … :::` (engerer Spaltenabstand). Die SVG selbst nur mit `viewBox`, ohne feste `width`/`height`. Nie `![[images/datei.svg]]` (§10).
+- SVG-Grafiken als eigener Absatz mit Alt-Text: `![Bildunterschrift](../images/<ordner>/datei.svg){width=100%}` (oder `{.quer}`) gibt eine Querformatseite, `{width=70%}` (unter 100 %, oder cm/mm/in/pt) setzt die Grafik skaliert in den Text, `{.hoch}` in voller Breite. Breite Tabellen kommen in einen Block `::: quer … :::`, Tabellen mit sehr vielen Spalten in `::: {.quer .eng} … :::` (engerer Spaltenabstand). Die SVG selbst nur mit `viewBox`, ohne feste `width`/`height`. Nie `![[images/datei.svg]]` (§10).
 - Ein Einleitungssatz direkt vor Codeblock, Tabelle, Grafik, Zitat oder Callout endet auf „:“. Nur dann hält der Build ihn samt Überschrift mit dem Block zusammen (§14, §16, §19).
 - Lösungen in `<details><summary>Lösung</summary> … </details>`; das Kurzlabel des Sprungknopfs kommt aus der letzten Überschrift `Aufgabe <Kennung>` (§12).
 - Fehlt ein Zeichen in der Schrift, eine `\newunicodechar`-Zeile im Glyphen-Fallback-Block des Styles ergänzen (§2).
@@ -80,7 +80,7 @@ Seite 1 trägt oben links das Logo und unten links den QR-Code. Beide gehören z
 
 | Datei oder Makro | Inhalt |
 |:--|:--|
-| `latex/logo-jan-rund-klein.pdf` | Logo-Kleinform als Vektor-PDF, erzeugt in `design/logo3` |
+| `latex/logo-jan-rund-klein.pdf` | Logo-Kleinform als Vektor-PDF, erzeugt in `design/logo_github` |
 | `latex/qr-github-unger-robotics.pdf` | QR-Code mit Ruhezone, Quelle `qr-github-unger-robotics.svg` |
 | `\AmrBrandURL` in `latex/amr-notes-style.tex` | Linkziel des QR-Codes |
 

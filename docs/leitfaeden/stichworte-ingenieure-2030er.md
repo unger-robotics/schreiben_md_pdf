@@ -11,7 +11,7 @@ quelle: "Thomsen, The Engineers of the 2030s (Die Ingenieure der 2030er-Jahre), 
 
 **Quelle:** Thomsen (2026), Vortrag „The Engineers of the 2030s“ im Technologieseminar der Hochschule Karlsruhe mit VDI und VDE Karlsruhe, gelesen als automatisches YouTube-Transkript (68 Minuten). Die Stellen stehen als Zeitmarke im Video („ab 7:24“). Der Vortrag ist eine Zukunftsprognose: Zahlen und Fristen darin sind Aussagen des Redners, keine geprüften Tatsachen, soweit nicht anders vermerkt.
 
-![Begriffsnetz: Die Ingenieure der 2030er-Jahre](images/leitfaeden/stichworte-ingenieure-2030er-begriffsnetz.svg){width=100%}
+![Begriffsnetz: Die Ingenieure der 2030er-Jahre](../../images/leitfaeden/stichworte-ingenieure-2030er-begriffsnetz.svg){width=100%}
 
 **So liest man das Netz:** Oben steht Thomsens Kernthese, darunter vier Bereiche von links nach rechts: Die KI-Kipppunkte lösen den Umbruch aus, die physische KI macht ihn greifbar, die Energie ist seine Voraussetzung, und die sieben Fähigkeiten sind die Antwort der Ingenieure. Der Vortrag springt zwischen diesen Themen; die Einteilung in Bereiche, die Relationen und die vier Querbezüge sind [KI-Ergänzung].
 
@@ -80,13 +80,13 @@ Abschnitt im Vortrag: ab 57:28 bis 1:04:05.
 
 ## ABC-Liste
 
-![ABC-Liste: Die Ingenieure der 2030er-Jahre](images/leitfaeden/stichworte-ingenieure-2030er-abc-liste.svg){width=100%}
+![ABC-Liste: Die Ingenieure der 2030er-Jahre](../../images/leitfaeden/stichworte-ingenieure-2030er-abc-liste.svg){width=100%}
 
 **So liest man die ABC-Liste:** Je Buchstabe stehen die Begriffe, die der Vortrag dazu liefert; der Farbpunkt zeigt den Bereich im Begriffsnetz, grau ist Rahmen und Beispiel. Zu X fand sich kein Begriff, Q ist mit „Qualität der Frage“ umschrieben. Die Zuordnung zu Buchstaben und Bereichen ist [KI-Ergänzung].
 
 ## KAWA
 
-![KAWA: INGENIEUR](images/leitfaeden/stichworte-ingenieure-2030er-kawa.svg){width=100%}
+![KAWA: INGENIEUR](../../images/leitfaeden/stichworte-ingenieure-2030er-kawa.svg){width=100%}
 
 **So liest man die KAWA:** KAWA heißt Kreative Analograffiti-Wort-Assoziationen (Vera F. Birkenbihl). Jeder Buchstabe von INGENIEUR ruft zwei Begriffe aus dem Vortrag ab, mit einer Zeile, was der Vortrag dazu sagt; die Farben sind die Bereiche des Netzes. Die Auswahl der Begriffe ist [KI-Ergänzung].
 

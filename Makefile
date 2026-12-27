@@ -1,6 +1,5 @@
 # Baut aus jeder Markdown-Notiz in docs/<ordner>/ ein PDF daneben (pandoc + xelatex).
-# make läuft im Root: Style, Filter und Schriften liegen unter latex/, Bildpfade
-# in den Notizen sind relativ zum Root (images/<ordner>/datei.svg).
+# Bilder im Text sind relativ zur Notiz. Pandoc durchsucht zusätzlich den Projektstamm.
 # Meta-Dateien (CLAUDE.md/README.md) sind keine Notizen -> vom PDF-Build ausnehmen
 # (haben kein Titel-Frontmatter und ließen den Build sonst mit "No \title" abbrechen).
 # Die Notizen liegen eine Ebene tief in Themenordnern (docs/projekt/, docs/hardware/,
@@ -68,7 +67,9 @@ titleimg = $(shell p=$$(sed -n -E 's/^(titelbild|titleimage|title-image): *"?([^
 # werden neu gebaut, auch wenn die .md unveraendert blieb. (patsubst steht in
 # einer Variable, weil Make ein % in den Prerequisites einer Musterregel durch
 # den Stamm ersetzen wuerde.)
-svgdeps = $(shell python3 $(SVGREFS) < '$(1)')
+# Neue Bildlinks sind relativ zur Notiz, alte Pfade ab Projektstamm bleiben gültig.
+svgrefs = $(shell python3 $(SVGREFS) < '$(1)')
+svgdeps = $(patsubst ../../images/%,images/%,$(patsubst ../images/%,images/%,$(call svgrefs,$(1))))
 svgpdfs = $(patsubst %.svg,%.pdf,$(call svgdeps,$(1)))
 
 all: $(SVGPDF) $(PDF)
@@ -102,7 +103,7 @@ DEPS = $(STYLE) $(FILTER) $(FILTER_TABLE) $(FILTER_LINKS) $(FILTER_CODE) $(FILTE
 	$(THEME) $(PREP) $(DATEFMT) $(TAGS) $(SVGREFS) $(ASSETS)
 
 # Logo-Kleinform und QR-Code aus dem Style (§15): als Prerequisites, damit eine
-# neue Logo-Version (aus design/logo3) die Notizen neu baut. Die leere Regel
+# neue Logo-Version (aus design/logo_github) die Notizen neu baut. Die leere Regel
 # hält sie aus der Musterregel %.pdf: %.md heraus (sonst sucht Make latex/*.md).
 ASSETS = latex/logo-jan-rund-klein.pdf latex/qr-github-unger-robotics.pdf
 $(ASSETS): ;
@@ -122,7 +123,7 @@ $(ASSETS): ;
 	dat="$$(meta 'date|datum')"; \
 	[ -n "$$dat" ] || dat="$$(meta 'erstellt')"; \
 	tags="$$(python3 $(TAGS) < "$<")"; \
-	python3 $(PREP) < "$<" | pandoc - -o "$@" $(PANDOC_OPTS) \
+	python3 $(PREP) < "$<" | pandoc - -o "$@" --resource-path=$(dir $<):. $(PANDOC_OPTS) \
 	  -M title="$$(meta 'title|titel')" \
 	  -M subtitle="$$(meta 'subtitle|untertitel')" \
 	  -M author="$$(meta 'author|autor')" \
