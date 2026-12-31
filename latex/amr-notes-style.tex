@@ -1,3 +1,5 @@
+% SPDX-License-Identifier: MIT
+% Copyright (c) 2026 Jan Unger. Kennzeichen und Schriften separat, siehe LICENSE.
 % ============================================================
 % AMR-Notizen-Stil (helle Variante des AMR-Dashboard-Farbdesigns)
 % Verwendung:
@@ -649,3 +651,7 @@
   \ifdim\dimexpr#1\relax>\AmrRestplatz
     \ifdim\AmrRestplatz>0pt \vfil\penalty-10000\relax\fi
   \fi}
+
+% Optionaler Rechteabsatz. Übernimmt keine Lizenz der Vorlage auf fremde Texte.
+\providecommand{\AmrNutzungsrechte}[1]{%
+  \par\smallskip\begingroup\footnotesize\noindent #1\par\endgroup}

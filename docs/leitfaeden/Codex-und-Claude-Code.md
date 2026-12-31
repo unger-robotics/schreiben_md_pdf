@@ -88,3 +88,9 @@ OpenAI (o. J. c). [Custom instructions with AGENTS.md](https://learn.chatgpt.com
 RemNote (o. J. a). [Multiple Knowledge Bases](https://help.remnote.com/en/articles/7867942-multiple-knowledge-bases). Abgerufen am 29.12.2026.
 
 RemNote (o. J. b). [Practicing Specific Flashcards](https://help.remnote.com/en/articles/6904503-practicing-specific-flashcards). Abgerufen am 28.12.2026.
+
+## Nachweis der KI-Mitwirkung
+
+Nenne bei der geänderten Datei das belegte Werkzeug, Datum, Aufgabe und Prüfergebnis. Eine Modellversion nur aus einem tatsächlichen Protokoll übernehmen. Trenne eigene Messungen, Simulation, Übernahme aus einer Quelle und KI-Vorschlag. Die Rechte externer Abbildungen und Codebeispiele bleiben einzeln zu prüfen.
+
+Beispiel für dieses Projekt am 31.12.2026. Codex ergänzte SPDX-Köpfe in beiden Satzdateien und einen optionalen Rechteabsatz. Der Vergleich mit der Projektlizenz betrifft den Satzcode. Logo, QR-Grafiken und Schriftdateien behalten ihre eigenen Bedingungen. Vertrauliche Prompts und Zugangsdaten gehören nicht ins öffentliche Protokoll.

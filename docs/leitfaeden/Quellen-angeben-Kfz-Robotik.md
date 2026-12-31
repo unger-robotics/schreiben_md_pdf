@@ -114,3 +114,17 @@ Loviscach, J. (2026a): *Das wissenschaftliche Zitieren: Grundlagen und Praxis.* 
 Loviscach, J. (2026b): *Quellen in der Wissenschaft.* Version 2026-10-14. Gelesen als Stichwortsammlung [[stichworte-quellen]].
 
 Die Buchangaben in Abschnitt 3 stammen aus `latex/literatur.bib` im Notizordner, Einträge mitschke, winner-handbuch, spanner-robotik und thrun.
+
+## Nutzungsrechte in der PDF-Ausgabe
+
+Die Lizenz einer Satzvorlage regelt ihren Code. Dokumentiere für Text, Messreihe, Foto, CAD-Modell und Software jeweils die tatsächliche Quelle und Freigabe. Unter CC BY 4.0 auch Lizenzlink, vorhandene Hinweise und Änderungen nennen. Persönliche Kennzeichen vor Wiederverwendung des Satzes austauschen.
+
+Ein Beispiel für einen eigenen, dafür freigegebenen Text in XeLaTeX steht hier. Bei Markdown reicht derselbe Hinweis als normaler letzter Absatz.
+
+```tex
+\AmrNutzungsrechte{Jan Unger, Lernblatt Fahrantrieb,
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+  Beispielwerte simuliert. Logo ausgenommen.}
+```
+
+Der Quellenverweis soll direkt zur benutzten Fassung führen. Neuen eigenen Hardwareentwürfen liegt CERN-OHL-S-2.0 zugrunde. Bestehende Sonderregelungen bleiben maßgeblich.
