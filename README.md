@@ -7,7 +7,7 @@ Obsidian-Markdown aus `docs/` und seinen Themenordnern (`docs/<ordner>/`) wird m
 | Ordner | Inhalt |
 |:--|:--|
 | `docs/` | Notizen; `testnotiz.md` deckt alle Bausteine des Builds ab |
-| `docs/leitfaeden/` | Leitfäden zu Quellen, Normen, Vorlesungen und KI-Prompts |
+| `docs/leitfaeden/` | Leitfäden zu Quellen, Normen und Vorlesungen sowie zu Codex und Claude Code |
 | `images/`, `images/<ordner>/` | SVG-Grafiken der Notizen, Pfade relativ zur Notiz, z. B. `../../images/leitfaeden/datei.svg` in `docs/leitfaeden/` |
 | `latex/` | Style, Lua-Filter, Python-Helfer, Schriften, Logo und QR-Code |
 | `scripts/` | Bildskripte außerhalb des Builds |

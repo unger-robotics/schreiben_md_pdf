@@ -4,8 +4,9 @@
 # Anweisungen für Claude Code, nur lokal
 /CLAUDE.md
 
-# Notiz mit KI-Prompts, nur lokal
+# Notiz mit KI-Prompts und ihre Grafik, nur lokal
 /docs/leitfaeden/KI-Tools-Prompts.md
+/images/leitfaeden/lernweg-buch.svg
 
 # Von make erzeugt: Notiz-PDFs in docs/ und docs/<ordner>/, SVG-PDFs in images/
 # und images/<ordner>/
