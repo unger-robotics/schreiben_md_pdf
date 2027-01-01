@@ -20,6 +20,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -31,14 +32,18 @@ KERNE = max(1, min(6, (os.cpu_count() or 2) // 2))
 
 def verapdf(programm, profil, pdfs):
     """Verstöße je PDF: {Pfad: [Text, …]}"""
-    lauf = subprocess.run([programm, "--processes", str(min(KERNE, len(pdfs))),
-                           "-f", profil, "--format", "xml", *pdfs], capture_output=True)
+    nach_pfad = {os.path.abspath(p): p for p in pdfs}
+    # Mit mehreren Prozessen legt veraPDF im Arbeitsverzeichnis einen leeren Ordner „""“ an,
+    # deshalb läuft es in einem temporären (§20).
+    with tempfile.TemporaryDirectory() as ordner:
+        lauf = subprocess.run([programm, "--processes", str(min(KERNE, len(pdfs))),
+                               "-f", profil, "--format", "xml", *nach_pfad],
+                              capture_output=True, cwd=ordner)
     fehler = {p: [f"{PROFILE[profil]}: kein Ergebnis von veraPDF"] for p in pdfs}
     try:
         wurzel = ET.fromstring(lauf.stdout)
     except ET.ParseError:
         return fehler
-    nach_pfad = {os.path.abspath(p): p for p in pdfs}
     for auftrag in wurzel.iter("job"):
         pdf = nach_pfad.get(os.path.abspath(auftrag.findtext("item/name") or ""))
         bericht = auftrag.find("validationReport")
@@ -254,6 +259,7 @@ def main(pdfs):
     if ohne:
         print("pruefen.py: Datei fehlt: " + ", ".join(ohne), file=sys.stderr)
         return 1
+    programm = os.path.abspath(shutil.which(programm))
     norm = [verapdf(programm, profil, pdfs) for profil in PROFILE]
     with ThreadPoolExecutor(KERNE) as pool:
         eigen = list(pool.map(eigene_pruefung, pdfs))

@@ -850,6 +850,10 @@ Die letzten fünf Punkte meldet veraPDF nicht oder nicht verlässlich. Den Struk
 zeigt `pdfinfo -struct-text <notiz>.pdf`. Ob eine Beschreibung zur Grafik passt und die
 Lesereihenfolge stimmt, prüft nur ein Mensch.
 
+veraPDF läuft in einem temporären Ordner: Mit mehreren Prozessen legt es in seinem
+Arbeitsverzeichnis einen leeren Ordner `""` an (geprüft mit 1.30.4). Bis 01.01.2027 lag
+er nach `make pruefen` im Root.
+
 **Vorlesen:**
 
 - **Vorschau (macOS)** nutzt das Tagging: Reihenfolge, Überschriften, Listen, Tabellen,
