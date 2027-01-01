@@ -24,7 +24,7 @@ make -B docs/<ordner>/<notiz>.pdf   # neu bauen, z. B. nach Änderung an einer S
 make pruefen                        # alles bauen und die PDFs prüfen (§20)
 make pruefen PDF=docs/<ordner>/<notiz>.pdf   # nur eine Notiz bauen und prüfen
 make clean                          # erzeugte PDFs löschen
-make -C latex                       # Farbdesign-Blatt AMR-Dashboard-Farbdesign.pdf bauen
+make -C latex                       # Farbdesign-Blatt bauen: Palette und Notizfarben
 ```
 
 `make pruefen` bricht ab, wenn ein PDF eine der beiden Normen verletzt, ein Alternativtext fehlt, eine Überschrift in der Struktur fehlt, das Inhaltsverzeichnis leer ist oder Acrobat eine eingebettete Schrift nicht lesen könnte (§21). Eine Notiz ohne Zwischenüberschriften bekommt kein Inhaltsverzeichnis.

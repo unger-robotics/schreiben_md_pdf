@@ -93,7 +93,7 @@ Jede Änderung an Werkzeugen, Build oder Schreibregeln muss auch dort erfolgen. 
 Was in `latex/` noch abweicht, zeigt dieser Vergleich, wenn beide Repositorys nebeneinander liegen:
 
 ```sh
-diff -rq latex ../logo/latex
+diff -rq -x .DS_Store latex ../logo/latex
 ```
 
 ## Werkzeuge außerhalb des Builds

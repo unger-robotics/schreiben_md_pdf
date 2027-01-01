@@ -194,7 +194,14 @@ Verweise weiter bauen; nicht wieder zu einer eigenen Farbe machen. Das frühere
   Für ✓ und ⚠ genügten als Bildzeichen 3:1.
 - `amrline` ist Schmuck (Linien, Umbruchpfeil im Code) und trägt keinen Text.
 
-Werte und Herkunft stehen bei den `\definecolor`-Zeilen im Style.
+Werte und Herkunft stehen bei den `\definecolor`-Zeilen im Style. Seite 2 des
+Farbdesign-Blatts zeigt sie als Farbfelder mit Kontrast, Seite 1 die dunkle Palette.
+Ändert sich ein Wert im Style, ihn in `AMR-Dashboard-Farbdesign.tex` nachziehen (Farben
+`n…` und Tabelle auf Seite 2) und das Blatt neu setzen:
+
+```bash
+make -C latex AMR-Dashboard-Farbdesign.pdf && make -C latex clean
+```
 
 ## 7. Callout schluckt seinen Inhalt
 

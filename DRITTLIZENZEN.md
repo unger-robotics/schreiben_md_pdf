@@ -8,7 +8,7 @@
 |---|---|
 | JetBrains Mono | [SIL OFL 1.1](latex/fonts/OFL-JetBrainsMono.txt) |
 | Oswald, Regular und SemiBold geändert | [SIL OFL 1.1](latex/fonts/OFL-Oswald.txt) |
-| DejaVu Sans und Serif | [DejaVu mit Bitstream Vera und Arev](latex/fonts/LICENSE-DejaVu.txt) |
+| DejaVu Sans | [DejaVu mit Bitstream Vera und Arev](latex/fonts/LICENSE-DejaVu.txt) |
 | TeX Gyre Pagella | [GUST Font License](latex/fonts/GUST-FONT-LICENSE-TeXGyre.txt) |
 
 In `Oswald-Regular.ttf` und `Oswald-SemiBold.ttf` hat das Leerzeichen seit dem 01.01.2027 eine unsichtbare Kontur aus einem Punkt, damit Acrobat die eingebettete Schrift lesen kann ([BUILD-HINWEISE §21](latex/BUILD-HINWEISE.md)). Alle anderen Glyphen entsprechen dem Original. Auch die geänderten Dateien stehen unter der SIL OFL 1.1.

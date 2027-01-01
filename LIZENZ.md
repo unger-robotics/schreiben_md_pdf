@@ -17,7 +17,7 @@
 4. **Schriften in `latex/fonts/`: Schriften Dritter, jeweils mit Lizenztext daneben**
 
    - JetBrains Mono und Oswald: SIL Open Font License 1.1 ([OFL-JetBrainsMono.txt](latex/fonts/OFL-JetBrainsMono.txt), [OFL-Oswald.txt](latex/fonts/OFL-Oswald.txt))
-   - DejaVu Sans und Serif: Bitstream-Vera- und Arev-Lizenz ([LICENSE-DejaVu.txt](latex/fonts/LICENSE-DejaVu.txt))
+   - DejaVu Sans: Bitstream-Vera- und Arev-Lizenz ([LICENSE-DejaVu.txt](latex/fonts/LICENSE-DejaVu.txt))
    - TeX Gyre Pagella: GUST Font License ([GUST-FONT-LICENSE-TeXGyre.txt](latex/fonts/GUST-FONT-LICENSE-TeXGyre.txt))
 
 5. **Zitate und Abbildungsangaben aus fremden Werken** in den Notizen bleiben Eigentum ihrer Urheber und sind mit Quelle belegt.
