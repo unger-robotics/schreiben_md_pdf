@@ -1,15 +1,15 @@
 ---
 titel: "Namenskonventionen: Fahrzeugtechnik und Robotik"
+untertitel: "Projektleitfaden für C17, C++17 und Python 3 · Ausgabe 3"
 typ: referenz
 tags: [namen, cpp, python, ros2, misra]
 verwandt: ["[[kommentar_konventionen_fahrzeugtechnik_robotik]]"]
 status: überarbeitet
-datum: 2026-12-28
 ---
 
 # Namenskonventionen: Fahrzeugtechnik und Robotik
 
-**Ausgabe 3 · 28. Dezember 2026** · Projektleitfaden für C17, C++17 und Python 3
+**KI:** Codex · **Version:** 2026-12-28
 
 **Leitfrage – Welche Information muss bereits der Name liefern?**
 

@@ -1,17 +1,17 @@
 ---
 titel: "Python, C und C++ lokal testen und mit Git sichern"
+untertitel: "Übung CAN-01 · Ausgabe 3"
 typ: leitfaden
 tags: [python, c, cpp, git, can]
-datum: 2026-12-28
 ---
 
 # Python, C und C++ lokal testen und mit Git sichern
 
-Ausgabe 3 · 28. Dezember 2026 · [Lernplan und Testtabelle CAN-01](Fahrzeugtechnik-Robotik-Software-und-Standards.md)
+**KI:** Codex · **Version:** 2026-12-28
 
 **Leitfrage – Ist die eigene Änderung getestet und landet genau diese Änderung im richtigen Repository?**
 
-CAN-01 simuliert eine Motorfreigabe. Eine Nachricht muss vorliegen, gültig und jünger als 50 ms sein. Der Abstand muss über 200 mm liegen. Die Grenze selbst entscheidet in beiden Fällen gegen die Freigabe. Alle Werte sind für die Übung gewählt. Der Test läuft vollständig auf dem Rechner und steuert keine Hardware.
+CAN-01 simuliert eine Motorfreigabe ([Lernplan und Testtabelle CAN-01](Fahrzeugtechnik-Robotik-Software-und-Standards.md)). Eine Nachricht muss vorliegen, gültig und jünger als 50 ms sein. Der Abstand muss über 200 mm liegen. Die Grenze selbst entscheidet in beiden Fällen gegen die Freigabe. Alle Werte sind für die Übung gewählt. Der Test läuft vollständig auf dem Rechner und steuert keine Hardware.
 
 ## 1. Arbeitsverzeichnis prüfen
 

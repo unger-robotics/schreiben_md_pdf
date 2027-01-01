@@ -1,13 +1,13 @@
 ---
 titel: "Fahrzeugtechnik und Robotik – Software, Standards und Lernprioritäten"
+untertitel: "Lernplan für einen CAN-Prüfstand und mobile Roboter · Ausgabe 3"
 typ: leitfaden
 tags: [fahrzeugtechnik, robotik, software, can]
-datum: 2026-12-28
 ---
 
 # Fahrzeugtechnik und Robotik – Software, Standards und Lernprioritäten
 
-Ausgabe 3 · 28. Dezember 2026 · Lernplan für einen CAN-Prüfstand und mobile Roboter
+**KI:** Codex · **Version:** 2026-12-28
 
 **Leitfrage · Wie lässt sich eine Fahrzeug- oder Roboterfunktion vom Modell bis zum geprüften Mikrocontroller entwickeln?**
 
