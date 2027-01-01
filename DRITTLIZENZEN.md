@@ -1,6 +1,6 @@
 # Herkunft und Drittlizenzen · schreiben_md_pdf
 
-[Projektlizenz](LICENSE) · [Nutzungsrechte](docs/nutzungsrechte.md) · Stand 01.01.2027
+[Geltungsbereiche und Ausnahmen](LIZENZ.md) · [Nutzungsrechte](docs/nutzungsrechte.md) · Stand 01.01.2027
 
 ## Schriften im Satz
 

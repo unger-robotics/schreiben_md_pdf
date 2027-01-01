@@ -34,7 +34,7 @@ TAGS = latex/tags.py
 SVGREFS = latex/svgrefs.py
 
 # Autor in den Metadaten jeder Notiz ohne eigenes autor:, wie die Namensnennung in
-# LICENSE. Er steht nur in den Metadaten; im Titelblock erscheint weiter nur autor:.
+# LIZENZ.md. Er steht nur in den Metadaten; im Titelblock erscheint weiter nur autor:.
 AUTOR = Jan Unger
 
 # Inline-Mathematik der Notizen steht teils als \(...\), nicht nur als $...$;

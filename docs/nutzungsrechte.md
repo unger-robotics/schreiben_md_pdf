@@ -5,9 +5,9 @@ tags: [lizenz, nutzungsrechte, urheberrecht, mit-lizenz, cc-by]
 
 # Nutzungsrechte · schreiben_md_pdf
 
-Jan Unger · 31.12.2026 · [Geltungsbereiche und Ausnahmen](../LICENSE) · [Quellen und KI-Mitwirkung](../DRITTLIZENZEN.md)
+Jan Unger · 01.01.2027 · [Geltungsbereiche und Ausnahmen](../LIZENZ.md) · [Quellen und KI-Mitwirkung](../DRITTLIZENZEN.md)
 
-Eigener Code steht unter [MIT](../LICENSES/MIT.txt). Eigene Texte, Fotos, Grafiken, 3D-Modelle, Filme, Animationen, Ton und Messdaten sind nach [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) nutzbar, soweit eigene Rechte bestehen und keine Sonderregel greift. Frühere MIT-Freigaben bleiben erhalten.
+Eigener Code steht unter [MIT](https://github.com/unger-robotics/schreiben_md_pdf/blob/main/LICENSE-MIT). Eigene Texte, Fotos, Grafiken, 3D-Modelle, Filme, Animationen, Ton und Messdaten sind nach [CC BY 4.0](../LICENSE-CC-BY-4.0) nutzbar, soweit eigene Rechte bestehen und keine Sonderregel greift. Frühere MIT-Freigaben bleiben erhalten.
 
 [vorlage.tex](../latex/vorlage.tex) und [amr-notes-style.tex](../latex/amr-notes-style.tex) sind MIT-Code. Für eigene Publikationen `latex/logo-jan-rund-klein.pdf` und `latex/qr-github-unger-robotics.*` durch eigene Kennzeichen ersetzen. Die Vorlage lässt die Rechte am gesetzten Inhalt unberührt.
 

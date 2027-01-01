@@ -136,6 +136,6 @@ Werkzeuge zum Prüfen, nicht im Build:
 
 ## Lizenz
 
-Code (Makefile, Lua-Filter, Python-Helfer, Style, Skripte) unter MIT, Notizen und Grafiken unter CC BY 4.0. Logo und QR-Code sind ausgenommen, die Schriften in `latex/fonts/` haben eigene Lizenzen, die Texte liegen daneben. Einzelheiten in `LICENSE`.
+Code (Makefile, Lua-Filter, Python-Helfer, Style, Skripte) unter MIT, Notizen und Grafiken unter CC BY 4.0. Logo und QR-Code sind ausgenommen, die Schriften in `latex/fonts/` haben eigene Lizenzen, die Texte liegen daneben. Einzelheiten in `LIZENZ.md`, die Lizenztexte in `LICENSE-MIT` und `LICENSE-CC-BY-4.0`.
 
-[Lizenz](LICENSE) · [Nutzungsrechte](docs/nutzungsrechte.md) · [Drittlizenzen und KI-Mitwirkung](DRITTLIZENZEN.md)
+[Geltungsbereiche und Ausnahmen](LIZENZ.md) · [MIT](LICENSE-MIT) · [CC BY 4.0](LICENSE-CC-BY-4.0) · [Nutzungsrechte](docs/nutzungsrechte.md) · [Drittlizenzen und KI-Mitwirkung](DRITTLIZENZEN.md)
