@@ -20,7 +20,6 @@ import shutil
 import struct
 import subprocess
 import sys
-import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -28,20 +27,27 @@ from concurrent.futures import ThreadPoolExecutor
 PROFILE = {"ua2": "PDF/UA-2", "4f": "PDF/A-4f"}
 PFAD = re.compile(r"\.(pdf|svg|png|jpe?g|heic|gif)$", re.I)
 KERNE = max(1, min(6, (os.cpu_count() or 2) // 2))
+ZEITLIMIT = 60  # Sekunden je Versuch für veraPDF, dazu 1 s je PDF; normal sind wenige Sekunden
 
 
 def verapdf(programm, profil, pdfs):
     """Verstöße je PDF: {Pfad: [Text, …]}"""
     nach_pfad = {os.path.abspath(p): p for p in pdfs}
-    # Mit mehreren Prozessen legt veraPDF im Arbeitsverzeichnis einen leeren Ordner „""“ an,
-    # deshalb läuft es in einem temporären (§20).
-    with tempfile.TemporaryDirectory() as ordner:
-        lauf = subprocess.run([programm, "--processes", str(min(KERNE, len(pdfs))),
-                               "-f", profil, "--format", "xml", *nach_pfad],
-                              capture_output=True, cwd=ordner)
     fehler = {p: [f"{PROFILE[profil]}: kein Ergebnis von veraPDF"] for p in pdfs}
+    # Ohne --processes: Mit mehreren Prozessen bleibt veraPDF selten stehen und legt einen
+    # leeren Ordner „""“ an, schneller ist es damit nicht (§20).
+    befehl = [programm, "-f", profil, "--format", "xml", *nach_pfad]
+    zeit = ZEITLIMIT + len(pdfs)
+    ausgabe = b""
+    for folge in ("zweiter Versuch", "Abbruch"):
+        try:
+            ausgabe = subprocess.run(befehl, capture_output=True, timeout=zeit).stdout
+            break
+        except subprocess.TimeoutExpired:
+            print(f"pruefen.py: veraPDF ({PROFILE[profil]}) ist nach {zeit} s nicht fertig, {folge}",
+                  file=sys.stderr, flush=True)
     try:
-        wurzel = ET.fromstring(lauf.stdout)
+        wurzel = ET.fromstring(ausgabe)
     except ET.ParseError:
         return fehler
     for auftrag in wurzel.iter("job"):
@@ -259,7 +265,6 @@ def main(pdfs):
     if ohne:
         print("pruefen.py: Datei fehlt: " + ", ".join(ohne), file=sys.stderr)
         return 1
-    programm = os.path.abspath(shutil.which(programm))
     norm = [verapdf(programm, profil, pdfs) for profil in PROFILE]
     with ThreadPoolExecutor(KERNE) as pool:
         eigen = list(pool.map(eigene_pruefung, pdfs))

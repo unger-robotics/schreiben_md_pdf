@@ -850,9 +850,12 @@ Die letzten fünf Punkte meldet veraPDF nicht oder nicht verlässlich. Den Struk
 zeigt `pdfinfo -struct-text <notiz>.pdf`. Ob eine Beschreibung zur Grafik passt und die
 Lesereihenfolge stimmt, prüft nur ein Mensch.
 
-veraPDF läuft in einem temporären Ordner: Mit mehreren Prozessen legt es in seinem
-Arbeitsverzeichnis einen leeren Ordner `""` an (geprüft mit 1.30.4). Bis 01.01.2027 lag
-er nach `make pruefen` im Root.
+veraPDF läuft ohne `--processes`, also mit einem Prozess. Mit mehreren wartet es selten
+endlos auf Unterprozesse, die schon beendet sind, und legt im Arbeitsverzeichnis einen
+leeren Ordner `""` an (1.30.4). Schneller ist es damit nicht: 47 PDFs brauchen mit einem
+Prozess 2,7 s, mit sechs 2,8 s. Wird veraPDF nicht rechtzeitig fertig (`ZEITLIMIT`, 60 s
+und 1 s je PDF), bricht `pruefen.py` es ab und versucht es ein zweites Mal. Scheitert auch
+das, gelten die PDFs als nicht bestanden.
 
 **Vorlesen:**
 
