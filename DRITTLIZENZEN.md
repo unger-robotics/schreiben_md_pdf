@@ -21,4 +21,4 @@ Beim Weitergeben der Vorlagen mit Fonts auch die jeweiligen Texte beilegen. Eing
 
 ## KI-Mitwirkung
 
-Im Projektverlauf nennt der Commit [`873aaa2`](https://github.com/unger-robotics/schreiben_md_pdf/commit/873aaa2) Claude in seiner Mitwirkungszeile. Dieser Nachweis gilt für den betreffenden Beitrag. Am 31.12.2026 unterstützte OpenAI Codex die Arbeiten im Bereich Vorlagenkennzeichnung und Leitfäden. Die Zuordnung fremder Inhalte richtet sich weiterhin nach ihrer Quelle.
+Im Projektverlauf nennt der Commit [`25ebe04`](https://github.com/unger-robotics/schreiben_md_pdf/commit/25ebe04) Claude in seiner Mitwirkungszeile. Dieser Nachweis gilt für den betreffenden Beitrag. Am 31.12.2026 unterstützte OpenAI Codex die Arbeiten im Bereich Vorlagenkennzeichnung und Leitfäden. Die Zuordnung fremder Inhalte richtet sich weiterhin nach ihrer Quelle.
