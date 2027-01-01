@@ -185,13 +185,13 @@ Diese Normen kommen im Fahrzeug dazu:
 
 Die Industrienorm EN 50005 mit Klemmen wie 11, 12, 14, A1 und A2 ist zurückgezogen. Das gilt für DIN EN 50005 in der Ausgabe 1977-07 und auf europäischer Ebene seit November 2010. DIN Media empfiehlt an ihrer Stelle DIN EN 60947-1. Deren aktuelle Ausgabe ist DIN EN IEC 60947-1 (VDE 0660-100) von 2022-03.
 
-**Kennbuchstaben der Hersteller:** Die Kennbuchstaben in VW-Stromlaufplänen sind ein eigenes Schema des Herstellers und keine DIN. Beispiele aus Stromlaufplänen für Golf und Bora:
+**Kennbuchstaben der Hersteller:** Die Kennbuchstaben in VW-Stromlaufplänen sind ein eigenes Schema des Herstellers und keine DIN. Beispiele aus Unterlagen von Volkswagen:
 
 | Buchstabe | Bedeutung | Beispiel |
 |------------|------------------------|--------------------------------------|
-| J | Steuergeräte und Relais | J220 Steuergerät für Motronic, J226 Relais für Anlasssperre und Rückfahrlicht |
-| G | Geber | G28 Geber für Motordrehzahl |
-| N | Ventile | N75 Magnetventil für Ladedruckbegrenzung |
+| J | Steuergeräte und Relais | J220 Steuergerät für Motronic (Volkswagen 2006, Blatt 1/4), J226 Relais für Anlasssperre und Rückfahrlicht (Volkswagen 1996, Blatt 20/2) |
+| G | Geber | G28 Geber für Motordrehzahl (Volkswagen 1996, Blatt 3/3) |
+| N | Ventile, auch Zündspulen | N75 Magnetventil für Ladedruckbegrenzung (Volkswagen 2006, Blatt 19/6), N70 Zündspule 1 mit Leistungsendstufe (Volkswagen 2007, S. 29) |
 
 ### Robotik und Maschinen
 
@@ -253,6 +253,12 @@ KiCad (o. J.d): *PCB Editor.* Handbuch zu KiCad 10.0. Gelesen ist der Anfang bis
 KiCad (o. J.e): *Quelltext zu den Optionen der Nummerierung.* Online unter [docs.kicad.org](https://docs.kicad.org/doxygen/panel__eeschema__annotation__options_8cpp_source.html). Abgerufen am 26.11.2026.
 
 KiCad (o. J.f): *Schematic Editor.* Handbuch zu KiCad 10.0. Gelesen ist der Anfang bis zu den Symbolen. Online unter [docs.kicad.org](https://docs.kicad.org/10.0/en/eeschema/eeschema.html). Abgerufen am 26.11.2026.
+
+Volkswagen (1996): Stromlaufpläne, Golf/Vento, Nr. 3, Dieselmotor 1,9 l mit 47 kW, Blatt 3/3, Ausgabe 04.1996, und Nr. 20, Automatisches Getriebe, Blatt 20/2, Ausgabe 03.1996.
+
+Volkswagen (2006): Stromlaufpläne, Golf/Vento, Nr. 1, Grundausstattung, Blatt 1/4, und Nr. 19, Turbodieselmotor 1,9 l mit 81 kW, Blatt 19/6. Ausgabe 08.2006.
+
+Volkswagen (2007): *Der 1,4l-90kW-TSI-Motor mit Turboaufladung.* Selbststudienprogramm 405, Nr. 000.2812.05.00, Technischer Stand 09.2007.
 
 Katalogeinträge zum Ausgabestand, abgerufen am 26.11.2026:
 

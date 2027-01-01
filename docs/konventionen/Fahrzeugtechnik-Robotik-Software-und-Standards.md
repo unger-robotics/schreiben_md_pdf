@@ -150,11 +150,12 @@ Bei 100 Hz beträgt die nominelle Zyklusdauer 10 ms. Die Zeitgrenze von 50 ms en
 | Projekt | Werkzeug und Lernschwerpunkt | Überprüfbares Ergebnis | Priorität |
 |-----------------------|--------------------------|-------------------------------------|--------------|
 | CAN-Lernprüfstand | C17, Stateflow, Python | T01 bis T07 im Modell und im C-Modul vergleichen, Abweichungen protokollieren | P1 |
-| AMR · autonomer mobiler Roboter | ESP32-S3, FreeRTOS, ROS 2 Jazzy | Zykluszeiten messen und die aus Raddrehungen berechnete Wegstrecke mit einer Referenzstrecke vergleichen | P1 |
+| AMR · autonomer mobiler Roboter | ESP32-S3, FreeRTOS | Zykluszeiten messen und die aus Raddrehungen berechnete Wegstrecke mit einer Referenzstrecke vergleichen | P1 |
 | RC-Servo-Roboterarm | JupyterLab, NumPy, MATLAB | Drehmoment bei 130 mm Hebelarm berechnen und Messreihen für 14 g und 26 g vergleichen | P1 |
 | Zehnkanal-Schaltmodul | C oder C++, PlatformIO, Oszilloskop | Taster entprellen und die Zuordnung aller zehn Kanäle eines Moduls prüfen | P1 |
 | Akku und Batteriemanagement | Simscape Electrical, Stateflow | Unterspannung und Sensorausfall im Modell simulieren und Zustandsverlauf dokumentieren | P2 |
 | Solarnachführung | MATLAB, Simulink, Stateflow | Sollwinkel und gemessene Neigung vergleichen, Fehlerfall simulieren | P2 |
+| AMR · Auswertung auf dem Pi 5 | ROS 2 Jazzy, C++17 | Sensordaten verarbeiten und die Odometrie an derselben Referenzstrecke prüfen | P2 |
 | AMR · paralleler Entwicklungsstand | ROS 2 Lyrical, C++20 | Aufgezeichnete Sensordaten mit beiden Softwareständen auswerten, ohne den Pi 5 umzustellen | P2 |
 
 ## 5. Werkzeuge und optionale Erweiterungen
