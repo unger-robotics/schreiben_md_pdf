@@ -26,14 +26,14 @@
 --     ebenfalls auf eine eigene Querformatseite, Überschriften direkt davor
 --     wandern mit. Nur für Inhalte, die im Hochformat nicht in die Textbreite
 --     passen (E10, 07.12.2026). Mit ::: {.quer .eng} sinkt dort \tabcolsep
---     auf 3pt: für Tabellen mit sehr vielen Spalten (FMEA mit 14 Spalten in
---     Dokument 20), deren schmale Zahlenspalten sonst überlaufen (13.12.2026).
+--     auf 3pt: für Tabellen mit sehr vielen Spalten (z. B. eine FMEA mit
+--     14 Spalten), deren schmale Zahlenspalten sonst überlaufen (13.12.2026).
 
 if not FORMAT:match("latex") then return {} end
 
 -- Der Pfad landet in rohem \includegraphics; --resource-path wirkt darauf nicht,
 -- und lualatex läuft in einem Temp-Verzeichnis. Darum hier über den Resource-Path
--- (Makefile: --resource-path=doku) auf einen absoluten Pfad auflösen.
+-- (Makefile: --resource-path=<Ordner der Notiz>:.) auf einen absoluten Pfad auflösen.
 local function aufloesen(pfad)
   if pandoc.path.is_absolute(pfad) then return pfad end
   local cwd = pandoc.system.get_working_directory()

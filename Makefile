@@ -2,14 +2,14 @@
 # Bilder im Text sind relativ zur Notiz. Pandoc durchsucht zusätzlich den Projektstamm.
 # Meta-Dateien (CLAUDE.md/README.md) sind keine Notizen -> vom PDF-Build ausnehmen
 # (haben kein Titel-Frontmatter und ließen den Build sonst mit "No \title" abbrechen).
-# Die Notizen liegen eine Ebene tief in Themenordnern (docs/projekt/, docs/hardware/,
-# ...); NOTES_DIRS findet jeden Ordner darin, ein neuer Ordner braucht keine
+# Die Notizen liegen eine Ebene tief in Themenordnern (docs/konventionen/,
+# docs/leitfaeden/); NOTES_DIRS findet jeden Ordner darin, ein neuer Ordner braucht keine
 # Änderung hier. Notizen direkt in docs/ werden weiter mitgebaut.
 NOTES := docs
 NOTES_DIRS := $(NOTES) $(patsubst %/,%,$(wildcard $(NOTES)/*/))
 SRC := $(filter-out %/CLAUDE.md %/README.md, $(foreach d,$(NOTES_DIRS),$(wildcard $(d)/*.md)))
 PDF := $(SRC:.md=.pdf)
-# Jede SVG in images/ und seinen Themenordnern (images/plaene/, images/lernen/, ...)
+# Jede SVG in images/ und seinen Themenordnern (images/leitfaeden/, ...)
 # bekommt ein PDF daneben (rsvg-convert, Regel unten). Die Musterregel images/%.pdf
 # passt auch auf Unterordner, weil % den Schrägstrich mitnimmt.
 SVG := $(wildcard images/*.svg images/*/*.svg)
@@ -118,7 +118,7 @@ ASSETS = latex/logo-jan-rund-klein.pdf latex/qr-github-unger-robotics.pdf
 $(ASSETS): ;
 
 # Notiz-Pfad aus dem Ziel ableiten ($$(basename $$@).md), nicht aus $$*: Bei Zielen mit
-# Verzeichnis (docs/projekt/x.pdf) enthält $$* in der zweiten Expansion nur den Stamm
+# Verzeichnis (docs/leitfaeden/x.pdf) enthält $$* in der zweiten Expansion nur den Stamm
 # ohne Verzeichnis (x) -- Titelbild und SVG-Abhängigkeiten fielen dann still weg.
 # Nicht $$(@:.pdf=.md) schreiben: Den Doppelpunkt liest Make als Regeltrenner
 # ("multiple target patterns").

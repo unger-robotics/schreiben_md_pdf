@@ -47,7 +47,7 @@
 % pdfpagemode=UseNone muss als PAKETOPTION an hyperref gehen: ein spätes
 % \hypersetup (via \AtBeginDocument) wird vom danach ladenden bookmark-Paket
 % wieder auf UseOutlines gesetzt -> Lesezeichen-Panel klappt sonst doch auf.
-% Bei pandoc >= 3.10 wird dieser -H-Header VOR \usepackage{hyperref} eingefügt,
+% Seit pandoc 2.18 steht dieser -H-Header VOR \usepackage{bookmark} (lädt hyperref),
 % daher greift die Option. (pdfstartview=Fit steht unten im \AtBeginDocument.)
 \PassOptionsToPackage{pdfpagemode=UseNone}{hyperref}
 
@@ -400,7 +400,7 @@
   {\AmrTagZitatAn\begin{tcolorbox}[amrkasten=amrcyan]}
   {\end{tcolorbox}\AmrTagZitatAus}}
 
-% ---------- Wikilink-Referenzen ([[...]] via callouts.lua) ----------
+% ---------- Wikilink-Referenzen ([[...]] via prewiki.py) ----------
 % Interne Vault-Verweise: farbig als Referenz kenntlich, nicht klickbar
 \newcommand{\wikiref}[1]{\textcolor{amrcyan}{#1}}
 
@@ -452,8 +452,8 @@
     \FV@bgcoloroverlap\baselineskip\z@\lineskip\z@}}}
 \makeatother
 
-% Syntaxfarben (§8) stehen seit 07.12.2026 im Theme latex/amr-code.theme, das
-% das Makefile mit --syntax-highlighting übergibt: Kommentar amrmut kursiv,
+% Syntaxfarben (§8) stehen seit 07.12.2026 im Theme latex/amr-code.theme;
+% das Makefile übergibt es mit --syntax-highlighting: Kommentar amrmut kursiv,
 % Schlüsselwort und Präprozessor amrcyan fett, Zeichenkette amrcodegreen, Zahl
 % und Konstante amrcodeorange, alles andere amrtxt. Kein Rot im Code.
 % pandoc definiert Token-Makros und Shaded nur, wenn das Dokument gehighlighteten
@@ -558,7 +558,7 @@
 \makeatother
 
 % ---------- Links & Öffnungs-Ansicht ----------
-% pandoc >= 3.10 fügt diesen Header VOR dem Laden von hyperref ein; daher
+% pandoc fügt diesen Header seit 2.18 VOR dem Laden von hyperref ein; daher
 % den Aufruf bis \begin{document} verzögern (dann ist hyperref sicher geladen
 % und unsere Farben überschreiben pandocs Default).
 % pdfstartview=Fit -> beim Öffnen ganze Seite ans Fenster angepasst (formatfüllend
@@ -736,8 +736,8 @@
 % ---------- KI-Kennzeichnung: Kopfzeile mit Symbol ----------
 % \kisymbol setzt einen dunklen Kreis mit „KI“.
 % \kizeile{...} setzt die ganze Kopfzeile eine Stufe kleiner (\small) mit dem
-% Symbol davor. kisymbol.lua erzeugt sie aus dem Absatz
-% „**KI:** Modell, … · **Version:** Datum“ (§18). TikZ ist über tcolorbox
+% Symbol davor, nur für eigenständige Dokumente (vorlage.tex). In Notizen macht
+% kisymbol.lua aus „**KI:** … · **Version:** …“ ein \AmrKISetzen (§18). TikZ ist über tcolorbox
 % (skins) schon geladen. baseline=(ki.base): „KI“ steht auf der Grundlinie
 % der Zeile, der Kreis ragt gleich weit nach oben und unten.
 % Kein Seitenumbruch in der Zeile (\interlinepenalty) und keiner dahinter
@@ -752,18 +752,18 @@
 
 % ---------- Branding Seite 1: Rund-Logo am Titel, GitHub-QR in der Ecke ----------
 % Logo (§15): hängt links vor der ersten Titelzeile (\AmrTitelLogo beim Titel),
-% 30pt = 10,6 mm breit, etwa das 1,6-fache der Versalhöhe des Titels; so groß
+% 30pt = 10,5 mm breit, etwa das 1,6-fache der Versalhöhe des Titels; so groß
 % ist auch das KI-Symbol im Verhältnis zu seiner Zeile. Seit Logo v04 zeigt es
 % Piktogramme, die in dieser Größe erkennbar bleiben. Bis 07.12.2026 stand es
 % mit 56pt, dann 42pt in der Ecke oben links. Seit Logo v05 ist es die
 % Kleinform ohne Code-Streifen als Vektor-PDF (logo-jan-rund-klein.pdf aus
-% skripte/export.sh); vorher logo-jan-rund-512.png, dessen Code-Streifen in
-% 10,6 mm nur Textur war.
+% skripte/export.sh im Repository logo); vorher logo-jan-rund-512.png, dessen Code-Streifen in
+% 10,5 mm nur Textur war.
 % QR-Code unten rechts, nur auf Seite 1 (Stern-Variante von
 % \AddToShipoutPictureFG). Ohne sichtbare URL, aber klickbar
 % (https://github.com/unger-robotics). Fallback: baut ein eigenständiges
 % Dokument ohne hyperref, wird \href zum reinen Bild.
-% Seit 07.12.2026 (§15) ein Vektor-PDF (skripte/qr_github.py): Inhalt
+% Seit 07.12.2026 (§15) ein Vektor-PDF (skripte/qr_github.py im Repository logo): Inhalt
 % HTTPS://GITHUB.COM/UNGER-ROBOTICS in Großbuchstaben, alphanumerisch
 % Version 2 mit 25 × 25 Modulen bei Fehlerkorrektur M (vorher PNG, Version 3,
 % 29 × 29 Module à 0,34 mm). Kante weiter 10 mm, also \AmrQRModul = 0,40 mm.

@@ -10,9 +10,9 @@ tags:
 
 # Einleitung
 
-**KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-12-07
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
-Ein „Hallo Welt“-Programm ist das kleinste vollständige Programm einer Sprache: Es gibt einen Text aus und zeigt dabei, wie Quelltext übersetzt oder interpretiert wird (siehe [[Grundlagen der Programmierung#Algorithmen|Grundlagen der Programmierung]], Abschnitt Algorithmen). In Python schreibt `print()` seine Argumente in den Textstrom `file`, ohne diese Angabe nach `sys.stdout` (Python Software Foundation 2026, Abschn. print). In C++ steuert das Objekt `std::cout` aus `<iostream>` die Ausgabe über den Standardstrom `stdout` von C (cppreference.com o.\ J.).
+Ein „Hallo Welt“-Programm ist ein kleines, vollständiges Programm: Es gibt einen Text aus und zeigt dabei, wie Quelltext übersetzt oder interpretiert wird (siehe [[Grundlagen der Programmierung#Algorithmen|Grundlagen der Programmierung]], Abschnitt Algorithmen). In Python schreibt `print()` seine Argumente in den Textstrom `file`, ohne diese Angabe nach `sys.stdout` (Python Software Foundation 2026, Abschn. print). In C++ steuert das Objekt `std::cout` aus `<iostream>` die Ausgabe über den Standardstrom `stdout` von C (cppreference.com o.\ J.).
 
 # Begriffe
 
@@ -74,6 +74,12 @@ Als Markdown-Notiz festgehalten:
 Ausgabe von `hallo.py` und `hallo`: **Hallo Welt!**
 ```
 
+In Code bleiben Wikilinks wie `[[Ziel|Alias]]` und Bildlinks wie `![Text](../images/beispiel.svg)` unverändert, auch im Shell-Test:
+
+```bash
+if [[ -x hallo ]]; then ./hallo; fi   # nur starten, wenn das Programm vorhanden ist
+```
+
 ## Ausgabe im Terminal
 
 Beide Programme liefern dieselbe Ausgabe:
@@ -94,9 +100,9 @@ Merkmale [KI-Ergänzung]:
 | Typisierung        | dynamisch             | statisch                    |
 | Dateiendung        | `.py`                 | `.cpp`                      |
 | Ausgabebefehl      | `print()`             | `std::cout <<`              |
-| Zeilen „Hallo Welt“ | 1 (minimal)          | 5 (minimal)                 |
+| Zeilen „Hallo Welt“ | 1 (minimal)          | 5 (übliche Schreibweise)    |
 
-Messwerte (Eigene Messung 2026, Messreihe 1):
+Messwerte (Claude 2026, Messreihe 1):
 
 | Programm           | Dateigröße in \unit{\kilo\byte} | Startzeit in \unit{\milli\second} | Speicher in \unit{\mebibyte} |
 |:-------------------|-----------------:|----------------:|---------------:|
@@ -105,7 +111,7 @@ Messwerte (Eigene Messung 2026, Messreihe 1):
 
 : Startzeit: Median aus 30 Starts; Speicher: größter belegter Arbeitsspeicher
 
-Der Python-Interpreter belegt mit \qty{8,0}{\mebibyte} fast dreizehnmal so viel Arbeitsspeicher wie das C++-Programm mit \qty{0,63}{\mebibyte} (Eigene Messung 2026, Messreihe 1).
+Der Python-Interpreter belegt mit \qty{8,0}{\mebibyte} fast dreizehnmal so viel Arbeitsspeicher wie das C++-Programm mit \qty{0,63}{\mebibyte} (Claude 2026, Messreihe 1).
 
 # Werkzeuge und Ablauf
 
@@ -169,7 +175,7 @@ $$
 
 > [!warning] Achtung
 >
-> Fehlt in C++ das `#include <iostream>`, bricht der Compiler mit `use of undeclared identifier 'std'` ab (Eigene Messung 2026, Messreihe 2).
+> Fehlt in C++ das `#include <iostream>`, bricht der Compiler mit `use of undeclared identifier 'std'` ab (Claude 2026, Messreihe 2).
 
 > [!danger] Gefahr
 >
@@ -217,9 +223,9 @@ Werkzeugkette im Überblick:
 
 # Literaturverzeichnis
 
-cppreference.com (o.\ J.): *std::cout, std::wcout.* Online unter [cppreference.com](https://en.cppreference.com/w/cpp/io/cout). Abgerufen am 27.11.2026.
+Claude (2026): *Hallo Welt in Python und C++.* Messung der KI Claude Opus 5.5 (Anthropic). Messreihe 1: Dateigröße (`stat`), Startzeit (`time.perf_counter`, Median aus 30 Starts) und größter belegter Arbeitsspeicher (`resource.getrusage`, `ru_maxrss`) von `hallo.py` und `hallo`. Messreihe 2: Übersetzen ohne `#include <iostream>`. Intel Core i5-10600, macOS 26.7.3, Python 3.14.10, Apple clang 21.0.0. 27.11.2026.
 
-Eigene Messung (2026): *Hallo Welt in Python und C++.* Ausgeführt mit Claude Opus 5.5 (Anthropic). Messreihe 1: Dateigröße (`stat`), Startzeit (`time.perf_counter`, Median aus 30 Starts) und größter belegter Arbeitsspeicher (`resource.getrusage`, `ru_maxrss`) von `hallo.py` und `hallo`. Messreihe 2: Übersetzen ohne `#include <iostream>`. Intel Core i5-10600, macOS 26.7.3, Python 3.14.10, Apple clang 21.0.0. 27.11.2026.
+cppreference.com (o.\ J.): *std::cout, std::wcout.* Online unter [cppreference.com](https://en.cppreference.com/w/cpp/io/cout). Abgerufen am 27.11.2026.
 
 Kaiser, U.; Guddat, M. (2014): *C/C++. Das umfassende Lehrbuch.* 5. Aufl. Bonn: Galileo Press. ISBN 978-3-8362-2757-5.
 

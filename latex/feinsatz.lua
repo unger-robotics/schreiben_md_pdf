@@ -17,7 +17,7 @@
 --      leerer erster Zeile, und über ihr stünde fast doppelt so viel Luft wie
 --      darunter. In der Notiz bleibt die Leerzeile vor $$ erlaubt.
 --   4. Literaturverzeichnis: Absätze unter einer Überschrift „Literaturverzeichnis“,
---      „Literatur“ oder „Quellen“ bekommen einen hängenden Einzug (AmrLiteratur).
+--      „Literatur“, „Quellen“ oder „Quellenverzeichnis“ bekommen einen hängenden Einzug (AmrLiteratur).
 --   5. Inline-Code: Umbruchstellen ohne Trennstrich nach „/“ und „_“, bei mehr
 --      als 20 Zeichen auch nach „-“ mitten im Wort. Nie nach „.“: die Dateiendung
 --      stünde sonst allein am Zeilenanfang („logo.“ / „svg“). Nie nach dem „-“ einer

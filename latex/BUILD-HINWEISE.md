@@ -5,8 +5,8 @@ und zeigt, wie Style (`amr-notes-style.tex`), Filter (`latex/*.lua`) und Helfer
 (`latex/*.py`) sie lösen. Die Schreibregeln für Notizen stehen in der Root-`README.md`
 unter „Schreibregeln für Notizen, die der Build verlangt“.
 
-Die Notizen liegen eine Ebene tief in Themenordnern `docs/<ordner>/` (projekt,
-hardware, messungen, lernen, buecher, leitfaeden), ihre PDFs entstehen daneben.
+Die Notizen liegen eine Ebene tief in Themenordnern `docs/<ordner>/` (derzeit
+`konventionen` und `leitfaeden`), einzelne direkt in `docs/`, ihre PDFs entstehen daneben.
 Das Makefile findet jeden Unterordner von `docs/` selbst; `make liste` zeigt die
 gefundenen Notizen. `make` läuft trotzdem im Root: Style, Filter und Schriften
 werden über `latex/…` geladen. Pfade ab Projektstamm bleiben für Titelbilder und
@@ -16,7 +16,8 @@ werden über `latex/…` geladen. Pfade ab Projektstamm bleiben für Titelbilder
 
 **Grundsatz:** Ein PDF unter `docs/` mit gleichnamiger `.md` ist ein Artefakt; `make
 clean` löscht es. Nach jeder Änderung an Style oder Filter erst neu bauen
-(`make -B docs/<ordner>/<notiz>.pdf`), dann Fehler suchen.
+(`make docs/<ordner>/<notiz>.pdf`, `-B` nur nach dem Austausch einer Schrift), dann Fehler
+suchen.
 
 **Abschnittsnummern sind fest.** Filter, Style und `README.md` verweisen darauf
 (z. B. `loesungen.lua` → §12, `querformat.lua` → §10). Neue Themen bekommen die
@@ -38,7 +39,7 @@ und, wo möglich, **Prüfen**.
 | 7  | Callout schluckt seinen Inhalt          | stiller Fehler           | Markdown                                       |
 | 8  | Code-Farben, Token-Fallbacks            | Abbruch ohne Fallback    | Style, `amr-code.theme`, `mdcode.lua`          |
 | 9  | `siunitx.sty` fehlt                     | Abbruch                  | TeX Live                                       |
-| 10 | SVG-Grafiken                            | Abbruch / falscher Satz  | Makefile, `querformat.lua`, `svgrefs.py`       |
+| 10 | SVG-Grafiken                            | Abbruch / falscher Satz  | Makefile, `querformat.lua`, `svgrefs.py`, `cidmap.py` |
 | 11 | Zeichen aus Formeln fallen aus          | Warnung                  | Markdown                                       |
 | 12 | `<details>`-Lösungen                    | stiller Fehler           | `loesungen.lua`                                |
 | 13 | Code-Ligaturen                          | stiller Fehler           | Style                                          |
@@ -50,6 +51,7 @@ und, wo möglich, **Prüfen**.
 | 19 | Satz-Feinheiten (Titel, Formel, Literatur, Inline-Code, Kasten) | Layout | `feinsatz.lua`, Style                  |
 | 20 | LuaLaTeX und Tagging (PDF/UA-2, PDF/A-4f) | Abbruch / stiller Fehler | Makefile, Style, `querformat.lua`, `cidmap.py`, `pruefen.py` |
 | 21 | Acrobat kann Oswald nicht entnehmen     | Meldung in Acrobat       | `fonts/Oswald-Regular.ttf`, `fonts/Oswald-SemiBold.ttf`, `pruefen.py` |
+| 22 | `[[…]]` und Bildlinks in Codebeispielen | Abbruch / stiller Fehler | `prewiki.py`, `svgrefs.py`                     |
 
 „Stiller Fehler“ heißt: kein Abbruch, keine Warnung, der Fehler zeigt sich nur
 im PDF.
@@ -64,7 +66,7 @@ make -B > build.log 2>&1
 grep -n '^\[WARNING\]' build.log                    # §2, §11: muss leer bleiben
 N=docs/testnotiz
 pdftotext -layout $N.pdf - > text.txt
-grep -n 'qty\|textbackslash' text.txt              # §7: muss leer bleiben
+grep -n 'qty\|textbackslash\|wikiref' text.txt     # §7, §22: muss leer bleiben
 grep -n '\^[:<>+&/=-]' text.txt                    # §13: muss leer bleiben
 grep -c 'zurück zur Aufgabe' text.txt              # §12: = Zahl der <details>-Blöcke
 qpdf --json=2 --json-key=qpdf $N.pdf \
@@ -73,7 +75,7 @@ pdffonts $N.pdf                                    # Spalte emb überall „yes�
 make pruefen                                       # §20: alle PDFs „ok“, Exit 0
 python3 latex/prewiki.py < $N.md | pandoc - -f markdown -t latex \
   --lua-filter=latex/tabellenumbruch.lua \
-  | grep -c 'AmrBrauchtPlatz'                       # §16: = Zahl der Tabellen
+  | grep -c 'AmrBrauchtPlatz'                       # §16: = Zahl der Tabellen auf oberster Ebene (Testnotiz: 2)
 ```
 
 `grep 'WARN'` ohne `^\[` träfe auch die Rezeptzeile mit der Titelbild-Warnung,
@@ -86,8 +88,8 @@ die `make` vor jeder Notiz ausgibt. Danach die Seiten ansehen
 **Symptom:** Abbruch beim ersten PDF:
 `! Undefined control sequence. l.… \hypersetup`.
 
-**Ursache:** Seit pandoc 3.10 steht der `-H`-Header in der Präambel **vor**
-`\usepackage{hyperref}`. Ein direktes `\hypersetup` trifft auf ein noch nicht
+**Ursache:** Seit pandoc 2.18 steht der `-H`-Header in der Präambel **vor**
+`\usepackage{bookmark}`, das hyperref lädt. Ein direktes `\hypersetup` trifft auf ein noch nicht
 geladenes Paket.
 
 **Fix (Style):** `\hypersetup` nur in `\AtBeginDocument{…}`. Dort überschreiben
@@ -101,9 +103,11 @@ Stellen nicht zusammenlegen.
 ## 2. `Missing character: There is no ✓ (U+2713)`
 
 **Symptom:** Warnung ohne Abbruch:
-`[WARNING] Missing character: There is no … in font …`. Im PDF fehlt das Zeichen.
+`[WARNING] Missing character: There is no … in font …`. Im PDF fehlt das Zeichen,
+`make pruefen` meldet es als `.notdef`.
 
-**Ursache:** Pagella und DejaVu Serif enthalten viele Symbole nicht.
+**Ursache:** Jede Schrift enthält nur einen Teil der Symbole: Pagella fehlt etwa ☐, Oswald
+auch ✓ und →.
 
 **Fix (Style):** Je Zeichen eine Zeile im Glyphen-Fallback-Block, Codepoint
 hexadezimal:
@@ -137,12 +141,11 @@ oft mit dem Folgefehler `Illegal pream-token`.
 `.sty`-Datei. Dort ist `@` kein Buchstabe; `\amr@x` zerfällt in `\amr` und Text.
 
 **Regel (Style):** Eigene Makros ohne `@` benennen (`\amrOldLongtable`, `\amrZelle`,
-`\AmrBrauchtPlatz`). Kernel-Interna wie `\insert@column`, `\@title` oder
+`\AmrBrauchtPlatz`). Interna von LaTeX und Paketen wie `\insert@column`, `\@title` oder
 `\verbatim@font` nur innerhalb von `\makeatletter … \makeatother`.
 
 `\rowcolors` funktioniert, obwohl pandoc `xcolor` ohne die Option `table` lädt,
-weil der Style danach `colortbl` lädt. `\usepackage[table]{xcolor}` im Style
-gäbe einen Options-Clash. Kopfbalken, Streifen und Randbreite der `longtable`
+weil der Style danach `colortbl` lädt. Kopfbalken, Streifen und Randbreite der `longtable`
 sind im Style kommentiert; vor Änderungen dort lesen.
 
 ## 5. Mathe-Schrift und Task-List-Checkboxen
@@ -170,7 +173,7 @@ hellen Grund abgedunkelt. Die gedämpften Akzente sind Absicht und nicht zu
 „korrigieren“. Neue Farben nur aus dieser Palette ableiten.
 
 Seit 07.12.2026 gibt es nur noch ein Rot: `amrred` = `#C1121F`, das
-Flächenrot der Palette (Logo-Rot). Es färbt nur Tag-Chips und Gefahr-Kästen.
+Flächenrot der Palette (Logo-Rot). Es färbt nur Tag-Chips, Gefahr-Kästen und ⛔.
 `amrwarm` bleibt als Alias (`\colorlet{amrwarm}{amrred}`), damit ältere
 Verweise weiter bauen; nicht wieder zu einer eigenen Farbe machen. Das frühere
 `amrred` `#C21E3C` und `amrcheckred` `#FF3B5C` entfallen. Das Linienrot
@@ -185,35 +188,30 @@ Verweise weiter bauen; nicht wieder zu einer eigenen Farbe machen. Das frühere
 - `amrgreen` `#0B8A3E` und `amrorange` `#C25E0F` sind Flächen- und Linienfarben. Als
   Schrift erreichen sie auf Weiß nur 4,45:1 und 4,28:1, auf dem Code-Panel `#F2F6FA`
   4,1:1 und 3,95:1. Für Code (§8), ✓, ⚠ und Schrift in Grafiken stehen die Ableger
-  `amrcodegreen` `#0A813A` und `amrcodeorange` `#B1560E` mit 5,0:1 und 4,6:1.
+  `amrcodegreen` `#0A813A` und `amrcodeorange` `#B1560E` mit je 5,0:1 auf Weiß
+  und 4,6:1 auf dem Panel.
   Für ✓ und ⚠ genügten als Bildzeichen 3:1.
 - `amrline` ist Schmuck (Linien, Umbruchpfeil im Code) und trägt keinen Text.
 
 Werte und Herkunft stehen bei den `\definecolor`-Zeilen im Style.
 
-## 7. Callout schluckt seinen Inhalt: rohes `\qty{…}` im PDF
+## 7. Callout schluckt seinen Inhalt
 
 **Symptom:** Build ohne Fehler und Warnung. Im Kasten klebt der ganze Text fett
-in der Titelzeile, dazu Rohcode wie `\{}qty{12}{\{}volt}`.
+in der Titelzeile. `\qty{…}` und Wikilinks fehlen dort ganz, nur `\qty` innerhalb
+von `$…$` steht als Rohcode da, etwa `\{}qty{12}{\{}volt}`.
 
 **Ursache:** `callouts.lua` nimmt den ersten Absatz des Blockzitats als Titel und
-gibt ihn als escapten Rohtext aus. Fehlt nach `> [!typ] Titel` die Leerzeile `>`,
+gibt nur dessen reinen Text aus. Fehlt nach `> [!typ] Titel` die Leerzeile `>`,
 ist der ganze Kasten ein Absatz und landet im Titel.
 
-**Regel (Markdown, nicht im Filter):**
-
-- Nach der Titelzeile folgt eine Zeile `>`.
-- Im Titel weder Mathe noch `\qty` noch Wikilinks.
-- Im Kasten echte Listen (`> 1.`, `> -`), sonst laufen Zeilen zu einem Absatz
-  zusammen.
-
-Siehe Root-`README.md`, Punkt „Callouts“.
+**Regel (Markdown, nicht im Filter):** Root-`README.md`, Punkt „Callouts“.
 
 **Prüfen:**
 
 ```bash
-awk '/^> \[!/{t=NR; titel=$0; getline; if ($0 != ">") print FILENAME":"t": "titel}' docs/*/*.md
-pdftotext -layout docs/<ordner>/<notiz>.pdf - | grep "qty\|textbackslash"   # muss leer bleiben
+awk '/^> \[!/{t=FNR; titel=$0; getline; if ($0 != ">") print FILENAME":"t": "titel}' docs/*.md docs/*/*.md
+pdftotext -layout docs/<ordner>/<notiz>.pdf - | grep "qty\|textbackslash"   # findet nur Rohcode aus $…$
 ```
 
 ## 8. Code-Farben und Token-Fallbacks
@@ -259,8 +257,8 @@ einer Linux-Sandbox). Dasselbe gilt für `pdflscape.sty` (§10).
 
 **Prüfen:** `kpsewhich siunitx.sty pdflscape.sty` liefert zwei Pfade.
 
-**Binärpräfixe (Style):** siunitx kennt KiB, MiB und GiB nicht. Der Style
-erklärt `\kibibyte`, `\mebibyte` und `\gibibyte` (`\DeclareSIUnit`); in der
+**Binärpräfixe (Style):** siunitx setzt `\mebi\byte` aus Präfix und Einheit zusammen.
+Weil der Style `\byte` als „Byte“ erklärt, stünde dort „MiByte“. Der Style erklärt deshalb `\kibibyte`, `\mebibyte` und `\gibibyte` (`\DeclareSIUnit`); in der
 Notiz `\unit{\mebibyte}` bzw. `\qty{8,0}{\mebibyte}`. `\kilo\byte` bleibt
 für dezimale Kilobyte.
 
@@ -271,7 +269,7 @@ wird zur Bildunterschrift, den Alternativtext liefert `<desc>` (§20). Die Attri
 Obsidian:
 
 ```markdown
-![Blatt 1, Übersichtsschaltplan …](../../images/plaene/rc-servo-uebersichtsplan.svg){width=100%}
+![Bildunterschrift …](../../images/breiter-plan.svg){width=100%}
 ![Bildunterschrift …](../../images/datei.svg){width=70%}
 ```
 
@@ -287,9 +285,6 @@ Querformat nur für Inhalt, der im Hochformat nicht passt (Entscheidung
 im Hochformat lesbar bleibt, bekommt `{.hoch}` oder eine Breite. Die Kopfzeile
 der Querformatseite zeigt den laufenden Abschnitt (pdflscape verliert sonst
 die Marke; der Style setzt sie in `\LS@rot` neu).
-
-Absolute Breiten gehen in `cm`, `mm`, `in` und `pt`; `{.hoch}` ohne `width` heißt
-volle Breite.
 
 **SVG skalierbar anlegen:**
 
@@ -308,7 +303,7 @@ s_\mathrm{PDF} = s_\mathrm{SVG} \cdot \frac{w \cdot b_\mathrm{Satz}}{b_\mathrm{v
 $$
 
 - Text mit Leerzeichen am Anfang eines `<tspan>` braucht `xml:space="preserve"`,
-  sonst fasst rsvg sie weg (`$python3` statt `$ python3`).
+  sonst entfernt rsvg es (`$python3` statt `$ python3`).
 - Schriften: `font-family="TeX Gyre Pagella"` für Beschriftungen,
   `"JetBrains Mono"` für Namen und Code. Das Makefile ruft `rsvg-convert` mit
   `FONTCONFIG_FILE=latex/fonts.conf` und `PANGOCAIRO_BACKEND=fc` auf; so kommen
@@ -346,8 +341,8 @@ $$
    geänderte Grafik baut so Grafik-PDF und Notiz-PDF neu, und
    `make docs/<ordner>/<notiz>.pdf` baut fehlende Grafik-PDFs vorher mit.
    - Den Pfad der Notiz leitet die Regel aus dem Ziel ab (`$$(basename $$@).md`),
-     nicht aus `$$*`. Bei `docs/projekt/x.pdf` enthält `$$*` in der zweiten Expansion nur
-     `x`. Symptom: `make -n docs/projekt/x.pdf` meldet `sed: x.md: No such file`, die
+     nicht aus `$$*`. Bei `docs/leitfaeden/x.pdf` enthält `$$*` in der zweiten Expansion nur
+     `x`. Symptom: `make -n docs/leitfaeden/x.pdf` meldet `sed: x.md: No such file`, die
      Grafik-PDFs fehlen in den Voraussetzungen, und `querformat.lua` bindet ein
      nicht vorhandenes PDF ein.
    - `$$(@:.pdf=.md)` geht nicht: Den Doppelpunkt liest Make als Regeltrenner
@@ -360,7 +355,7 @@ $$
 
 **Fehlerbild „keine Bildunterschrift, falsche Größe“:** Das Bild steht nicht
 allein im Absatz oder hat keinen Text in `[…]`. Dann entsteht keine Figure, pandoc
-setzt `\includesvg` und wandelt die SVG selbst um.
+wandelt die SVG selbst in ein PDF um und bindet es ohne Unterschrift ein.
 
 **Warnung:** Nie `![[images/bild.svg]]` schreiben. `prewiki.py` macht aus jedem
 `[[…]]` ein `\wikiref{…}`, das `!` bleibt als Text stehen, und `svgrefs.py` findet
@@ -375,7 +370,7 @@ scheitert, weil Make die Klammern der Regex mitzählt. Symptom:
 
 **Symptom:** `[WARNING] Missing character: There is no ₃ (U+2083)` oder dieselbe
 Meldung für U+1D6FA (mathematisches Omega) in `texgyrepagella-regular`. In der
-Ausgabe von `pdftotext` steht an der Stelle ein Ersatzkasten (U+25AF).
+Ausgabe von `pdftotext` steht für `₃` das Ersatzzeichen U+FFFD, das Omega fehlt ganz.
 
 **11a Tiefgestellte Ziffern** (`C₃H₂F₄` als Unicode):
 
@@ -419,22 +414,15 @@ Rücksprunglink. In Obsidian bleibt der Block aufklappbar. Nicht offensichtlich:
   RawBlock oder zusammen mit `<details>` in einem RawBlock. Der Filter erkennt
   alle drei Formen; fehlt eine, steht „Lösung“ als nackter Absatz im Anhang.
 - Eigene ASCII-Anker `aufgabe-marke-N`, weil pandocs Identifier Umlaute enthalten.
-- Hinsprung über `\hyperref[loesung-N]`, nicht `\hyperlink`: pandoc 3 schreibt an
+- Hinsprung über `\hyperref[loesung-N]`, nicht `\hyperlink`: pandoc schreibt seit 3.1.6.2 an
   Überschriften nur `\label{id}`, kein `\hypertarget`. Ein `\hyperlink` sähe aus
   wie ein Link und spränge nirgendwohin.
 - Ohne `<details>` gibt der Filter `nil` zurück, es entsteht kein leerer Anhang.
 - Das Kurzlabel des Knopfs kommt aus der letzten Überschrift `Aufgabe <Kennung>`,
   sonst aus einer laufenden Nummer.
 
-**Prüfen:**
-
-```bash
-pdftotext -layout <notiz>.pdf - | grep -c "zurück zur Aufgabe"   # = Zahl der <details>
-qpdf --json=2 --json-key=qpdf <notiz>.pdf | python3 latex/linkziele.py
-```
-
-Die erste Zeile zählt nur die Rücksprünge. Ob die Knöpfe auch springen, zeigt
-`linkziele.py`: Es gleicht jedes interne Linkziel mit den benannten Zielen des
+**Prüfen:** Prüfliste oben, Zeilen §12. `grep -c` zählt nur die Rücksprünge. Ob die Knöpfe
+auch springen, zeigt `linkziele.py`: Es gleicht jedes interne Linkziel mit den benannten Zielen des
 PDF ab, meldet fehlende mit `fehlt: …` und endet dann mit Exit-Code 1.
 
 ## 13. Code-Ligaturen in JetBrains Mono
@@ -450,8 +438,7 @@ wird daraus `^>`, `std^:cout ^<` oder `g^+`.
 Code wird nie mit Trennstrich getrennt; Umbruchstellen im Inline-Code setzt
 `feinsatz.lua` (§19). In SVG-Grafiken hilft `calt` nicht, siehe §10.
 
-**Prüfen:** `pdftotext -layout <notiz>.pdf - | grep '\^[:<>+&/=-]'` muss leer
-bleiben.
+**Prüfen:** Prüfliste oben, Zeile §13.
 
 ## 14. Seitenumbruch vor Code und Grafik (`codeblock.lua`, `\AmrBrauchtPlatz`)
 
@@ -502,8 +489,7 @@ noch passte, sprang auf die nächste Seite und ließ unten ein Drittel leer.
 Dabei ist $h$ die Zahl der mitgenommenen Überschriften und $z$ die Zeichenzahl
 des Einleitungsabsatzes ($e = 0$ ohne Einleitung). Blöcke bis 20 Zeilen bleiben
 also ganz; längere dürfen umbrechen, nur Überschrift, Einleitung und die ersten
-6 Zeilen bleiben zusammen. Der Fließtext-Zeilenabstand ist größer als eine
-Codezeile; deshalb die eigene Einheit `\AmrCodeZeile`.
+6 Zeilen bleiben zusammen.
 
 `codeblock.lua` läuft vor `mdcode.lua`, weil dieses ```` ```markdown ````-Blöcke in
 RawBlocks umwandelt.
@@ -514,7 +500,7 @@ gemessenen Höhe statt einer Schätzung:
 
 **Zitate und Callouts (`feinsatz.lua`, §19):** Ein Absatz auf „:“ direkt vor
 einem Zitat oder Callout bleibt mit dessen Anfang zusammen, samt Überschriften
-davor: `\AmrBrauchtPlatz{(4{,}5 + e + 3h)\baselineskip}`.
+davor: `\AmrBrauchtPlatz{(4.5 + e + 3h)\baselineskip}`.
 
 **Grenze:** Die Filter wirken nur auf der obersten Blockebene. In Callouts
 (tcolorbox) und Listen gibt es keinen Zusammenhalt.
@@ -528,9 +514,9 @@ fehlt am Logokreis oben und links ein Streifen, und der QR-Code ist nicht mehr
 lesbar.
 
 **Ursache:** Drucker lassen am Papierrand 3 bis 5 mm unbedruckt, Tintenstrahler
-unten oft mehr. Mit $1\,\mathrm{pt} = \tfrac{25{,}4}{72}\,\mathrm{mm} \approx
-0{,}353\,\mathrm{mm}$ lag der frühere Abstand von $8\,\mathrm{pt} \approx
-2{,}8\,\mathrm{mm}$ außerhalb des Druckbereichs; die QR-Module begannen schon
+unten oft mehr. Mit
+$1\,\mathrm{pt} = \tfrac{25{,}4}{72{,}27}\,\mathrm{mm} \approx 0{,}351\,\mathrm{mm}$
+lag der frühere Abstand von $8\,\mathrm{pt} \approx 2{,}8\,\mathrm{mm}$ außerhalb des Druckbereichs; die QR-Module begannen schon
 bei $4{,}6\,\mathrm{mm}$.
 
 **Fix (Style):** Die QR-Module beginnen $7{,}7\,\mathrm{mm}$ vom rechten und
@@ -540,7 +526,7 @@ Fußzeile; das QR-Bild endet bei $6{,}1 + 13{,}2 \approx 19\,\mathrm{mm}$ und
 berührt den Text nicht.
 
 **QR-Code (seit 07.12.2026 Vektor):** `latex/qr-github-unger-robotics.svg`
-und `.pdf` erzeugt `skripte/qr_github.py` (segno, PDF über `rsvg-convert`, weil
+und `.pdf` erzeugt `skripte/qr_github.py` im Repository `logo` (segno, PDF über `rsvg-convert`, weil
 xdvipdfmx, bis 01.01.2027 Teil des Builds mit XeLaTeX, segnos PDF ablehnte). Die URL steht in Großbuchstaben
 (`HTTPS://GITHUB.COM/UNGER-ROBOTICS`): Im alphanumerischen Modus reicht
 Version 2 mit 25 × 25 Modulen statt Version 3 mit 29, Fehlerkorrektur M. Die
@@ -563,7 +549,7 @@ Druckversuch.
 
 **Logo:** Es steht nicht mehr in der Ecke, sondern hängt links vor der ersten
 Titelzeile (`\AmrTitelLogo` im Titel-Block), `\AmrLogoBreite`
-$= 30\,\mathrm{pt} \approx 10{,}6\,\mathrm{mm}$ (vorher 56, dann 42 pt),
+$= 30\,\mathrm{pt} \approx 10{,}5\,\mathrm{mm}$ (vorher 56, dann 42 pt),
 `\AmrLogoAbstand` $= 9\,\mathrm{pt}$ zum Titel. Seine linke Kante liegt
 $16\,\mathrm{mm}$ vom Papierrand, der Druckbereich ist kein Thema mehr. In
 dieser Größe ist es ein Signet wie das KI-Symbol vor seiner Zeile. Seit Logo
@@ -574,12 +560,12 @@ kein Rasterbild mehr. Größer: `\AmrLogoBreite` auf $42\,\mathrm{pt}$ setzen.
 
 **Prüfen:** Seite 1 in tatsächlicher Größe drucken, den QR-Code mit dem Handy
 scannen. Dazu Seite 1 mit 300 dpi rendern (A4 = 2481 × 3508 px) und einen
-5-mm-Rahmen einzeichnen, $5\,\mathrm{mm} \cdot \tfrac{300}{25{,}4\,\mathrm{mm}}
-\approx 59\,\mathrm{px}$. Logo und QR-Code müssen ganz innerhalb liegen:
+5-mm-Rahmen einzeichnen,
+$5\,\mathrm{mm} \cdot \tfrac{300}{25{,}4\,\mathrm{mm}} \approx 59\,\mathrm{px}$. Logo und QR-Code müssen ganz innerhalb liegen:
 
 ```bash
-pdftoppm -r 300 -f 1 -l 1 -png <notiz>.pdf s1
-magick s1-1.png -fill none -stroke red -strokewidth 3 \
+pdftoppm -r 300 -f 1 -l 1 -singlefile -png <notiz>.pdf s1
+magick s1.png -fill none -stroke red -strokewidth 3 \
   -draw "rectangle 59,59 2422,3449" s1-rand.png
 ```
 
@@ -633,18 +619,9 @@ die Rückwärtssuche, eine Überschrift gehört also nie zu zwei Blöcken.
 brechen weiter an jeder Reihe um, auch vor der letzten; eine einzelne Reihe mit
 wiederholtem Kopf auf der Folgeseite bleibt möglich. Die Schätzung liegt eher
 zu hoch: An der Kfz-Tabelle der Normen-Notiz ergab sie $23{,}6$ Zeilenabstände,
-gesetzt waren es rund $19$.
+gesetzt waren es rund $19$. Der Preis ist derselbe wie in §14.
 
-**Preis:** Auf der verlassenen Seite bleibt unten mehr Weißraum.
-
-**Prüfen:**
-
-```bash
-python3 latex/prewiki.py < <notiz>.md | pandoc - -f markdown -t latex \
-  --lua-filter=latex/tabellenumbruch.lua | grep -c 'AmrBrauchtPlatz'
-```
-
-Die Zahl ist die der Tabellen auf der obersten Ebene. Danach die Seiten ansehen
+**Prüfen:** Prüfliste oben, Zeile §16. Die Zahl ist die der Tabellen auf der obersten Ebene. Danach die Seiten ansehen
 (`pdftoppm -r 60 -png <notiz>.pdf s`).
 
 ## 17. `%` oder `#` in einer Web-URL (`linkfussnoten.lua`)
@@ -677,10 +654,8 @@ Die Links enthalten `%C3%BC` usw. wie in der Notiz.
 **KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-11-27
 ```
 
-Genannt wird nur das zuletzt beteiligte Modell (seit 07.12.2026, vorher mit
-„überarbeitet von <Modell>“). Der Zusatz „von Jan Unger gepromptet und
-korrigiert“ steht nur, wenn er zutrifft; ohne ihn lautet die Zeile
-`**KI:** Claude Opus 5.5 · **Version:** 2026-11-27`. Die Version ersetzt das
+Welche Angaben hineingehören, regelt die Root-`README.md` unter „Kopfzeile jeder
+Notiz“. Die Version ersetzt das
 Datum: Ohne `datum:`/`erstellt:` im YAML-Kopf ist `\@date` nur die KI-Zeile,
 und der Titelblock hat keine eigene Datumszeile.
 
@@ -690,7 +665,7 @@ teilt ihn am „·“ und setzt `\AmrKISetzen{Text}{Version}` vor das Datum
 (`meta.date`; `-V header-includes` im Makefile würde Metadaten-Includes
 überschreiben). Der Style (`\AmrKIBlock`) setzt die Zeile `\small` in `amrmut`
 mit dem Symbol `\kisymbol` davor. Passt alles in eine Zeile, steht
-„Text · Version“; sonst hängt der Text unter dem Symbol ein, und „Version: …“
+„Text · Version“; sonst stehen die Folgezeilen bündig hinter dem Symbol, und „Version: …“
 bekommt eine eigene Zeile ohne Trennpunkt.
 
 `kisymbol.lua` steht nicht im Makefile; `callouts.lua` lädt es in seinen letzten
@@ -703,7 +678,7 @@ steht. Größe des Symbols: im Style bei `\kisymbol`.
 **Prüfen:**
 
 ```bash
-pdftotext -layout <notiz>.pdf - | grep -n 'KI-Nutzung\|KI:'   # muss leer bleiben
+pdftotext -layout <notiz>.pdf - | grep -n '^ *KI-Nutzung:\|^ *KI:'   # muss leer bleiben
 pdftotext -layout <notiz>.pdf - | grep -n '^ *KI '             # die Kopfzeile
 ```
 
@@ -719,8 +694,8 @@ kein anderer Filter abdeckt:
    `# Quellen` bleibt samt Unterpunkten, wie sie ist. Ohne das Aufrücken
    stünde bei `# Titel` / `## Abschnitte` / `# Quellen` in der Kopfzeile bis
    zu den Quellen nur „Inhaltsverzeichnis“. Der Titel im YAML-Kopf und die H1
-   müssen dafür wörtlich gleich sein. Ein gerades `"` am Ende eines Titels
-   schneidet das `sed` im Makefile ab: typografische Anführungszeichen „…“
+   müssen dafür wörtlich gleich sein. Ab dem ersten geraden `"` im Titel
+   schneidet das `sed` im Makefile alles ab: typografische Anführungszeichen „…“
    verwenden.
 2. **Zitat und Kasten:** Zusammenhalt mit dem Einleitungsabsatz (§14).
 3. **Abgesetzte Formeln:** Ein Absatz, der nur aus `$$…$$` besteht, wird an den
@@ -737,10 +712,10 @@ kein anderer Filter abdeckt:
    Option:** `g++ -Wextra -c` riss am Zeilenende in `-` / `c` (geändert
    01.01.2027). **Nie nach dem Punkt:** sonst steht die
    Dateiendung allein am Zeilenanfang (`master/logo-jan-quadrat.` / `svg`,
-   gesehen in der Farb-Doku v06; geändert 08.12.2026 in `logo3`).
+   gesehen in der Farb-Doku v06; geändert 08.12.2026).
    **Halbgeviertstrich zwischen zwei Codestücken** (`` `a.pdf`–`b.pdf` ``): Umbruch
    danach erlaubt, auch in Überschriften. XeLaTeX brach dort von selbst um, LuaLaTeX
-   nicht; die Überschrift lief aus der Seite (gesehen 01.01.2027 in roboterarm).
+   nicht; die Überschrift lief aus der Seite (gesehen 01.01.2027).
 6. **Ebene 6:** `######` setzt der Filter wie `#####`. Pandoc schriebe es sonst als
    gewöhnlichen Absatz, und die Überschrift fehlte in der Struktur (§20).
 7. **Leeres Inhaltsverzeichnis:** Hat die Notiz keine Überschrift bis zur Tiefe von
@@ -884,8 +859,8 @@ Schrift ‚ENDTGW+Oswald-Regular‘ konnte nicht entnommen werden. Einige Zeiche
 möglicherweise nicht korrekt angezeigt bzw. gedruckt.“ Nach „OK“ sieht Seite 1 richtig
 aus. Der Build und veraPDF melden nichts.
 
-**Ursache:** Mit Tagging setzt LuaLaTeX zwischen die Wörter echte Leerzeichen (§20).
-Das Leerzeichen in Oswald (Glyphe 700) hat in der Schriftdatei 0 Byte, LuaLaTeX bettet
+**Ursache:** Mit Tagging setzt LuaLaTeX zwischen die Wörter echte Leerzeichen.
+Das Leerzeichen in Oswald (Glyphe 700) hat im Original 0 Byte, LuaLaTeX bettet
 dafür 12 Nullbytes ein: eine Glyphe mit Daten, aber ohne Kontur. Daran stört sich
 Acrobat. Es nennt die zuerst gesetzte Schrift, hier Oswald SemiBold im Titel; sie
 heißt in der Schriftdatei ebenfalls „Oswald-Regular“.
@@ -928,3 +903,17 @@ stehen nicht in `DEPS`, nach dem Austausch also `make -B`.
 
 **Prüfen:** `make pruefen` meldet „Glyphe 700 besteht aus Nullbytes“ (`nullglyphen` in
 `pruefen.py`). Ob Acrobat still bleibt, zeigt nur das Öffnen in Acrobat.
+
+## 22. `[[…]]` und Bildlinks in Codebeispielen (`prewiki.py`, `svgrefs.py`)
+
+**Symptom:** Im Codeblock steht `\wikiref{Ziel}` statt `[[Ziel]]`, auch aus `if [[ … ]]` in
+einem Shell-Beispiel. In Inline-Code zerfällt die Tabelle oder der Absatz ab dieser Stelle.
+`make pruefen` meldet beides nicht. Ein Bildlink auf eine nicht vorhandene SVG in Inline-Code
+bricht den Build ab: `No rule to make target`.
+
+**Ursache:** Beide Helfer suchten bis 01.01.2027 im ganzen Text, auch im Code.
+
+**Fix:** Sie überspringen Codeblöcke (auch im Blockzitat) und Inline-Code. Inline-Code endet
+für sie spätestens am Absatz, ein einzelner Backtick verschluckt also nichts.
+
+**Prüfen:** Die Testnotiz enthält beide Fälle. Prüfliste oben, Zeile §22.
