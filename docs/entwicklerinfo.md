@@ -17,7 +17,7 @@ make -B -j6
 make pruefen
 ```
 
-Der Neubau dauert auf dem Rechner unten rund 30 Sekunden. `make pruefen` endet mit „… PDFs erfüllen PDF/UA-2 und PDF/A-4f“, jeder Verstoß bricht ab. Damit ist der Ausgangszustand in Ordnung. Verweise wie „§7“ meinen die Abschnitte der [Build-Hinweise](../latex/BUILD-HINWEISE.md).
+Der Neubau dauert auf dem Rechner unten rund 35 Sekunden. `make pruefen` endet mit „… PDFs erfüllen PDF/UA-2 und PDF/A-4f“, jeder Verstoß bricht ab. Damit ist der Ausgangszustand in Ordnung. Verweise wie „§7“ meinen die Abschnitte der [Build-Hinweise](../latex/BUILD-HINWEISE.md).
 
 ## Entwicklungsrechner
 
@@ -36,7 +36,7 @@ Abgelesen am 01.01.2027:
 | qpdf | 12.4.4 | Schrift-Eintrag ergänzen, PDF auslesen |
 | Python | 3.14.11, nur Standardbibliothek | Helfer in `latex/` |
 | GNU Make | 3.81 | Ablauf |
-| veraPDF | 1.30.4 mit OpenJDK 11.0.32.1 | Normprüfung |
+| veraPDF | 1.30.4 mit OpenJDK 27.0.1.1 | Normprüfung |
 | Poppler | 26.12.0 | `pdfinfo`, `pdftotext`, `pdffonts` |
 | oxipng, pngquant | 10.2.1, 3.0.3 | Bilder verkleinern |
 | Git | 2.98.0 | Versionsverwaltung |
@@ -50,7 +50,7 @@ sw_vers; uname -m
 lualatex --version | head -1
 pandoc --version | head -3
 rsvg-convert --version; qpdf --version | head -1
-brew list --versions verapdf poppler oxipng pngquant
+brew list --versions verapdf openjdk poppler oxipng pngquant
 python3 --version; make --version | head -1; git --version
 ```
 
@@ -89,6 +89,12 @@ Das `Makefile` ruft die Dateien aus `latex/` in dieser Reihenfolge auf:
 Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) und die `BUILD-HINWEISE.md` sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027.
 
 Jede Änderung an Werkzeugen, Build oder Schreibregeln muss auch dort erfolgen. Danach in beiden Repositorys das Datum des Abgleichs nachtragen. `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile` dürfen je Projekt abweichen, dort die Änderung sinngemäß übernehmen.
+
+Was in `latex/` noch abweicht, zeigt dieser Vergleich, wenn beide Repositorys nebeneinander liegen:
+
+```sh
+diff -rq latex ../logo/latex
+```
 
 ## Werkzeuge außerhalb des Builds
 

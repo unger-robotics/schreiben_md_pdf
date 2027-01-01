@@ -80,7 +80,7 @@ open docs/uebungen/spannungsteiler.pdf
 | Abbruch mit `No \title given` | Im Kopf der Notiz fehlt `titel:`. |
 | Im Kasten steht alles fett in der Titelzeile, Messwerte fehlen | Nach `> [!typ] Titel` fehlt die Zeile `>`. |
 | Liste im Kasten läuft zu einem Absatz zusammen | Jede Zeile als Listenpunkt schreiben, `> -` oder `> 1.`. |
-| Grafik fehlt | Als `![Bildunterschrift](../../images/…/datei.svg)` einbinden, nicht als `![[datei.svg]]`. |
+| Grafik fehlt | Als `![Bildunterschrift](../../images/…/datei.svg)` einbinden, nicht als `![[datei.svg]]`. Der Pfad beginnt bei der Notiz, direkt in `docs/` also mit `../images/`. |
 | `make: Nothing to be done` oder `is up to date` | Seit dem letzten Bau hat sich nichts geändert. `make -B` mit dem Pfad erzwingt den Bau. |
 
 Weitere Fehlerbilder stehen in den [Build-Hinweisen](../latex/BUILD-HINWEISE.md).
