@@ -1,6 +1,6 @@
 # Build-Hinweise und bekannte Stolpersteine
 
-Diese Datei sammelt Probleme beim PDF-Build (`make` im Root → `pandoc` + `xelatex`)
+Diese Datei sammelt Probleme beim PDF-Build (`make` im Root → `pandoc` + `lualatex`)
 und zeigt, wie Style (`amr-notes-style.tex`), Filter (`latex/*.lua`) und Helfer
 (`latex/*.py`) sie lösen. Die Schreibregeln für Notizen stehen in der Root-`README.md`
 unter „Schreibregeln für Notizen, die der Build verlangt“.
@@ -48,6 +48,7 @@ und, wo möglich, **Prüfen**.
 | 17 | `%` oder `#` in einer Web-URL           | Abbruch                  | `linkfussnoten.lua`                            |
 | 18 | KI-Zeile im Titelblock                  | Regel                    | `kisymbol.lua`, `callouts.lua`, Style          |
 | 19 | Satz-Feinheiten (Titel, Formel, Literatur, Inline-Code, Kasten) | Layout | `feinsatz.lua`, Style                  |
+| 20 | LuaLaTeX und Tagging (PDF/UA-2, PDF/A-4f) | Abbruch / stiller Fehler | Makefile, Style, `querformat.lua`, `cidmap.py`, `pruefen.py` |
 
 „Stiller Fehler“ heißt: kein Abbruch, keine Warnung, der Fehler zeigt sich nur
 im PDF.
@@ -68,6 +69,7 @@ grep -c 'zurück zur Aufgabe' text.txt              # §12: = Zahl der <details>
 qpdf --json=2 --json-key=qpdf $N.pdf \
   | python3 latex/linkziele.py                     # §12: Exit 0, kein „fehlt:“
 pdffonts $N.pdf                                    # Spalte emb überall „yes“
+make pruefen                                       # §20: alle PDFs „ok“, Exit 0
 python3 latex/prewiki.py < $N.md | pandoc - -f markdown -t latex \
   --lua-filter=latex/tabellenumbruch.lua \
   | grep -c 'AmrBrauchtPlatz'                       # §16: = Zahl der Tabellen
@@ -122,7 +124,8 @@ sind rechts abgeschnitten.
 **Fix (Style):** `fvextra` und eine eigene `\DefineVerbatimEnvironment{Highlighting}`
 mit `breaklines, breakanywhere` und `↪` als Fortsetzungsmarke. Der `-H`-Header
 steht hinter pandocs Definition, deshalb gewinnt diese Fassung. Blöcke ohne
-Sprache laufen über `verbatim` + `mdframed` und sind davon nicht betroffen.
+Sprache laufen über `verbatim` in derselben `tcolorbox`-Fläche (bis 01.01.2027
+`mdframed`, §20) und sind davon nicht betroffen: Sie brechen nicht um.
 
 ## 4. `Missing \begin{document}` durch `@` in Makronamen
 
@@ -251,8 +254,8 @@ für dezimale Kilobyte.
 
 ## 10. SVG-Grafiken (`images/`, `rsvg-convert`, `querformat.lua`)
 
-**Einbinden (Markdown):** Als eigener Absatz mit Klammer-Syntax; der Alt-Text wird
-zur Bildunterschrift. Die Attribute wählen die Art, dieselbe Angabe wirkt in
+**Einbinden (Markdown):** Als eigener Absatz mit Klammer-Syntax; der Text in `[…]`
+wird zur Bildunterschrift, den Alternativtext liefert `<desc>` (§20). Die Attribute wählen die Art, dieselbe Angabe wirkt in
 Obsidian:
 
 ```markdown
@@ -311,17 +314,20 @@ $$
    neben jede SVG ein Vektor-PDF. `make` baut die PDFs aller `images/*.svg` und `images/*/*.svg` mit
    (`all: $(SVGPDF) $(PDF)`), `make clean` löscht sie. Die PDFs in `images/` sind
    Build-Artefakte. Die Regel steht vor `%.pdf: %.md`, weil GNU Make 3.81 die
-   erste passende Musterregel nimmt.
+   erste passende Musterregel nimmt. `cidmap.py` ergänzt danach mit `qpdf` den
+   Eintrag `/CIDToGIDMap` bei TrueType-Schriften (JetBrains Mono), den PDF/A und
+   PDF/UA verlangen; Zeichnung und Text bleiben gleich (§20).
 2. **`querformat.lua`**: Jede Abbildung mit genau einem `.svg`-Bild wird zu
-   `\includegraphics{….pdf}` mit `\captionof{figure}{…}`. Kein Float: Die Grafik
+   `\includegraphics{….pdf}` mit `\captionof{figure}{…}`, beides in der Umgebung
+   `AmrAbbildung` (Style, für die Struktur, §20). Kein Float: Die Grafik
    steht an ihrer Stelle im Text. Die Endung wird nur getauscht, das PDF muss
    also schon existieren.
    - *Querformat:* `\begin{landscape}` (pdflscape), davor und danach ein
      Seitenwechsel. Überschriften direkt vor der Grafik wandern mit auf die
      Querformatseite (Höhe dann höchstens `0.7\textheight`). Sonst stünde die
      Überschrift allein unten auf der Seite davor.
-   - *Im Text:* Bild und Unterschrift in einer `minipage`. Das Bild wird vorab in
-     `\AmrBildBox` gemessen; `\AmrBrauchtPlatz` vor Überschrift und
+   - *Im Text:* Bild und Unterschrift in einer `minipage`. `\AmrBildMessen` misst
+     das Bild vorab in `\AmrBildBox`; `\AmrBrauchtPlatz` vor Überschrift und
      Einleitungsabsatz hält beides mit der Grafik zusammen (§14).
 3. **`svgrefs.py`** liest die Notiz und listet die eingebundenen SVGs. Das
    Makefile trägt deren PDFs (`svgpdfs`) als Voraussetzungen der Notiz ein. Eine
@@ -335,12 +341,13 @@ $$
    - `$$(@:.pdf=.md)` geht nicht: Den Doppelpunkt liest Make als Regeltrenner
      (`multiple target patterns`).
 
-**Voraussetzung:** `rsvg-convert` im `PATH` (macOS: `brew install librsvg`,
-Debian: `apt-get install librsvg2-bin`) und `pdflscape` im TeX Live. Fehlt
-`rsvg-convert`, bricht `make` bei `images/….pdf` ab.
+**Voraussetzung:** `rsvg-convert` und `qpdf` im `PATH` (macOS:
+`brew install librsvg qpdf`, Debian: `apt-get install librsvg2-bin qpdf`) und
+`pdflscape` im TeX Live. Fehlt eines der Programme, bricht `make` bei
+`images/….pdf` ab.
 
 **Fehlerbild „keine Bildunterschrift, falsche Größe“:** Das Bild steht nicht
-allein im Absatz oder hat keinen Alt-Text. Dann entsteht keine Figure, pandoc
+allein im Absatz oder hat keinen Text in `[…]`. Dann entsteht keine Figure, pandoc
 setzt `\includesvg` und wandelt die SVG selbst um.
 
 **Warnung:** Nie `![[images/bild.svg]]` schreiben. `prewiki.py` macht aus jedem
@@ -522,7 +529,7 @@ berührt den Text nicht.
 
 **QR-Code (seit 07.12.2026 Vektor):** `latex/qr-github-unger-robotics.svg`
 und `.pdf` erzeugt `skripte/qr_github.py` (segno, PDF über `rsvg-convert`, weil
-xdvipdfmx segnos PDF ablehnt). Die URL steht in Großbuchstaben
+xdvipdfmx, bis 01.01.2027 Teil des Builds mit XeLaTeX, segnos PDF ablehnte). Die URL steht in Großbuchstaben
 (`HTTPS://GITHUB.COM/UNGER-ROBOTICS`): Im alphanumerischen Modus reicht
 Version 2 mit 25 × 25 Modulen statt Version 3 mit 29, Fehlerkorrektur M. Die
 Ruhezone von 4 Modulen steckt im Bild, also 33 Module Bildbreite. Der Style
@@ -712,10 +719,15 @@ kein anderer Filter abdeckt:
    „Quellen“ oder „Quellenverzeichnis“ bekommen einen hängenden Einzug
    (`AmrLiteratur` im Style).
 5. **Inline-Code:** Umbruchstellen ohne Trennstrich nach `/` und `_`, bei mehr
-   als 20 Zeichen auch nach `-`. Kurze Bezeichner bleiben ganz. Nicht in
-   Überschriften (Lesezeichen). **Nie nach dem Punkt:** sonst steht die
+   als 20 Zeichen auch nach `-` zwischen zwei Wortzeichen. Kurze Bezeichner
+   bleiben ganz; LuaLaTeX bräche sie nach jedem `-` um, `\nobreak` dahinter
+   verhindert das. Nicht in Überschriften (Lesezeichen). **Nie nach dem `-` einer
+   Option:** `g++ -Wextra -c` riss am Zeilenende in `-` / `c` (geändert
+   01.01.2027). **Nie nach dem Punkt:** sonst steht die
    Dateiendung allein am Zeilenanfang (`master/logo-jan-quadrat.` / `svg`,
    gesehen in der Farb-Doku v06; geändert 08.12.2026 in `logo3`).
+6. **Ebene 6:** `######` setzt der Filter wie `#####`. Pandoc schriebe es sonst als
+   gewöhnlichen Absatz, und die Überschrift fehlte in der Struktur (§20).
 
 Die Kopfzeile rechts zeigt den ersten Abschnitt, der auf der Seite beginnt
 (LaTeX-Standard `\rightmark`), sonst den laufenden. Unterabschnitte ändern sie
@@ -726,3 +738,106 @@ nicht.
 gleichem Abstand über und unter, Literatureinträge hängen ein. Keine Zeile beginnt
 mit einer Dateiendung: `pdftotext -layout <notiz>.pdf - | grep -nE '^ *(svg|png|pdf|md|py|tex|lua|sh)\b'`
 muss leer bleiben.
+
+## 20. LuaLaTeX und Tagging (PDF/UA-2, PDF/A-4f)
+
+**Stand 01.01.2027:** Das Makefile baut jede Notiz mit LuaLaTeX und Tagging, geprüft
+mit TeX Live 2026 und pandoc 3.15. Der Auftrag mit allen Schritten steht in
+`docs/leitfaeden/Anforderungen-modernes-PDF.md`. Eingeschaltet wird das Tagging in
+`PANDOC_OPTS`:
+
+```make
+--pdf-engine=lualatex -V pdfstandard=ua-2 -V pdfstandard=a-4f
+```
+
+Pandoc schreibt daraus `\DocumentMetadata` mit `tagging=on` vor `\documentclass`.
+
+**Ohne Tagging bauen:** die beiden `-V pdfstandard=…` entfernen. Das Seitenbild bleibt
+gleich. So lässt sich prüfen, ob ein Fehler vom Tagging kommt. XeLaTeX kann kein
+Tagging, der Style läuft dort aber weiter (`vorlage.tex`).
+
+**Was der Style dafür tut.** Alles steht in `\AmrNurMitTagging{…}` oder zwischen
+`\SuspendTagging` und `\ResumeTagging` und ist ohne Tagging wirkungslos:
+
+| Baustein | Fehlerbild | Lösung |
+|:---------------------|:------------------------------------------|:------------------------------------------|
+| Tabelle mit umbrechenden Spalten | Abbruch `there is no open structure on the stack` | `\amrZelle` steht in `\insert@column` und `\insert@pcolumn` hinter dem Anfang der Zelle, nicht davor |
+| Codeblock ohne Sprache | Abbruch `Lonely \item` | `tcolorbox` statt `mdframed` |
+| Umbrochene Codezeile | Abbruch `number of automatic begin … and end` | `\AmrTagCodezeileAn`: eine `codeline` je Zeile, `fvextra` misst unsichtbar |
+| SVG-Grafik | `Caption` ohne Abbildung | Umgebung `AmrAbbildung`; nicht `\UseTaggingSocket{float/begin}`, das sammelt Abbildungen am Abschnittsende |
+| KI-Zeile | Inhalt ohne Absatz | Boxen messen nur, gesetzt wird neu im Absatz |
+| QR-Code | `Table shall not contain Link`, wenn eine Tabelle über Seite 1 hinausläuft | `\AmrTagQRAn` hängt den Link unter das Dokument |
+| Überschriften | **keine Meldung**, nur Absätze statt H1, H2, H3 | `\AmrTagUeberschrift{Ebene}` in `\titleformat`, weil `titlesec` die Auszeichnung des Kerns ersetzt |
+| Überschrift ab `#####` | **keine Meldung**, der Wortlaut fehlt, solange sie in der Textzeile steht | eigenes `\titleformat` für `\paragraph` und `\subparagraph`, abgesetzt als eigene Zeile |
+| Fußnote in Zitat, Callout, `minipage` | `P shall not contain P` | `\AmrTagKastenfussnote` ersetzt `\@mpfootnotetext` |
+| Grafik-PDF | `CIDToGIDMap` fehlt | `cidmap.py` (§10) |
+
+**Aussehen mit Tagging (Style, gleichnamiger Block).** LaTeX ersetzt am Dokumentbeginn
+einige Umgebungen durch eigene Fassungen. `enumitem`, `caption` und der Kasten um
+Zitate wirken dann nicht mehr. Der Style setzt dieselben Werte deshalb ein zweites
+Mal. **Wer Listen, Zitat oder Bildunterschrift ändert, ändert beide Stellen.**
+
+| Baustein | Mit Tagging ohne Korrektur | Lösung |
+|:---------------------|:------------------------------------------|:------------------------------------------|
+| Listen | Punkte und Nummern schwarz, anderer Einzug und Abstand | `\AmrTagListen`: Werte der Instanzen `listblock-…`, `enum-…` |
+| Zitat | Einzug statt Kasten | `quote` neu setzen, Auszeichnung mit `\AmrTagZitatAn` |
+| Bildunterschrift | groß und schwarz | `\@makecaption` neu, mit den Sockets des Taggings |
+| Inhaltsverzeichnis | Abstand 1em je Abschnitt | zweites `\patchcmd` auf `\l@section` |
+| Titelblock, `flushleft` | Abstände wachsen | `para-vspace` der Instanzen `displayblock-…` |
+| Codezeile | 0,25pt höher je Zeile | `\FV@bgcoloroverlap` hinter der Zeile wiederholen |
+| Fußnoten | direkt unter dem Text statt unten auf der Seite | `footnotes-floats-legacy`, `\footnotemargin` in Fußnotengröße |
+| Überschrift nach Formel | 9pt zu viel Abstand | `\AmrTagFormelabstand` |
+
+`\AmrTagFormelabstand` nutzt interne Namen von `latex-lab`. Nach einer neuen
+TeX-Live-Fassung die Testnotiz mit und ohne Tagging nebeneinanderlegen.
+
+**Alternativtexte (`querformat.lua`, Style):** Fehlt `alt` an `\includegraphics`,
+schreibt LaTeX mit Tagging den Dateipfad ins PDF, bei SVG den vollständigen Pfad auf
+dem Rechner. Der Filter nimmt den ersten vorhandenen Text:
+
+1. `alt="…"` am Bild. Bei einer Abbildung steht er nach dem Einlesen in
+   `img.caption`, die Unterschrift in `fig.caption`.
+2. `<desc>` der SVG, direkt hinter `<svg …>` oder hinter `<title>`. Vorteil gegenüber
+   `alt`: GitHub zeigt den Inhalt von `{…}` als Text unter dem Bild.
+3. die Bildunterschrift. Screenreader lesen sie dann zweimal vor.
+
+Eine Grafik, deren Begriffe nicht im Text der Notiz stehen, zählt sie in `<desc>` auf.
+Logo und Titelbild sind Schmuck (`artifact`), der QR-Code nennt `\AmrBrandURL`. Ein
+Bild ganz ohne Text meldet der Build mit `WARN: Bild ohne Alternativtext`. Der Text
+ist eine Zeichenkette: `\textbackslash` und `\textasciitilde` stünden wörtlich darin,
+deshalb maskiert der Filter selbst (`MASKE`).
+
+**Metadaten (Makefile):** `title` und `lang` setzt pandoc. Der Autor geht als
+`-M author-meta` an pandoc, damit er nicht im Titelblock erscheint: `autor` der Notiz,
+sonst `AUTOR`. Die Schlagwörter kommen aus `tags` (`-V keywords`, von `tags.py` schon
+für LaTeX maskiert). Die XMP-Metadaten entstehen aus `\DocumentMetadata`.
+
+**Regel für neue Makros:** Inhalt aus einer vorab gefüllten Box (`\sbox`, später
+`\usebox`) landet in der Struktur dort, wo die Box gefüllt wurde. Zum Messen
+`\SuspendTagging{…}` davor und `\ResumeTagging{…}` dahinter, dann neu setzen.
+
+**Prüfen:**
+
+```bash
+make pruefen                                  # alle Notizen bauen und prüfen
+make pruefen PDF=docs/<ordner>/<notiz>.pdf    # nur eine
+```
+
+Das Ziel ruft `latex/pruefen.py` auf und bricht bei einem Verstoß ab. Es braucht
+veraPDF, `qpdf`, pandoc und `pdfinfo` (macOS: `brew install verapdf poppler`); ein
+anderer Ort von veraPDF geht als `VERAPDF=/pfad/verapdf`. Geprüft wird:
+
+- PDF/UA-2 und PDF/A-4f mit veraPDF; die Meldung nennt den Abschnitt der Norm.
+- Alternativtext je Grafik, vorhanden und kein Dateipfad.
+- Titel, Autor und Sprache in den Metadaten; fehlende `tags` sind nur ein Hinweis.
+- Jede Überschrift der Notiz steht mit ihrem Wortlaut in der Struktur. Enthält sie
+  eine Formel, zählt nur ihre Anzahl.
+
+Die letzten drei Punkte meldet veraPDF nicht oder nicht verlässlich. Den Strukturbaum
+zeigt `pdfinfo -struct-text <notiz>.pdf`. Ob eine Beschreibung zur Grafik passt und die
+Lesereihenfolge stimmt, prüft nur ein Mensch.
+
+**Noch offen:**
+
+- In hervorgehobenem Code zeigt `pdfinfo -struct-text` zwischen zwei Farben kein
+  Leerzeichen (`raiseValueError`). Im sichtbaren Text ist es da. Ursache ungeklärt.

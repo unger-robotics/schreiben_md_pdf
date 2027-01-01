@@ -1,3 +1,8 @@
+---
+titel: "Nutzungsrechte · schreiben_md_pdf"
+tags: [lizenz, nutzungsrechte, urheberrecht, mit-lizenz, cc-by]
+---
+
 # Nutzungsrechte · schreiben_md_pdf
 
 Jan Unger · 31.12.2026 · [Geltungsbereiche und Ausnahmen](../LICENSE) · [Quellen und KI-Mitwirkung](../DRITTLIZENZEN.md)

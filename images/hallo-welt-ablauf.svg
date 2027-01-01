@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" font-family="Helvetica, Arial, sans-serif">
+<desc>Zwei Abläufe von links nach rechts. C++: Quelltext hallo.cpp, Compiler g++ -c, Linker mit libstdc++, Maschinencode ./hallo. Python: Quelltext hallo.py, Interpreter python3 mit Bytecode (.pyc) und virtueller Maschine. Beide enden bei „Hallo Welt!“ auf der Standardausgabe.</desc>
   <defs>
     <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#3A4A5E"/>

@@ -1,4 +1,4 @@
-# Baut aus jeder Markdown-Notiz in docs/<ordner>/ ein PDF daneben (pandoc + xelatex).
+# Baut aus jeder Markdown-Notiz in docs/<ordner>/ ein PDF daneben (pandoc + lualatex).
 # Bilder im Text sind relativ zur Notiz. Pandoc durchsucht zusätzlich den Projektstamm.
 # Meta-Dateien (CLAUDE.md/README.md) sind keine Notizen -> vom PDF-Build ausnehmen
 # (haben kein Titel-Frontmatter und ließen den Build sonst mit "No \title" abbrechen).
@@ -27,16 +27,23 @@ FILTER_QUER = latex/querformat.lua
 FILTER_FEIN = latex/feinsatz.lua
 THEME = latex/amr-code.theme
 FONTCONF = latex/fonts.conf
+CIDMAP = latex/cidmap.py
 PREP = latex/prewiki.py
 DATEFMT = latex/gdate.py
 TAGS = latex/tags.py
 SVGREFS = latex/svgrefs.py
 
+# Autor in den Metadaten jeder Notiz ohne eigenes autor:, wie die Namensnennung in
+# LICENSE. Er steht nur in den Metadaten; im Titelblock erscheint weiter nur autor:.
+AUTOR = Jan Unger
+
 # Inline-Mathematik der Notizen steht teils als \(...\), nicht nur als $...$;
 # tex_math_single_backslash schaltet diese Schreibweise im Reader frei (sonst
 # landet \mathrm{...} als roher LaTeX-Text außerhalb des Mathe-Modus).
+# pdfstandard schaltet das Tagging ein und verlangt LuaLaTeX aus TeX Live 2026 (§20).
 PANDOC_OPTS = -f markdown+tex_math_single_backslash \
-	--pdf-engine=xelatex --toc --toc-depth=2 \
+	--pdf-engine=lualatex -V pdfstandard=ua-2 -V pdfstandard=a-4f \
+	--toc --toc-depth=2 \
 	-H $(STYLE) \
 	--lua-filter=$(FILTER) \
 	--lua-filter=$(FILTER_TABLE) \
@@ -81,8 +88,10 @@ all: $(SVGPDF) $(PDF)
 # PANGOCAIRO_BACKEND=fc: Pango nimmt unter macOS sonst CoreText und übergeht
 # fontconfig (dann Menlo statt JetBrains Mono); unter Linux ohne Wirkung.
 SVGFONTS = FONTCONFIG_FILE="$(CURDIR)/$(FONTCONF)" PANGOCAIRO_BACKEND=fc
-images/%.pdf: images/%.svg $(FONTCONF)
+# cidmap.py ergänzt danach den Schrift-Eintrag, den PDF/A und PDF/UA verlangen (§10).
+images/%.pdf: images/%.svg $(FONTCONF) $(CIDMAP)
 	$(SVGFONTS) rsvg-convert -f pdf -o "$@" "$<"
+	python3 $(CIDMAP) "$@"
 
 .SECONDEXPANSION:
 
@@ -123,10 +132,13 @@ $(ASSETS): ;
 	dat="$$(meta 'date|datum')"; \
 	[ -n "$$dat" ] || dat="$$(meta 'erstellt')"; \
 	tags="$$(python3 $(TAGS) < "$<")"; \
+	aut="$$(meta 'author|autor')"; \
 	python3 $(PREP) < "$<" | pandoc - -o "$@" --resource-path=$(dir $<):. $(PANDOC_OPTS) \
 	  -M title="$$(meta 'title|titel')" \
 	  -M subtitle="$$(meta 'subtitle|untertitel')" \
-	  -M author="$$(meta 'author|autor')" \
+	  -M author="$$aut" \
+	  -M author-meta="$${aut:-$(AUTOR)}" \
+	  -V keywords="$$tags" \
 	  -M date="$$(python3 $(DATEFMT) "$$dat")" \
 	  -V header-includes="\def\AmrTitleImage{$$img}" \
 	  -V header-includes="\def\AmrTags{$$tags}"
@@ -135,6 +147,15 @@ clean:
 	rm -f $(PDF) $(SVGPDF)
 
 .PHONY: all clean
+
+# Alle PDFs bauen und prüfen: PDF/UA-2 und PDF/A-4f mit veraPDF, dazu Alternativtexte,
+# Metadaten und Überschriften (latex/pruefen.py, §20). Bricht bei einem Verstoß ab.
+# Nur eine Notiz: make pruefen PDF=docs/<ordner>/<notiz>.pdf
+VERAPDF ?= verapdf
+pruefen: all
+	@VERAPDF="$(VERAPDF)" python3 latex/pruefen.py $(PDF)
+
+.PHONY: pruefen
 
 # Welche Notizen make findet, eine je Zeile: make liste
 liste:

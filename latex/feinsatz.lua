@@ -6,6 +6,8 @@
 --      Überschriften darunter rücken bis zur nächsten H1 eine Ebene auf, damit
 --      die oberste Gliederungsebene \section ist (Kopfzeile rechts). Spätere
 --      H1 wie „# Quellen“ bleiben samt ihren Unterpunkten, wie sie sind.
+--      Was danach noch auf Ebene 6 steht (######), wird wie Ebene 5 gesetzt:
+--      pandoc schriebe es in LaTeX sonst als gewöhnlichen Absatz (§20).
 --   2. Zusammenhalt vor Zitat und Kasten (§14): Ein Absatz, der auf „:“ endet,
 --      bleibt mit dem Anfang des folgenden Zitats oder Callouts auf einer Seite;
 --      Überschriften direkt davor gehen mit. Code, Tabellen und Grafiken regeln
@@ -17,9 +19,11 @@
 --   4. Literaturverzeichnis: Absätze unter einer Überschrift „Literaturverzeichnis“,
 --      „Literatur“ oder „Quellen“ bekommen einen hängenden Einzug (AmrLiteratur).
 --   5. Inline-Code: Umbruchstellen ohne Trennstrich nach „/“ und „_“, bei mehr
---      als 20 Zeichen auch nach „-“. Nie nach „.“: die Dateiendung stünde sonst
---      allein am Zeilenanfang („logo.“ / „svg“). Kurze Bezeichner (hallo.py) bleiben
---      ganz. Die Mono-Schrift trennt selbst nie (HyphenChar=None im Style).
+--      als 20 Zeichen auch nach „-“ mitten im Wort. Nie nach „.“: die Dateiendung
+--      stünde sonst allein am Zeilenanfang („logo.“ / „svg“). Nie nach dem „-“ einer
+--      Option: „-c“ risse in „-“ / „c“. Kurze Bezeichner (hallo-welt.py) bleiben
+--      ganz. Die Mono-Schrift trennt selbst nie (HyphenChar=None im Style), nur
+--      LuaLaTeX bricht nach jedem „-“ im Wort um; \nobreak dahinter verhindert das.
 --      Nicht in Überschriften: \allowbreak hätte in Lesezeichen nichts zu suchen.
 
 if not FORMAT:match("latex") then return {} end
@@ -140,9 +144,8 @@ local function code(el)
   tex = tex:gsub("\\/", "\1")                 -- pandocs -\/- schützen
   tex = tex:gsub("/", "/\\allowbreak{}")
   tex = tex:gsub("\\_", "\\_\\allowbreak{}")
-  if lang then
-    tex = tex:gsub("%-", "-\\allowbreak{}")   -- nie nach „.“ (Dateiendung)
-  end
+  -- nur „-“ zwischen zwei Wortzeichen, also nie in „-c“ oder „--lang“
+  tex = tex:gsub("(%w)%-%f[%w]", lang and "%1-\\allowbreak{}" or "%1-\\nobreak{}")
   tex = tex:gsub("\1", "\\/")
   tex = tex:gsub("\\allowbreak{}}$", "}")   -- nicht hinter dem letzten Zeichen
   return pandoc.RawInline("latex", tex)
@@ -150,6 +153,9 @@ end
 
 function Pandoc(doc)
   titel_h1(doc)
+  doc = doc:walk({ Header = function(h)
+    if h.level > 5 then h.level = 5; return h end
+  end })
   doc.blocks = zusammenhalt(formeln(literatur(doc.blocks)))
   doc = doc:walk({
     traverse = "topdown",
