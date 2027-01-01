@@ -2,16 +2,22 @@
 
 Obsidian-Markdown aus `docs/` und seinen Themenordnern (`docs/<ordner>/`) wird mit `pandoc` und `lualatex` zu PDFs gesetzt; jedes PDF entsteht neben seiner Notiz. Die PDFs sind nach PDF/UA-2 barrierefrei ausgezeichnet und nach PDF/A-4f archivfest.
 
-Verweise wie „§7“ meinen die Abschnitte in [BUILD-HINWEISE.md](latex/BUILD-HINWEISE.md) mit Fehlerbildern und Lösungen. Die Regeln aus dem wissenschaftlichen Arbeiten stehen in [SCHREIB-HINWEISE.md](latex/SCHREIB-HINWEISE.md).
+| Du möchtest … | Einstieg |
+|:--|:--|
+| einrichten und die erste Notiz bauen | [Benutzerinfo](docs/benutzerinfo.md) |
+| Style, Filter oder Werkzeuge ändern | [Entwicklerinfo](docs/entwicklerinfo.md) mit Werkzeugversionen und Prüfablauf |
+| ein Fehlerbild nachschlagen | [Build-Hinweise](latex/BUILD-HINWEISE.md), Verweise wie „§7“ meinen ihre Abschnitte |
+| eine Notiz schreiben | [Schreibregeln](#schreibregeln-für-notizen-die-der-build-verlangt), [Kopfzeile](#kopfzeile-jeder-notiz), [Quellenregel](#quellenregel) und die [Grundsätze](latex/SCHREIB-HINWEISE.md) dazu |
 
 ## Bauen
 
-Voraussetzungen: pandoc und LuaLaTeX (geprüft mit pandoc 3.15 und TeX Live 2026, darin `siunitx` und `pdflscape`), `rsvg-convert`, `qpdf`, GNU Make (3.81 genügt), python3. `make pruefen` braucht dazu veraPDF und `pdfinfo` (macOS: `brew install verapdf poppler`). Die Schriften liegen in `latex/fonts/`.
+Voraussetzungen: pandoc 3.15, LuaLaTeX aus TeX Live 2026, `rsvg-convert`, `qpdf`, GNU Make ab 3.81 und python3. `make pruefen` braucht dazu veraPDF und `pdfinfo`. Die Befehle zum Einrichten stehen in der [Benutzerinfo](docs/benutzerinfo.md#einmal-einrichten). Die Schriften liegen in `latex/fonts/`.
 
 `make` läuft immer im Root:
 
 ```bash
 make                                # alle SVGs in images/ und alle Notizen bauen
+make -j6                            # dasselbe mit sechs Notizen gleichzeitig
 make liste                          # gefundene Notizen anzeigen
 make docs/<ordner>/<notiz>.pdf      # eine Notiz bauen
 make -B docs/<ordner>/<notiz>.pdf   # neu bauen, z. B. nach Änderung an einer Schrift
@@ -29,12 +35,12 @@ Die erzeugten PDFs stehen in `.gitignore`, versioniert werden nur die Quellen.
 
 | Ordner | Inhalt |
 |:--|:--|
-| `docs/` | Notizen; `testnotiz.md` deckt alle Bausteine des Builds ab, `nutzungsrechte.md` nennt die Regeln zur Weitergabe |
+| `docs/` | Notizen; `benutzerinfo.md` und `entwicklerinfo.md` für den Einstieg, `testnotiz.md` mit allen Bausteinen des Builds, `nutzungsrechte.md` mit den Regeln zur Weitergabe |
 | `docs/konventionen/` | Namen, Kommentare, Standards und lokales Testen in Fahrzeugtechnik und Robotik |
 | `docs/leitfaeden/` | Leitfäden zu Quellen, Normen, Vorlesungen und modernen PDFs sowie zu Codex und Claude Code |
 | `images/`, `images/<ordner>/` | SVG-Grafiken der Notizen, Pfade relativ zur Notiz, z. B. `../../images/leitfaeden/datei.svg` in `docs/leitfaeden/` |
 | `latex/` | Style, Lua-Filter, Python-Helfer, Schriften, Logo und QR-Code |
-| `scripts/` | Bildskripte außerhalb des Builds |
+| `scripts/` | Bildskripte außerhalb des Builds, siehe [Entwicklerinfo](docs/entwicklerinfo.md#werkzeuge-außerhalb-des-builds) |
 
 Ein neuer Themenordner in `docs/` braucht keine Änderung am Makefile.
 
@@ -52,6 +58,7 @@ Ein neuer Themenordner in `docs/` braucht keine Änderung am Makefile.
 - Ein Einleitungssatz direkt vor Codeblock, Tabelle, Grafik, Zitat oder Callout endet auf „:“. Nur dann hält der Build ihn samt Überschrift mit dem Block zusammen (§14, §16, §19).
 - Lösungen in `<details><summary>Lösung</summary> … </details>`; das Kurzlabel des Sprungknopfs kommt aus der letzten Überschrift `Aufgabe <Kennung>` (§12).
 - Relative Links nur auf Dateien mit Endung. An `../LICENSE-MIT` hängt LaTeX im PDF `.pdf` an, der Link geht dann ins Leere; dafür die Adresse auf GitHub nehmen.
+- Platzhalter in spitzen Klammern nur in Code: `<Modell>` gilt im Fließtext als HTML und verschwindet im PDF und auf GitHub, dort `[Modell]` schreiben. In Tabellen kein `\|` in Code, der Backslash bleibt im PDF stehen.
 - Fehlt ein Zeichen in der Schrift, eine `\newunicodechar`-Zeile im Glyphen-Fallback-Block des Styles ergänzen (§2).
 
 ## Kopfzeile jeder Notiz
@@ -94,38 +101,9 @@ Zitiert wird im Autor-Jahr-System (Harvard), wie in den Naturwissenschaften übl
 | Herstellerunterlage, Stromlaufplan | (Hersteller Jahr, Blatt 3, Strompfad 12) | Hersteller (Jahr): Art der Unterlage, Fahrzeug, Nummer. Ausgabe. |
 | Webseite | (Python Software Foundation 2026, Abschn. print) | Verfasser oder Organisation (Jahr): *Titel.* Fassung. Online unter [Host](https://…). Abgerufen am Datum. |
 | Eigene Messung | (Unger o. J., Messreihe 1) | Name, V. (Jahr): *Thema.* Eigene Messung. Messgröße, Messgerät, Datum. |
-| Messung oder Probe der KI | (Claude 2026, Messreihe 1) | Claude (Jahr): *Thema.* Messung der KI Claude <Modell> (Anthropic). Messgröße, Messgerät, Datum. |
+| Messung oder Probe der KI | (Claude 2026, Messreihe 1) | Claude (Jahr): *Thema.* Messung der KI Claude [Modell] (Anthropic). Messgröße, Messgerät, Datum. |
 
-Ein Beispielverzeichnis mit allen Quellenarten steht in `docs/leitfaeden/Quellen-angeben-Kfz-Robotik.md`.
-
-## Skripte
-
-`scripts/` hält zwei Bildskripte außerhalb des Builds. Beide arbeiten standardmäßig auf `images/`, zeigen ohne `--run` nur eine Vorschau und sichern Originale in `images/originals_backup/`; ein vorhandenes Backup bleibt unangetastet. `--help` nennt alle Optionen.
-
-| Skript | Zweck |
-|:--|:--|
-| `scripts/optimize_project_images.sh` | Schritt 1: PNG, JPG und HEIC, die breiter als 1920 px sind, mit `sips` auf diese Breite skalieren (`--max-width`). Skalierte PNGs packt `oxipng` danach verlustfrei. |
-| `scripts/optimize_pngs.sh` | Schritt 2: PNGs verkleinern, erst `pngquant` mit Farbreduktion, dann `oxipng` verlustfrei; `--lossless` lässt `pngquant` weg. |
-
-Helfer in `latex/`, die der Build selbst aufruft:
-
-| Datei | Zweck |
-|:--|:--|
-| `prewiki.py` | Wikilinks `[[Ziel\|Alias]]` als farbigen Text setzen |
-| `gdate.py` | ISO-Datum als „27. November 2026“ setzen |
-| `tags.py` | Tags aus dem YAML-Kopf als Chips unter den Titel |
-| `svgrefs.py` | eingebundene SVGs finden, damit Make sie neu baut |
-| `cidmap.py` | Schrift-Eintrag in den Grafik-PDFs ergänzen, den PDF/A und PDF/UA verlangen (braucht `qpdf`) |
-| `*.lua` | pandoc-Filter für Callouts, Tabellen, Links, Code, Lösungen, SVG-Grafiken, KI-Zeile (`kisymbol.lua`) und Satz-Feinheiten (`feinsatz.lua`) |
-| `amr-code.theme` | Farben der Code-Hervorhebung |
-
-Werkzeuge zum Prüfen, nicht im Build:
-
-| Datei | Zweck |
-|:--|:--|
-| `latex/pruefen.py` | PDF/UA-2, PDF/A-4f, Alternativtexte, Metadaten, Überschriften, Inhaltsverzeichnis und eingebettete Schriften prüfen; Aufruf über `make pruefen` |
-| `latex/linkziele.py` | interne Links eines PDF prüfen: `qpdf --json=2 --json-key=qpdf docs/<ordner>/<notiz>.pdf \| python3 latex/linkziele.py` |
-| `latex/wortzaehlung.py` | Begriffe zählen; liest nur `*.md` im Root, die Begriffsliste gilt der Kfz-Klimaanlage und ist anzupassen |
+Ein Beispielverzeichnis mit den meisten Quellenarten steht in `docs/leitfaeden/Quellen-angeben-Kfz-Robotik.md`.
 
 ## Neues Projekt aus diesem Ordner
 
@@ -147,12 +125,6 @@ Seite 1 trägt links vor dem Titel das Logo und unten rechts den QR-Code. Beide 
 | `AUTOR` im `Makefile` | Autor in den PDF-Metadaten, wenn die Notiz kein `autor` hat |
 
 Am einfachsten die Dateien unter gleichem Namen ersetzen. Neue Dateinamen stehen in den `\includegraphics`-Zeilen des Styles. Die Module des QR-Codes beginnen 7,7 mm vom Papierrand; näher am Rand schneiden Drucker sie ab (§15).
-
-## Abgleich mit anderen Projekten
-
-Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027.
-
-Jede Änderung an Werkzeugen, Build oder Schreibregeln muss auch in `logo` erfolgen: zuerst hier an `docs/testnotiz.md` prüfen (`make -B docs/testnotiz.pdf`, PDF ansehen), dann dort übernehmen und das Datum des Abgleichs in beiden Repositorys nachtragen. `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile` dürfen je Projekt abweichen; dort die Änderung sinngemäß übernehmen.
 
 ## Lizenz
 
