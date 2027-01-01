@@ -69,7 +69,7 @@
 <rect x="66.0" y="342" width="4" height="58" rx="2" fill="#007796"/>
 <text x="80.0" y="357.0" font-size="12" fill="#007796" font-weight="bold" letter-spacing="0.2">Erste Stufe</text>
 <text x="80.0" y="375.0" font-size="15" fill="#1A2430" font-weight="bold">Antwort statt Fundstelle</text>
-<text x="80.0" y="392.0" font-size="12.5" fill="#5C6E82">Prompt fasst das Wissen der Welt zusammen</text>
+<text x="80.0" y="392.0" font-size="12.5" fill="#5C6E82">KI fasst das Wissen zur Frage zusammen</text>
 <rect x="66.0" y="410" width="304.0" height="58" rx="7" fill="#FFFFFF" stroke="#007796" stroke-width="1.4"/>
 <rect x="66.0" y="410" width="4" height="58" rx="2" fill="#007796"/>
 <text x="80.0" y="425.0" font-size="12" fill="#007796" font-weight="bold" letter-spacing="0.2">Zweite Stufe</text>
@@ -157,7 +157,7 @@
 <rect x="866.0" y="478" width="4" height="58" rx="2" fill="#5B4FC4"/>
 <text x="880.0" y="493.0" font-size="12" fill="#5B4FC4" font-weight="bold" letter-spacing="0.2">Rechnung im Vortrag</text>
 <text x="880.0" y="511.0" font-size="15" fill="#1A2430" font-weight="bold">Ein Schiff Solarmodule</text>
-<text x="880.0" y="528.0" font-size="12.5" fill="#5C6E82">über die Lebensdauer so viel wie 85 Tanker</text>
+<text x="880.0" y="528.0" font-size="12.5" fill="#5C6E82">über die Lebensdauer mehr als 85 Tanker</text>
 <rect x="866.0" y="546" width="304.0" height="58" rx="7" fill="#FFFFFF" stroke="#5B4FC4" stroke-width="1.4"/>
 <rect x="866.0" y="546" width="4" height="58" rx="2" fill="#5B4FC4"/>
 <text x="880.0" y="561.0" font-size="12" fill="#5B4FC4" font-weight="bold" letter-spacing="0.2">Fehlendes Glied</text>
@@ -177,7 +177,7 @@
 <rect x="866.0" y="750" width="4" height="58" rx="2" fill="#5B4FC4"/>
 <text x="880.0" y="765.0" font-size="12" fill="#5B4FC4" font-weight="bold" letter-spacing="0.2">Mobilität</text>
 <text x="880.0" y="783.0" font-size="15" fill="#1A2430" font-weight="bold">Elektroauto</text>
-<text x="880.0" y="800.0" font-size="12.5" fill="#5C6E82">1 GW Solar ≈ 400 000 E-Autos je Jahr</text>
+<text x="880.0" y="800.0" font-size="12.5" fill="#5C6E82">1 GW Solar ≈ 400 000 E-Autos, je 15 000 km/Jahr</text>
 <circle cx="1400.0" cy="170" r="3.5" fill="#0B131E"/>
 <rect x="1230.0" y="200" width="340.0" height="56" rx="10" fill="#B1560E"/>
 <text x="1400.0" y="225.0" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Sieben Fähigkeiten</text>
@@ -231,5 +231,6 @@
 <text x="1176.0" y="567.0" font-size="12" fill="#5C6E82" font-style="italic" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">bauen</text>
 <text x="64.0" y="878.0" font-size="12" fill="#5C6E82">durchgezogen = gehört zu, Relation im Kasten</text>
 <text x="364.0" y="878.0" font-size="12" fill="#5C6E82">gestrichelt = Querbezug</text>
+<text x="560.0" y="878.0" font-size="12" fill="#5C6E82">Zahlen und Preise wie im Vortrag genannt; Prüfung in der Stichwortsammlung.</text>
 <text x="1570.0" y="878.0" font-size="12" fill="#5C6E82" text-anchor="end">Grundlage: Thomsen 2026, Vortrag „The Engineers of the 2030s“ (VDI Karlsruhe)</text>
 </svg>

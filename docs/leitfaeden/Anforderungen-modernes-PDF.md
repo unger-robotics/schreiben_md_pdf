@@ -16,7 +16,7 @@ verwandt: ["[[Normen-Schaltplaene-Kfz-Robotik]]", "[[Quellen-angeben-Kfz-Robotik
 
 Ein modernes PDF ist Ende 2026 eine Datei nach PDF 2.0, die zugleich PDF/UA-2 (barrierefrei) und PDF/A-4 (archivfest) erfüllt. Sie sieht aus wie bisher, enthält aber zusätzlich eine lesbare Struktur: Überschriften, Listen, Tabellen, Formeln und Bilder sind als solche ausgezeichnet.
 
-Alle 15 Notizen erfüllen PDF/UA-2 und PDF/A-4f, soweit veraPDF das prüfen kann, und behalten ihren AMR-Stil (Claude 2027, Messreihe 7). Das Tagging ist für jede Notiz eingeschaltet, `make pruefen` bricht bei einem Verstoß ab. Text erreicht einen Kontrast von 4,5:1. Die Vorlesereihenfolge ist technisch geprüft, angehört ist sie noch nicht (A8).
+Alle 15 geprüften Notizen erfüllen PDF/UA-2 und PDF/A-4f, soweit veraPDF das prüfen kann, und behalten ihren AMR-Stil (Claude 2027, Messreihe 7). Das Tagging ist für jede Notiz eingeschaltet, `make pruefen` bricht bei einem Verstoß ab. Text erreicht einen Kontrast von 4,5:1. Die Vorlesereihenfolge ist technisch geprüft, angehört ist sie noch nicht (A8).
 
 ## Was dazugehört
 
@@ -29,9 +29,9 @@ Jede Norm deckt einen anderen Teil ab:
 | Archivierung | ISO 19005-4:2020 (PDF/A-4) | gleiche Darstellung auf Dauer, unabhängig vom Programm; eine Neuausgabe ist in Arbeit (Library of Congress 2025) |
 | Inhaltliche Regeln | WCAG 2.2, Stufe AA | Kontrast, Titel, Überschriften, Linktexte |
 
-PDF/A-4f ist die Variante von PDF/A-4, die eingebettete Dateien zulässt. Sie passt hier, weil LuaLaTeX zu jeder Formel eine MathML-Datei einbettet (Claude 2027, Messreihe 3).
+PDF/A-4f ist die Variante von PDF/A-4, die eingebettete Dateien jedes Formats zulässt; PDF/A-4 selbst erlaubt nur solche, die PDF/A erfüllen. Sie passt hier, weil LuaLaTeX zu jeder Formel eine MathML-Datei einbettet (Claude 2027, Messreihe 3).
 
-Die europäische Norm für barrierefreie Informationstechnik verlangt von herunterladbaren Dokumenten die Erfolgskriterien der WCAG 2.2. PDF/UA-1 und PDF/UA-2 nennt sie in einer Anmerkung als technische Normen für barrierefreie PDFs, die beim Erfüllen helfen; eine Pflicht ist das nicht (EN 301 549 V4.1.1:2026-09, Abschn. 10.0).
+Die europäische Norm für barrierefreie Informationstechnik verlangt von herunterladbaren Dokumenten die Erfolgskriterien der WCAG 2.2. PDF/UA-1 und PDF/UA-2 nennt sie in einer Anmerkung als technische Normen für barrierefreie PDFs, die beim Erfüllen helfen; eine Pflicht ist das nicht (EN 301 549 V4.1.1:2026-09, Abschn. 10).
 
 ## Prüfung der Notizen
 
@@ -110,7 +110,7 @@ Auswahl und Rang [KI-Ergänzung]. „Muss“ gilt für die Abnahme, „Soll“ f
 | Nr. | Rang | Anforderung | Abnahme |
 |:----|:-----|:-----------------------------------|:-----------------------------------|
 | A1 | Muss | Jede Notiz entsteht mit LuaLaTeX, `pdfstandard=ua-2` und `pdfstandard=a-4f`. | `pdfinfo` zeigt Version 2.0 und `Tagged: yes` |
-| A2 | Muss | Jede Notiz erfüllt PDF/UA-2 und PDF/A-4f. | `verapdf -f ua2` und `verapdf -f 4f` melden `PASS` |
+| A2 | Muss | Jede Notiz erfüllt PDF/UA-2 und PDF/A-4f. | `verapdf --format text -f ua2` und `verapdf --format text -f 4f` melden `PASS` |
 | A3 | Muss | Jede Grafik hat einen Alternativtext aus der Notiz oder aus `<desc>` der SVG; Logo und QR-Code haben einen festen Text oder gelten als Schmuck. | kein Alternativtext enthält einen Dateinamen oder Pfad |
 | A4 | Muss | Titel, Autor, Sprache und Schlagwörter stehen in den XMP-Metadaten; Schlagwörter kommen aus `tags`. | `pdfinfo -meta` zeigt alle vier |
 | A5 | Muss | Das Seitenbild bleibt im AMR-Stil. | Testnotiz vorher und nachher nebeneinander, Prüfliste in `BUILD-HINWEISE.md` |
@@ -142,7 +142,7 @@ Wer mit KI erzeugten Text veröffentlicht, um die Öffentlichkeit über Angelege
 
 - Das LaTeX-Projekt führt `titlesec`, `enumitem`, `tcolorbox` und `eso-pic` als teilweise, `caption` und `fvextra` als derzeit nicht verträglich (LaTeX Project 2026a). Die Korrekturen im Style greifen in den Ablauf dieser Pakete und in interne Befehle des Taggings ein; nach einer neuen TeX-Live-Fassung sind sie erneut zu prüfen.
 - Angehört ist noch nichts. Zu prüfen sind Aussprache und Verständlichkeit: Testnotiz in der Vorschau, die Grafiken darin in Adobe Acrobat (A8). Ob Acrobat in hervorgehobenem Code die Leerzeichen zwischen zwei Farben ergänzt, ist nicht geprüft.
-- `qpdf` meldet seit dem Wechsel zu LuaLaTeX, auch ohne Tagging, einen doppelten Eintrag `/Group` bei eingebundenen PDF-Grafiken: Der Treiber `luatex.def` schreibt ihn zusätzlich zu dem der Grafik. veraPDF beanstandet das nicht.
+- `qpdf` meldet seit dem Wechsel zu LuaLaTeX, auch ohne Tagging, einen doppelten Eintrag `/Group` bei eingebundenen PDF-Grafiken: Der Treiber `luatex.def` schreibt ihn zusätzlich zu dem der Grafik. veraPDF warnt davor, wertet es aber nicht als Verstoß.
 - Die Texte von ISO 32000-2, ISO 14289-2 und ISO 19005-4 sind nicht gelesen. Die Regeln stammen aus den Prüfprofilen von veraPDF.
 
 # Quellen

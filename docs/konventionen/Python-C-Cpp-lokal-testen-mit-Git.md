@@ -7,7 +7,7 @@ tags: [python, c, cpp, git, can]
 
 # Python, C und C++ lokal testen und mit Git sichern
 
-**KI:** Codex · **Version:** 2026-12-28
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
 **Leitfrage – Ist die eigene Änderung getestet und landet genau diese Änderung im richtigen Repository?**
 
@@ -110,7 +110,7 @@ python3 test_can01.py
 
 ## 3. Mit C17 und C++17 vergleichen
 
-Speichere das Beispiel als `can01.c`. Der gemeinsame Quelltext lässt sich in beiden Sprachmodi übersetzen. Die Eingabe ist auf die kleinen ganzzahligen Testwerte aus Abschnitt 2 beschränkt.
+Der gemeinsame Quelltext lässt sich in beiden Sprachmodi übersetzen. Die Eingabe ist auf die kleinen ganzzahligen Testwerte aus Abschnitt 2 beschränkt. Speichere das Beispiel als `can01.c`:
 
 ```c
 #include <stdio.h>
@@ -143,7 +143,7 @@ int main(void)
 
 ### Übersetzen und ausführen
 
-`-x c++` wählt für die Datei mit der Endung `.c` ausdrücklich C++ aus. Die Verkettung mit `&&` hält den Ablauf an, sobald ein Befehl scheitert. So vermeidest du einen Test mit alten Programmen nach einem Übersetzungsfehler.
+`-std=c17` legt den Sprachstand fest, denn GCC übersetzt C seit Version 15 ohne diese Angabe als C23 (Free Software Foundation 2026, Abschn. C23). `-x c++` wählt für die Datei mit der Endung `.c` ausdrücklich C++ aus. Die Verkettung mit `&&` hält den Ablauf an, sobald ein Befehl scheitert. So vermeidest du einen Test mit alten Programmen nach einem Übersetzungsfehler.
 
 ```bash
 cc -std=c17 -Wall -Wextra -pedantic can01.c -o can01-c &&
@@ -155,7 +155,7 @@ python3 test_can01.py ./can01-c ./can01-cpp
 
 ### Erkennt der Test einen Fehler?
 
-Ändere in `can01.c` probeweise nur `sample_age_ms >= 50` in `sample_age_ms > 50`. Übersetze erneut und prüfe **T06**. Die beiden übersetzten Programme liefern fälschlich 50 %, Python liefert 0 %. Stelle die richtige Grenze wieder her und wiederhole den gesamten Lauf vor dem Commit.
+Ändere in `can01.c` probeweise nur `sample_age_ms >= 50` in `sample_age_ms > 50`. Übersetze erneut und prüfe **T06**. Die beiden übersetzten Programme liefern fälschlich $\qty{50}{\percent}$, Python liefert $\qty{0}{\percent}$. Stelle die richtige Grenze wieder her und wiederhole den gesamten Lauf vor dem Commit.
 
 **Erweiterung** – Ergänze einen Fall mit negativem Alter und dem Sollwert 0 %. Prüfe anschließend einen Fahrwunsch von 37 %. Dafür den Fahrwunsch je Fall übergeben und den erwarteten Wert unabhängig davon festlegen. So fällt eine fest eingebaute Ausgabe von 50 % auf.
 
@@ -171,7 +171,7 @@ git diff --cached --check &&
 git diff --cached
 ```
 
-Die letzte Ausgabe zeigt alle vorgemerkten Änderungen. Kontrolliere die Dateien und die Grenzwerte. Prüfe mit `git diff -- test_can01.py can01.c`, ob sich seit dem Vormerken noch etwas geändert hat. Bei weiteren Änderungen erneut testen, vormerken und prüfen.
+Die letzte Ausgabe zeigt alle vorgemerkten Änderungen. Was nach `git add` noch geändert wird, ist darin nicht enthalten (Chacon & Straub 2014, Abschn. 2.2). Kontrolliere die Dateien und die Grenzwerte. Prüfe mit `git diff -- test_can01.py can01.c`, ob sich seit dem Vormerken noch etwas geändert hat. Bei weiteren Änderungen erneut testen, vormerken und prüfen.
 
 ```bash
 git commit -m "CAN-01 in Python, C17 und C++17 testen" -- test_can01.py can01.c &&
@@ -179,18 +179,28 @@ git show --stat -1 &&
 git status --short
 ```
 
-Die explizite Dateiliste begrenzt den Commit auf die beiden Quelltexte in ihrem aktuellen Arbeitsstand. Die Programme `can01-c` und `can01-cpp` können weiterhin als unversioniert erscheinen. Ein Commit bleibt lokal, bis ein Push erfolgt.
+Die explizite Dateiliste begrenzt den Commit auf die beiden Quelltexte in ihrem aktuellen Arbeitsstand, auch wenn andere Dateien vorgemerkt sind (Git 2026, Option `--only`). Die Programme `can01-c` und `can01-cpp` können weiterhin als unversioniert erscheinen. Ein Commit bleibt lokal, bis ein Push erfolgt.
 
 ## 5. Fehler eingrenzen
 
 | Meldung oder Beobachtung | Nächster Schritt |
 | --- | --- |
 | `No such file or directory` | Arbeitsordner, Dateinamen und den Pfad mit `./` prüfen. |
-| `CalledProcessError` | Rückgabewert des aufgerufenen Programms prüfen. Bei 2 das Eingabeformat kontrollieren. |
+| `CalledProcessError` | Das Programm endete mit einem Rückgabewert ungleich 0 (Python Software Foundation 2027, Abschn. subprocess.run). Den Wert prüfen. Bei 2 das Eingabeformat kontrollieren. |
 | `ValueError` beim Einlesen | Das Programm soll genau eine ganze Zahl auf der Standardausgabe liefern. |
 | T03 oder T06 schlägt fehl | Vergleichsoperatoren bei genau 200 mm und genau 50 ms prüfen. |
 | Nur zehn Zeilen mit `OK` | Prüfen, ob beim Python-Aufruf beide Programmpfade angegeben sind. |
 
 Für eigene Module gelten die [Namenskonventionen](namenskonventionen_fahrzeugtechnik_robotik.md) und die [Kommentarregeln](kommentar_konventionen_fahrzeugtechnik_robotik.md). Formatierung, Namensprüfung, Funktionstests und Hardwaremessungen beantworten jeweils andere Fragen.
 
-**Quellen** · [Git – Änderungen vormerken und sichern](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) · [Git – Commit mit Dateiliste](https://git-scm.com/docs/git-commit) · [Python – subprocess.run](https://docs.python.org/3/library/subprocess.html#subprocess.run) · [GCC – C-Sprachversionen](https://gcc.gnu.org/projects/c-status.html)
+# Quellen
+
+Alle Webseiten abgerufen am 01.01.2027.
+
+Chacon, S.; Straub, B. (2014): *Pro Git.* 2. Aufl. New York: Apress. Gelesen ist Abschnitt 2.2, Recording Changes to the Repository. Online unter [git-scm.com](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository).
+
+Free Software Foundation (2026): *C Standards Support in GCC.* GNU Project, Stand 21.07.2026. Online unter [gcc.gnu.org](https://gcc.gnu.org/projects/c-status.html).
+
+Git (2026): *git-commit.* Dokumentation in der Fassung von Git 2.55.0 vom 29.06.2026, unverändert bis 2.98.0. Online unter [git-scm.com](https://git-scm.com/docs/git-commit).
+
+Python Software Foundation (2027): *subprocess – Subprocess management.* Python 3.15.3 documentation, Stand 01.01.2027. Online unter [docs.python.org](https://docs.python.org/3/library/subprocess.html#subprocess.run).

@@ -6,7 +6,7 @@ tags: [codex, claude-code, git, qualitaetssicherung]
 
 # Codex und Claude Code
 
-**KI:** Codex · **Version:** 2026-12-29
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
 ## Welches Werkzeug für welche Aufgabe?
 
@@ -14,15 +14,15 @@ Beide Werkzeuge können planen, Code ändern und testen. **Für die Prüfung ein
 
 ### Codex
 
-**Stärken** · Prüfe mit `codex review --commit <SHA>` einen bestimmten Commit. Mit `codex review --uncommitted` prüfst du offene Änderungen. `codex exec` kann in einem Skript Fehlerprotokolle nach festen Kriterien auswerten (OpenAI o. J. a, b).
+**Stärken** · Prüfe mit `codex review --commit <SHA>` einen bestimmten Commit. Mit `codex review --uncommitted` prüfst du offene Änderungen. `codex exec` kann in einem Skript Fehlerprotokolle nach festen Kriterien auswerten (OpenAI o. J.a, o. J.b).
 
-**Schwächen** · `--uncommitted` erfasst auch neue, unversionierte Dateien. Grenze den Auftrag vorher ein. Codex liest `AGENTS.md` vom Projektstamm bis zum Arbeitsordner. Tiefer liegende Regeln können fehlen (OpenAI o. J. c).
+**Schwächen** · `--uncommitted` erfasst auch neue, unversionierte Dateien. Grenze den Auftrag vorher ein. Codex liest `AGENTS.md` vom Projektstamm bis zum Arbeitsordner. Tiefer liegende Regeln können fehlen (OpenAI o. J.c).
 
 ### Claude Code
 
-**Stärken** · Mit `claude --permission-mode plan` prüfst du Risiken vor dem ersten Eingriff. `claude --worktree versuch` trennt einen Versuch vom bisherigen Git-Arbeitsverzeichnis. `claude -p` automatisiert Einzelaufträge (Anthropic o. J. a, b).
+**Stärken** · Mit `claude --permission-mode plan` prüfst du Risiken vor dem ersten Eingriff. `claude --worktree versuch` trennt einen Versuch vom bisherigen Git-Arbeitsverzeichnis. `claude -p` automatisiert Einzelaufträge (Anthropic o. J.a, o. J.b).
 
-**Schwächen** · Im neuen Worktree fehlen lokale Änderungen ohne Commit. Je nach Konfiguration hat `CLAUDE.md` Vorrang vor `AGENTS.md`. Binde gemeinsame Regeln bei Bedarf mit `@AGENTS.md` in `CLAUDE.md` ein (Anthropic o. J. c).
+**Schwächen** · Im neuen Worktree fehlen lokale Änderungen ohne Commit und standardmäßig auch Commits, die noch nicht gepusht sind (Anthropic o. J.d). Liegt eine `CLAUDE.md` im Arbeitsordner oder darüber, liest Claude Code die `AGENTS.md` standardmäßig nicht. Binde gemeinsame Regeln dann mit `@AGENTS.md` in `CLAUDE.md` ein (Anthropic o. J.c).
 
 ## Wie arbeiten beide zusammen?
 
@@ -61,36 +61,38 @@ Kennzeichne alles, was du nicht selbst prüfen konntest.
 
 ### Wann lohnt sich der zweite Durchgang?
 
-**Rechnung** · Prüfe eine komplizierte Formel an einem einfachen symmetrischen Fall. Zwei Sensoren liegen $60\,\mathrm{cm}$ auseinander. Beide messen zum selben Punkt $50\,\mathrm{cm}$. Der gesuchte senkrechte Abstand zur Sensorlinie ergibt sich aus einem rechtwinkligen Dreieck.
+**Rechnung** · Prüfe eine komplizierte Formel an einem einfachen symmetrischen Fall. Zwei Sensoren liegen \qty{60}{\centi\metre} auseinander. Beide messen zum selben Punkt \qty{50}{\centi\metre}. Der gesuchte senkrechte Abstand zur Sensorlinie ergibt sich aus einem rechtwinkligen Dreieck.
 
-$$h = \sqrt{(50\,\mathrm{cm})^2 - (30\,\mathrm{cm})^2} = 40\,\mathrm{cm}$$
+$$h = \sqrt{(\qty{50}{\centi\metre})^2 - (\qty{30}{\centi\metre})^2} = \qty{40}{\centi\metre}$$
 
-Rechne in Metern nach. Das Ergebnis muss $0{,}40\,\mathrm{m}$ betragen. So lässt sich ein falscher Exponent entdecken, selbst wenn beide Werkzeuge dieselbe Vorlage verwenden.
+Rechne in Metern nach. Das Ergebnis muss \qty{0,40}{\metre} betragen. So lässt sich ein falscher Exponent entdecken, selbst wenn beide Werkzeuge dieselbe Vorlage verwenden.
 
 **PDF** · Führe `make` aus. Öffne anschließend die geänderte Seite und prüfe Formeln und Umbrüche. Ein erfolgreicher Build allein erkennt abgeschnittene Inhalte nicht.
 
-**RemNote** · Importiere den Satz einmal. Nutze auf MacBook, iPhone und iPad dasselbe Konto und dieselbe synchronisierte Wissensdatenbank. Warte den Abgleich ab. Vergleiche Kartenzahl, Lernstand und Reihenfolge der Antwortpunkte. Prüfe ohne Antwortaufzeichnung, ob alle Exponenten sichtbar sind. Setze lange Gleichungen in mehrere Zeilen (RemNote o. J. a, b).
-
-## Quellen
-
-Anthropic (o. J. a). [Common workflows](https://code.claude.com/docs/en/common-workflows). Abgerufen am 28.12.2026.
-
-Anthropic (o. J. b). [CLI reference](https://code.claude.com/docs/en/cli-reference). Abgerufen am 28.12.2026.
-
-Anthropic (o. J. c). [How Claude remembers your project](https://code.claude.com/docs/en/memory). Abgerufen am 28.12.2026.
-
-OpenAI (o. J. a). [Codex CLI](https://learn.chatgpt.com/docs/codex/cli). Abgerufen am 28.12.2026.
-
-OpenAI (o. J. b). [Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode). Abgerufen am 28.12.2026.
-
-OpenAI (o. J. c). [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md). Abgerufen am 28.12.2026.
-
-RemNote (o. J. a). [Multiple Knowledge Bases](https://help.remnote.com/en/articles/7867942-multiple-knowledge-bases). Abgerufen am 29.12.2026.
-
-RemNote (o. J. b). [Practicing Specific Flashcards](https://help.remnote.com/en/articles/6904503-practicing-specific-flashcards). Abgerufen am 28.12.2026.
+**RemNote** · Importiere den Satz einmal. Nutze auf MacBook, iPhone und iPad dasselbe Konto und dieselbe synchronisierte Wissensdatenbank. Warte den Abgleich ab. Vergleiche Kartenzahl, Lernstand und Reihenfolge der Antwortpunkte. Prüfe ohne Antwortaufzeichnung, ob alle Exponenten sichtbar sind. Setze lange Gleichungen in mehrere Zeilen (RemNote o. J.a, o. J.b).
 
 ## Nachweis der KI-Mitwirkung
 
-Nenne bei der geänderten Datei das belegte Werkzeug, Datum, Aufgabe und Prüfergebnis. Eine Modellversion nur aus einem tatsächlichen Protokoll übernehmen. Trenne eigene Messungen, Simulation, Übernahme aus einer Quelle und KI-Vorschlag. Die Rechte externer Abbildungen und Codebeispiele bleiben einzeln zu prüfen.
+Nenne bei der geänderten Datei das belegte Werkzeug, das Datum, die Aufgabe und das Prüfergebnis. Eine Modellversion nur aus einem tatsächlichen Protokoll übernehmen. Trenne eigene Messungen, Simulation, Übernahme aus einer Quelle und KI-Vorschlag. Die Rechte externer Abbildungen und Codebeispiele bleiben einzeln zu prüfen.
 
-Beispiel für dieses Projekt am 31.12.2026. Codex ergänzte SPDX-Köpfe in beiden Satzdateien und einen optionalen Rechteabsatz. Der Vergleich mit der Projektlizenz betrifft den Satzcode. Logo, QR-Grafiken und Schriftdateien behalten ihre eigenen Bedingungen. Vertrauliche Prompts und Zugangsdaten gehören nicht ins öffentliche Protokoll.
+Beispiel für dieses Projekt am 31.12.2026: Codex ergänzte SPDX-Köpfe in beiden Satzdateien und einen optionalen Rechteabsatz. Der Vergleich mit der Projektlizenz betrifft den Satzcode. Logo, QR-Grafiken und Schriftdateien behalten ihre eigenen Bedingungen. Vertrauliche Prompts und Zugangsdaten gehören nicht ins öffentliche Protokoll.
+
+# Quellen
+
+Anthropic (o. J.a): *Common workflows.* Online unter [code.claude.com](https://code.claude.com/docs/en/common-workflows). Abgerufen am 28.12.2026.
+
+Anthropic (o. J.b): *CLI reference.* Online unter [code.claude.com](https://code.claude.com/docs/en/cli-reference). Abgerufen am 28.12.2026.
+
+Anthropic (o. J.c): *How Claude remembers your project.* Online unter [code.claude.com](https://code.claude.com/docs/en/memory). Abgerufen am 28.12.2026.
+
+Anthropic (o. J.d): *Run parallel sessions with worktrees.* Online unter [code.claude.com](https://code.claude.com/docs/en/worktrees). Abgerufen am 01.01.2027.
+
+OpenAI (o. J.a): *Codex CLI.* Online unter [learn.chatgpt.com](https://learn.chatgpt.com/docs/codex/cli). Abgerufen am 28.12.2026.
+
+OpenAI (o. J.b): *Non-interactive mode.* Online unter [learn.chatgpt.com](https://learn.chatgpt.com/docs/non-interactive-mode). Abgerufen am 28.12.2026.
+
+OpenAI (o. J.c): *Custom instructions with AGENTS.md.* Online unter [learn.chatgpt.com](https://learn.chatgpt.com/docs/agent-configuration/agents-md). Abgerufen am 28.12.2026.
+
+RemNote (o. J.a): *Multiple Knowledge Bases.* Online unter [help.remnote.com](https://help.remnote.com/en/articles/7867942-multiple-knowledge-bases). Abgerufen am 29.12.2026.
+
+RemNote (o. J.b): *Practicing Specific Flashcards.* Online unter [help.remnote.com](https://help.remnote.com/en/articles/6904503-practicing-specific-flashcards). Abgerufen am 28.12.2026.

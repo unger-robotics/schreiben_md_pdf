@@ -7,7 +7,7 @@ quelle: "Thomsen, The Engineers of the 2030s (Die Ingenieure der 2030er-Jahre), 
 
 # Stichwortsammlung – Die Ingenieure der 2030er-Jahre
 
-**KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-12-18
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
 **Quelle:** Thomsen (2026), Vortrag „The Engineers of the 2030s“ im Technologieseminar der Hochschule Karlsruhe mit VDI und VDE Karlsruhe, gelesen als automatisches YouTube-Transkript (68 Minuten). Die Stellen stehen als Zeitmarke im Video („ab 7:24“). Der Vortrag ist eine Zukunftsprognose: Zahlen und Fristen darin sind Aussagen des Redners, keine geprüften Tatsachen, soweit nicht anders vermerkt.
 
@@ -34,7 +34,7 @@ Abschnitt im Vortrag: ab 2:35 bis 12:32 und ab 25:57 bis 34:26.
 Abschnitt im Vortrag: ab 7:24 bis 12:19 und ab 18:28 bis 41:34.
 
 - **Physische KI** – KI wirkt nicht mehr nur über Pixel auf einem Bildschirm, sondern über Roboter in der realen Welt (ab 9:16)
-- **Humanoider Roboter** – laut Vortrag ist der Unitree G1 für 4999 US-Dollar mit 78 Freiheitsgraden vorbestellbar (ab 7:32). Das passt nicht zum Hersteller: Unitree nennt für den G1 einen Preis ab 16 000 US-Dollar (Unitree o. J.) und höchstens 43 Freiheitsgrade (Product Hunt o. J.); bei rund 4900 US-Dollar beginnt das kleinere Modell R1 (eWeek 2026) [KI-Ergänzung]
+- **Humanoider Roboter** – laut Vortrag ist der Unitree G1 für 4999 US-Dollar mit 78 Freiheitsgraden vorbestellbar (ab 7:32). Das passt nicht zum Hersteller: Unitree nennt für den G1 einen Preis ab 13 500 US-Dollar und je nach Ausführung 23 bis 43 Freiheitsgrade (Unitree Robotics o. J.); bei rund 4900 US-Dollar beginnt das kleinere Modell R1 (eWeek 2026) [KI-Ergänzung]
 - **Foundation Model** – Grundmodell, das ein Roboter aus vielen Videos lernt (etwa YouTube) und im Schwarm mit anderen Robotern teilt (ab 11:16)
 - **Dark Factory** – Fabrik, deren Maschinen ohne Licht und ohne Personal arbeiten (ab 19:25)
 - **Dark Kitchen** – automatische Küche, die aus Grundzutaten Gerichte kocht und verpackt; laut Vortrag liefern Dark Kitchens schon $\qty{30}{\percent}$ der Essenslieferungen in Chinas Großstädten (ab 19:40, ab 21:41); nicht geprüft
@@ -48,7 +48,7 @@ Abschnitt im Vortrag: ab 7:24 bis 12:19 und ab 18:28 bis 41:34.
 
 Abschnitt im Vortrag: ab 42:04 bis 51:23.
 
-- **416 GW Anschlussanträge** – laut Vortrag beantragen Rechenzentren in Texas binnen sechs Monaten Netzanschlüsse über $\qty{416}{\giga\watt}$, das Siebenfache der Netzkapazität (ab 42:13). Geprüft: Der Netzbetreiber ERCOT verfolgte Ende März 2026 rund $\qty{410}{\giga\watt}$ Großlast-Anträge, etwa $\qty{87}{\percent}$ davon Rechenzentren (ERCOT 2026); diese Menge ist über rund zwei Jahre gewachsen (Latitude Media 2025), und die Rekord-Spitzenlast liegt bei $\qty{85,5}{\giga\watt}$ (S&P Global 2025), also etwa das Fünffache [KI-Ergänzung]
+- **416 GW Anschlussanträge** – laut Vortrag beantragen Rechenzentren in Texas binnen sechs Monaten Netzanschlüsse über $\qty{416}{\giga\watt}$, das Siebenfache der Netzkapazität (ab 42:13). Geprüft: Der Netzbetreiber ERCOT verfolgte Ende März 2026 rund $\qty{410}{\giga\watt}$ Großlast-Anträge, etwa $\qty{87}{\percent}$ davon Rechenzentren (ERCOT 2026); diese Menge ist nicht in sechs Monaten entstanden, Ende 2024 waren es $\qty{63}{\giga\watt}$, Ende 2025 schon $\qty{226}{\giga\watt}$ (Latitude Media 2025). Die Rekord-Spitzenlast lag zur Zeit des Vortrags bei $\qty{85,5}{\giga\watt}$ (S&P Global 2025), also etwa das Fünffache [KI-Ergänzung]
 - **Solar und Wind** – die einzige Erzeugung, die sich so schnell aufbauen lässt; in Texas bauen Roboter Solarparks fast ohne Menschen auf (ab 43:41)
 - **1 GW Zubau je Monat** – Deutschland baut laut Vortrag alle 30 Tage $\qty{1}{\giga\watt}$ Leistung zu und hat über $\qty{100}{\giga\watt}$ Solar, sodass sonnige Mittage negative Strompreise bringen (ab 46:21, ab 46:58); nicht geprüft
 - **Ein Schiff Solarmodule** – über ihre Lebensdauer liefern die Module einer Schiffsladung laut Vortrag mehr Energie als 85 Tanker Öl oder Gas (ab 47:50); nicht geprüft
@@ -100,8 +100,7 @@ Die Querbezüge sind [KI-Ergänzung]:
 - **Speicher $\rightarrow$ Umsetzungskraft** – Batterien selbst bauen: Chemie, Elektrotechnik, Simulation und Produktion zusammenbringen (ab 50:50)
 - **Nicht im Netz, weil nicht benachbart** – KI-Kompetenz (Fähigkeit 4) baut auf den KI-Kipppunkten auf; Wert der Frage und Neugier gehören zusammen; Robustheit aus dem Autobau ist die Umsetzungskraft, die Thomsen der deutschen Industrie zutraut.
 
-
-## Was sich daraus umsetzen lässt?
+## Was lässt sich daraus umsetzen?
 
 Die Ableitungen für die eigene Arbeit sind [KI-Ergänzung]:
 
@@ -119,7 +118,7 @@ Das Bild vom Vater, der das Flugauto aus dem R4 am Abendbrottisch durchrechnet, 
 
 **Systemisches Denken**
 
-Thomsens Beispiel ist Energie: Solar allein hilft nicht, erst zusammen mit Speicher, E-Auto und flexibler Last. Dasselbe gilt im Kleinen. Eine Steckbrücke gegen Rückspeisung über USB oder der Masseschutz zwischen Knoten- und Aktorplatine sind Systementscheidungen, keine Bauteilfragen.
+Thomsens Beispiel ist Energie: Solar allein hilft nicht, erst zusammen mit Speicher, E-Auto und flexibler Last. Dasselbe gilt im Kleinen. Eine Steckbrücke gegen Rückspeisung über USB ist eine Systementscheidung, keine Bauteilfrage.
 
 *Konkret:* Bei jeder Entscheidung fragen: Was wirkt worauf zurück? Die Antwort im Übersichtsschaltplan oder als Wirkkette festhalten.
 
@@ -131,23 +130,20 @@ Wer Werkstatt und Entwicklung kennt, kann Ingenieuren erklären, was in der Prax
 
 **KI-Kompetenz**
 
-Klare Regeln für das KI-Werkzeug, KI nie als Autor und der Anspruch, zu verstehen, was die KI macht, sind die Grundlage. Der nächste Schritt ist Urteilskraft, also die Fähigkeit, die Thomsen gleich danach nennt. Sein eigener Vortrag ist das beste Beispiel: Von den zwei geprüften Zahlen war keine ganz richtig (Abschnitte Physische KI und Energie systemisch). Der 5000-Dollar-Roboter war ein anderes Modell, und Texas hat etwa das Fünffache der Spitzenlast beantragt, nicht das Siebenfache. KI-Kompetenz heißt also auch: Prüfen gehört zur Arbeit.
+Klare Regeln für das KI-Werkzeug, KI nie als Autor und der Anspruch, zu verstehen, was die KI macht, sind die Grundlage. Der nächste Schritt ist Urteilskraft, also die Fähigkeit, die Thomsen unmittelbar davor nennt. Sein eigener Vortrag ist das beste Beispiel: Von den zwei geprüften Zahlen war keine ganz richtig (Abschnitte Physische KI und Energie systemisch). Der 5000-Dollar-Roboter war ein anderes Modell, und in Texas ist etwa das Fünffache der Spitzenlast beantragt, nicht das Siebenfache. KI-Kompetenz heißt also auch: Prüfen gehört zur Arbeit.
 
 *Konkret:* Jede wichtige Zahl gegen eine zweite Quelle halten. Bei Datenblattwerten gilt das immer.
 
-
-## Quellen
-
-eWeek (2026): *China’s Unitree to Launch \$4K Humanoid Robot Globally in the Coming Days.* 10. April 2026. Online unter [eweek.com](https://www.eweek.com/news/china-unitree-4k-humanoid-robot-apac/). Abgerufen am 5. Dezember 2026.
+# Quellen
 
 ERCOT (2026): *Large Load Interconnection Requests, Update April 2026.* Stand 26. März 2026. Online unter [ercot.com](https://www.ercot.com/files/docs/2026/04/01/ERCOT_LargeLoad_Update_April2026_B-C_-Hearing.pdf). Abgerufen am 5. Dezember 2026.
 
-Latitude Media (2025): *ERCOT’s large load queue has nearly quadrupled in a single year.* Online unter [latitudemedia.com](https://www.latitudemedia.com/news/ercots-large-load-queue-has-nearly-quadrupled-in-a-single-year/). Abgerufen am 5. Dezember 2026.
+eWeek (2026): *China’s Unitree to Launch \$4K Humanoid Robot Globally in the Coming Days.* 10. April 2026. Online unter [eweek.com](https://www.eweek.com/news/china-unitree-4k-humanoid-robot-apac/). Abgerufen am 5. Dezember 2026.
 
-Product Hunt (o. J.): *Unitree G1.* Herstellereintrag. Online unter [producthunt.com](https://www.producthunt.com/products/unitree-g1/launches). Abgerufen am 5. Dezember 2026.
+Latitude Media (2025): *ERCOT’s large load queue has nearly quadrupled in a single year.* Online unter [latitudemedia.com](https://www.latitudemedia.com/news/ercots-large-load-queue-has-nearly-quadrupled-in-a-single-year/). Abgerufen am 5. Dezember 2026.
 
 S&P Global (2025): *Texas power market faces chaos of massive load interconnection queues.* 26. August 2025. Online unter [spglobal.com](https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/082625-texas-power-market-faces-chaos-of-massive-load-interconnection-queues-market-changes-new-rules-experts). Abgerufen am 5. Dezember 2026.
 
-Thomsen, L. (2026): *The Engineers of the 2030s.* Vortrag im Technologieseminar der Hochschule Karlsruhe mit VDI und VDE Karlsruhe. Video, VDI Karlsruhe, veröffentlicht am 19. April 2026. Online unter [youtube.com](https://www.youtube.com/watch?v=JAFkukS4DRA). Gelesen als automatisches Transkript.
+Thomsen, L. (2026): *Die Ingenieure der 2030er-Jahre.* Vortrag „The Engineers of the 2030s“ im Technologieseminar der Hochschule Karlsruhe mit VDI und VDE Karlsruhe. Video, VDI Karlsruhe, veröffentlicht am 19. April 2026. Online unter [youtube.com](https://www.youtube.com/watch?v=JAFkukS4DRA). Gelesen als automatisches Transkript.
 
-Unitree Robotics (o. J.): *Unitree G1.* Produktseite. Online unter [unitree.com](https://www.unitree.com/mobile/g1). Abgerufen am 5. Dezember 2026.
+Unitree Robotics (o. J.): *Unitree G1.* Produktseite. Online unter [unitree.com](https://www.unitree.com/mobile/g1). Abgerufen am 1. Januar 2027.

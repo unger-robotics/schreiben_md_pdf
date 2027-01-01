@@ -9,7 +9,7 @@ status: entwurf
 
 # Vorlesungen zu den Informatik-Grundlagen
 
-**KI:** Claude Fable 5.2, von Jan Unger gepromptet und korrigiert · **Version:** 2026-12-07
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
 Ausgangspunkt war die Lehrbuchtabelle der Notiz [[Informatik-Grundlagen_Universitaeten-und-Lehrbuecher]] mit neun Fachgebieten. Zu jedem Fachgebiet wurden Vorlesungen gesucht, deren Material ohne Einschreibung erreichbar ist. Jede Kursseite wurde aufgerufen und gelesen, die meisten am 06. oder 07.12.2026; dabei fielen sieben Funde weg (Abschnitt 4). Gelesen sind die Kursseiten und Medienportale, nicht die Videos selbst. Dateien wurden nicht heruntergeladen. Die Einordnung, wofür eine Quelle im Selbststudium taugt, ist eine Bewertung der KI [KI-Ergänzung].
 
@@ -68,13 +68,14 @@ Eine Programmiersprache für Code und Übungen nennt die Seite nicht.
 
 ### 2.3 Thiemann: Einführung in die Programmierung
 
-Peter Thiemann hält die Vorlesung im Wintersemester 2026/27 dienstags und mittwochs, Marius Weidner assistiert. Die Terminliste reicht vom 20.10. bis 09.12.2026. Verlinkt sind Foliensätze mit Handouts, Aufzeichnungen und die Übungsblätter 01 bis 07; vorgesehen sind 14 Blätter, das letzte ist eine Probeklausur (Thiemann 2026). Die Themen laut Terminliste:
+Peter Thiemann hält die Vorlesung im Wintersemester 2026/27 dienstags und mittwochs, Marius Weidner assistiert. Die Terminliste reicht am 01.01.2027 vom 20.10. bis 23.12.2026. Verlinkt sind Foliensätze mit Handouts, Aufzeichnungen und die Übungsblätter 01 bis 10; vorgesehen sind 14 Blätter, das letzte ist eine Probeklausur (Thiemann 2026). Die Themen laut Terminliste:
 
 - Erste Schritte, Ausdrücke, Funktionen, bedingte Ausführung (20.10. bis 04.11.)
 - Sequenzen und Iteration, darunter die while-Schleife (10.11. bis 18.11.)
 - Datenklassen, Alternativen und Pattern Matching (24.11. und 25.11.)
 - Bäume und Suchbäume (01.12. und 02.12.)
 - Veränderliche Daten und Objektorientierung (08.12. und 09.12.)
+- Operatoren, Dictionaries und Sets, Rekursion, Quicksort (15.12. bis 23.12.)
 
 Die Aufzeichnungen sind nicht lückenlos: Für den 21.10. und 27.10. nennt die Seite einen Aufnahmefehler, der 28.10. ist ohne Ton, der 01.12. ohne Bild. Die Klausur wird in Python ohne Hilfsmittel geschrieben (Thiemann 2026).
 
@@ -128,7 +129,7 @@ Geübt wird am SPiCboard mit Aufgaben wie *blink*, *led-modul* und *ampel*; die 
 
 ### 2.8 FAU Erlangen-Nürnberg: Web-basierte Systeme
 
-Rüdiger Kapitza leitet die Veranstaltung im Wintersemester 2025/26. Die Vorlesung behandelt die Technik des Webs, JavaScript selbst steht in der Übung: Grundlagen der Sprache, clientseitige Programmierung, Web APIs und serverseitige Programmierung (FAU Erlangen-Nürnberg 2025a). Als Literatur nennt die Seite *Eloquent JavaScript* von Haverbeke in der 4. Auflage, also das Lehrbuch aus der ersten Notiz.
+Rüdiger Kapitza leitet die Veranstaltung im Wintersemester 2025/26. Die Vorlesung behandelt die Technik des Webs und die clientseitige Programmierung, etwa mit JavaScript. Die Sprache selbst steht in der Übung: Grundlagen der Sprache, clientseitige Programmierung, Web APIs und serverseitige Programmierung (FAU Erlangen-Nürnberg 2025a). Als Literatur nennt die Seite *Eloquent JavaScript* von Haverbeke in der 4. Auflage, also das Lehrbuch aus der ersten Notiz.
 
 Zu 13 der 14 Kapitel ist ein Foliensatz verlinkt, darunter HTML, CSS, HTTP, Browser-Schnittstellen, WebAssembly, Architektur moderner Browser, clientseitige und serverseitige Architekturmuster und WebSecurity. Kein Kapiteltitel nennt JavaScript. Videos erwähnt die Seite nicht (FAU Erlangen-Nürnberg 2025b).
 
@@ -142,7 +143,7 @@ Für funktionale Programmierung, JavaScript und React fand sich keine deutschspr
 
 ### 3.1 Theoretische Informatik: Sipser am MIT
 
-Michael Sipser liest *18.404J Theory of Computation* nach seinem eigenen Lehrbuch in der 3. Auflage; behandelt werden unter anderem die Kapitel 1 bis 5 und 7 bis 8. Der Kurs gliedert sich in zwei Wochen Automaten und Sprachen, drei Wochen Berechenbarkeit und sieben Wochen Komplexität, mit zwei Vorlesungen von je anderthalb Stunden pro Woche. Vorhanden sind Videos, Vorlesungsnotizen, Aufgaben und Klausuren unter CC BY-NC-SA 4.0. Vorausgesetzt werden zwei Mathematik-Kurse zu diskreten Strukturen (Sipser 2020).
+Michael Sipser liest *18.404J Theory of Computation* nach seinem eigenen Lehrbuch in der 3. Auflage; behandelt werden unter anderem die Kapitel 1 bis 5 und 7 bis 8. Der Kurs gliedert sich in zwei Wochen Automaten und Sprachen, drei Wochen Berechenbarkeit und sieben Wochen Komplexität, mit zwei Vorlesungen von je anderthalb Stunden pro Woche. Vorhanden sind Videos, Vorlesungsnotizen, Aufgaben und Klausuren unter CC BY-NC-SA 4.0. Als Vorwissen nennt die Kursseite zwei Mathematik-Kurse zu diskreten Strukturen (Sipser 2020).
 
 ### 3.2 Algorithmen: 6.006 am MIT
 
@@ -165,7 +166,7 @@ Bis Vorlesung 10 läuft der Stoff parallel zur Freiburger Vorlesung; kürzeste W
 
 Drei Kurse erklären denselben Stoff wie die Freiburger Vorlesung ein zweites Mal:
 
-- **Universität Bonn:** Der Kurs *Modern C++* von 2020 hat zehn Vorlesungen, von den Grundlagen über Build-Werkzeuge, Funktionen und die STL bis zu Klassen, Speicherverwaltung und Templates. Die Videos liegen auf YouTube, Folien und Hausaufgaben als PDF. Einzelne Teile wie die Abgabe der Hausaufgaben sind intern (Vizzo und Stachniss 2020).
+- **Universität Bonn:** Der Kurs *Modern C++* von 2020 hat zehn Vorlesungen, von den Grundlagen über Build-Werkzeuge, Funktionen und die STL bis zu Klassen, Speicherverwaltung und Templates. Die Videos liegen auf YouTube, Folien und Hausaufgaben als PDF. Einzelne Teile wie die Abgabe der Hausaufgaben sind intern (Vizzo & Stachniss 2020).
 - **Universität Paderborn:** Philipp Schubert hat seinen Kurs von 2016/17 zum Selbststudium freigegeben. Zu den Einheiten 00 bis 13 gibt es Folien und Videos, zu den meisten auch Übungsblatt und Code (Schubert o. J.).
 - **TU München:** *Systems Programming in C++* aus dem Sommersemester 2021 verlinkt zu jeder Einheit Folien und eine Aufzeichnung als MP4. Als Hauptliteratur stehen dort Lippman, Stroustrup und Meyers. Ob die Aufzeichnungen ohne Anmeldung laden, sagt die Seite nicht (Neumann et al. 2021).
 
@@ -186,7 +187,7 @@ Torsten Grust stellt die Folien seines Kurses *Tabular Database Systems* frei be
 - Teil 0 bis 2: Grundlagen von Web-Anwendungen, Einführung in React, Kommunikation mit dem Server
 - Teil 3 und 4: Server mit Node.js und Express, Tests, Benutzerverwaltung
 - Teil 5 bis 7: Tests für React, React Router, Zustandsverwaltung, eigene Hooks
-- Teil 8 bis 13: GraphQL, TypeScript, React Native, CI/CD, Container, relationale Datenbanken
+- Teil 8 bis 14: GraphQL, TypeScript, React Native, CI/CD, Container, relationale Datenbanken, Next.js
 
 Der Kurs verlangt gute Programmierkenntnisse, Grundwissen zu Web und Datenbanken und Umgang mit Git. Eine deutsche Fassung gibt es nicht. Ob das Material aus Text oder Videos besteht, sagt die Übersichtsseite nicht.
 
@@ -196,9 +197,8 @@ Aus Stanford ist ein Foliensatz von Mendel Rosenblum zu React öffentlich: 26 Fo
 
 Die folgenden Punkte sind Schlüsse der KI aus den Quellen, keine Ergebnisse [KI-Ergänzung]:
 
-- **Deutsch mit Video:** Für Theoretische Informatik, C++, Python, Algorithmen und Datenbanken gibt es je eine vollständige deutschsprachige Reihe.
+- **Deutsch mit Video:** Für Theoretische Informatik, C++, Algorithmen und Datenbanken gibt es je eine vollständige deutschsprachige Reihe. Die Python-Reihe läuft noch und hat Lücken.
 - **Deutsch ohne Video:** Für C bleiben die Erlanger Folien. Die Freiburger C++-Termine 1 bis 4 und die Wochen 1 bis 5 von CS50x füllen die Lücke.
-- **Nur Englisch:** Funktionale Programmierung, JavaScript und React.
 - **Reihenfolge:** Python bei Thiemann, danach C++ und Algorithmen bei Bast. Theorie und Datenbanken hängen davon kaum ab und lassen sich parallel hören.
 - **React zuletzt:** *Full Stack Open* setzt Programmiererfahrung voraus und ist kein Einstiegskurs. Die Stanford-Folien zeigen einen älteren Stil; für den heutigen Stand bleibt die offizielle Einführung aus der ersten Notiz die Ergänzung.
 
@@ -208,15 +208,13 @@ Sieben Funde halten der Prüfung nicht stand:
 
 | Quelle | Was zu erwarten war | Was tatsächlich drinsteht |
 |:-----------|:----------------|:--------------------|
-| FAU Erlangen-Nürnberg (2021) | Aufzeichnungen zu *Systemnahe Programmierung in C*, auf die die Kursseite von 2023 verweist | 45 Clips zu den Übungen aus den Sommersemestern 2020 und 2021; gesperrt, nur für FAU-Angehörige mit Anmeldung |
+| FAU Erlangen-Nürnberg (2021) | Aufzeichnungen zu *Systemnahe Programmierung in C*, auf die die Kursseite von 2023 verweist (FAU Erlangen-Nürnberg 2023) | 45 Clips zu den Übungen aus den Sommersemestern 2020 und 2021; gesperrt, nur für FAU-Angehörige mit Anmeldung |
 | RWTH Aachen (o. J.) | Mitschnitte der Video AG zu Automatentheorie, Berechenbarkeit und funktionaler Programmierung | Die Seiten liefern beim Abruf nur Navigation; Inhalt und Zugang waren nicht lesbar |
 | Naumann (2024) | vollständige Reihe *Datenbanksysteme I* | sechs Aufzeichnungen ohne Titel; ob sie ohne Anmeldung laufen, steht nicht auf der Seite |
 | Universität des Saarlandes (2026a, 2026b) | Skripte und Folien zu *Programmierung 1* und *2* | öffentlich sind Startseite, Zeitplan und Team; das Material liegt im Kurssystem hinter einer Anmeldung |
 | Grust und Bamberg (2025) | Haskell-Vorlesung mit Folien und Videos | die Kursseite nennt weder Folien noch Aufzeichnungen |
-| bykof (o. J.) | React-Kurs einer Hochschule | Textseiten und Übungen ohne Videos; weder Person noch Hochschule sind genannt |
+| bykof (o. J.) | React-Kurs einer Hochschule | Folien, Textseiten und Übungen ohne Videos; weder Person noch Hochschule sind genannt |
 | Universität Freiburg (2026) | *Algorithmen und Datenstrukturen*, Sommersemester 2026 | die Seite war am 07.12.2026 nicht erreichbar |
-
-Die Fassung dieser Notiz vom 06.12.2026 führte die Aachener Mitschnitte, die Reihe von Naumann und die Saarbrücker Kurse noch als nutzbare Quellen und ließ den Zugang zu den Erlanger Aufzeichnungen offen. Das ist hiermit berichtigt. Gestrichen ist auch der Hinweis auf YouTube-Reihen von Grust aus dem Jahr 2020: Den Artikel dazu kannte ich nur aus einem Suchtreffer.
 
 # Quellen
 
@@ -228,7 +226,7 @@ Bast, H. (2026): *Programmieren in C++.* Vorlesung, Universität Freiburg, Somme
 
 Bell, A. (2022): *6.100L Introduction to CS and Programming using Python*, Fall 2022: Materials by Type. MIT OpenCourseWare. Lesestand 13.11.2026. Online unter [ocw.mit.edu](https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/materials-by-type).
 
-bykof (o. J.): *Webengineering Course.* Kursseite ohne Angabe von Person und Hochschule. Online unter [bykof.github.io](https://bykof.github.io/webengineering-course/).
+bykof (o. J.): *Webengineering Lectures.* Kursseite ohne Angabe von Person und Hochschule. Online unter [bykof.github.io](https://bykof.github.io/webengineering-course/).
 
 Clarkson, M. R. et al. (2026): *OCaml Programming: Correct + Efficient + Beautiful.* Online-Lehrbuch zu CS 3110, Cornell University, Fall 2026 Edition. Online unter [cs3110.github.io](https://cs3110.github.io/textbook/cover.html).
 
@@ -272,7 +270,7 @@ Stanford University (2023): *CS142 Course Information.* Spring 2023. Lesestand 0
 
 Thiemann, P. (2021): *Functional Programming.* Kursseite, Universität Freiburg, Sommersemester 2021. Online unter [proglang.informatik.uni-freiburg.de](https://proglang.informatik.uni-freiburg.de/teaching/functional-programming/2021/).
 
-Thiemann, P. (2026): *Einführung in die Programmierung.* Vorlesung, Universität Freiburg, Wintersemester 2026/27. Online unter [proglang.github.io](https://proglang.github.io/teaching/26ws/eidp.html).
+Thiemann, P. (2026): *Einführung in die Programmierung.* Vorlesung, Universität Freiburg, Wintersemester 2026/27. Online unter [proglang.github.io](https://proglang.github.io/teaching/26ws/eidp.html). Abgerufen am 01.01.2027.
 
 TU München (o. J.): *Datenbanksysteme: Vorlesungsaufzeichnungen mit Buchzuordnung.* Online unter [db.in.tum.de](https://db.in.tum.de/DB-Uebungsbuch/vorl/videos.shtml).
 

@@ -7,7 +7,7 @@ tags: [fahrzeugtechnik, robotik, software, can]
 
 # Fahrzeugtechnik und Robotik – Software, Standards und Lernprioritäten
 
-**KI:** Codex · **Version:** 2026-12-28
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
 **Leitfrage · Wie lässt sich eine Fahrzeug- oder Roboterfunktion vom Modell bis zum geprüften Mikrocontroller entwickeln?**
 
@@ -15,12 +15,12 @@ Als erste durchgängige Aufgabe eignet sich die abstandsabhängige Motorfreigabe
 
 Die Versionsangaben und Lernprioritäten sind eigene Empfehlungen für die Projektarbeit. Die Geräte und Versionskombinationen dienen als Beispiele. **P1** bedeutet jetzt praktisch anwenden, **P2** im nächsten Projektschritt vertiefen und **P3** bei konkretem Bedarf ergänzen.
 
-### Wie die vier Leitfäden zusammenarbeiten
+## Wie die vier Leitfäden zusammenarbeiten
 
 | Frage | Dokument | Ergebnis |
 |----------------------------|-------------------------------|-----------------------------------------|
 | Was soll die Funktion leisten? | Dieser Lernplan, Abschnitt 3 | Anforderung CAN-01 und sieben erwartete Ergebnisse |
-| Wie heißen die Eingaben? | [Namenskonventionen](namenskonventionen_fahrzeugtechnik_robotik.md) | `distance_mm`, `sample_age_ms`, `is_sample_valid` |
+| Wie heißen die Eingaben? | [Namenskonventionen](namenskonventionen_fahrzeugtechnik_robotik.md) | `sample_age_ms`, `is_sample_valid`, nach demselben Muster `distance_mm` |
 | Wo steht die genaue Grenze? | [Kommentarregeln](kommentar_konventionen_fahrzeugtechnik_robotik.md) | Vertrag am öffentlichen Funktionskopf mit Einheit und Vergleichsoperator |
 | Wie wird eine Änderung geprüft? | [Lokale Tests und Git](Python-C-Cpp-lokal-testen-mit-Git.md) | Grundfälle T01 bis T07 und Zusatzfälle Z01 bis Z03 prüfen, Ergebnisse festhalten und gezielt committen |
 
@@ -28,7 +28,7 @@ Für die praktische Reihenfolge zuerst eine Sprachvariante testen, danach diesel
 
 ## 1. Software und Sprachversionen
 
-Für die erste Messreihe reichen ein Notebook in [JupyterLab](https://pypi.org/project/jupyterlab/), [NumPy](https://numpy.org/doc/) für die Berechnung und [Matplotlib](https://matplotlib.org/stable/) für die Darstellung. [SciPy](https://docs.scipy.org/doc/scipy/) ergänzt die Auswertung etwa um Filter.
+Für die erste Messreihe reichen ein Notebook in JupyterLab (Project Jupyter 2026), NumPy für die Berechnung (NumPy o. J.) und Matplotlib für die Darstellung (Matplotlib o. J.). SciPy ergänzt die Auswertung etwa um Filter (SciPy 2026).
 
 | Werkzeug | Empfohlener Stand | Einsatzgebiet und erstes Lernziel | Priorität |
 |--------------------------|---------------------|---------------------------------------|--------------|
@@ -50,11 +50,11 @@ Für die erste Messreihe reichen ein Notebook in [JupyterLab](https://pypi.org/p
 
 ### Welche Versionen gehören zusammen?
 
-- **MATLAB und Python.** MathWorks unterstützt für die Python-Schnittstelle und MATLAB Engine in R2026a Python 3.9 bis 3.13. Die frühere Empfehlung 3.12 bleibt gültig. Für eine neue gemeinsame Umgebung ist 3.13 die höchste unterstützte Version. Python 3.14 kommt ab R2026b hinzu.
-- **MacBook und iMac.** R2026a läuft lokal auf dem MacBook mit Apple Silicon. Für den Intel-iMac ist R2025b die letzte unterstützte MATLAB-Ausgabe. Wenn beide Macs dieselbe Python-Version mit ihrer jeweiligen MATLAB-Ausgabe nutzen sollen, bietet sich 3.12 an.
-- **ROS 2.** Die Python-Version der jeweiligen ROS-Installation beibehalten. Für die Notebook-Arbeit eine eigene virtuelle Umgebung verwenden. Die Entwicklungsumgebungen für [ROS 2 Jazzy – C++17](https://docs.ros.org/en/jazzy/The-ROS2-Project/Contributing/Code-Style-Language-Versions.html) und [ROS 2 Lyrical – C++20](https://docs.ros.org/en/lyrical/The-ROS2-Project/Contributing/Contributing-to-code/Code-Style-Language-Versions.html) getrennt bauen und testen.
-- **ESP32-S3.** Die Programmiersprache hängt auch vom Projekt ab. Arduino-Sketches verwenden C++. Für neue, unabhängig testbare C-Module eignet sich C17. Vor Änderungen in PlatformIO die Framework-Version, die Compileroptionen und die [C-Unterstützung des ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/c.html) prüfen.
-- **Reproduzierbarkeit.** Die Angaben 4.x und 2.x bezeichnen Versionsreihen. Nach einem erfolgreichen Test die genauen Paketversionen, das Betriebssystem und den Git-Stand im Versuchsprotokoll festhalten.
+- **MATLAB und Python.** MathWorks unterstützt für die Python-Schnittstelle und MATLAB Engine in R2026a Python 3.9 bis 3.13 und ab R2026b auch 3.14 (MathWorks o. J.a). Für eine neue gemeinsame Umgebung mit R2026a ist 3.13 die höchste unterstützte Version.
+- **MacBook und iMac.** R2026a läuft lokal auf dem MacBook mit Apple Silicon. Für den Intel-iMac ist R2025b die letzte unterstützte MATLAB-Ausgabe (MathWorks o. J.b). Wenn beide Macs dieselbe Python-Version mit ihrer jeweiligen MATLAB-Ausgabe nutzen sollen, bietet sich 3.12 an.
+- **ROS 2.** Die Python-Version der jeweiligen ROS-Installation beibehalten. Für die Notebook-Arbeit eine eigene virtuelle Umgebung verwenden. Jazzy setzt auf C++17 (Open Robotics o. J.a, Abschn. C++), Lyrical auf C++20 (Open Robotics o. J.b, Abschn. C++). Beide Entwicklungsumgebungen getrennt bauen und testen.
+- **ESP32-S3.** Die Programmiersprache hängt auch vom Projekt ab. Arduino-Sketches verwenden C++. Für neue, unabhängig testbare C-Module eignet sich C17. ESP-IDF 6.1.1 übersetzt C ohne eigene Angabe als C23 mit GNU-Erweiterungen (Espressif o. J., Abschn. C Version), C17 ist deshalb ausdrücklich einzustellen. Vor Änderungen in PlatformIO die Framework-Version und die Compileroptionen prüfen.
+- **Reproduzierbarkeit.** Angaben mit x, etwa 4.x, bezeichnen Versionsreihen. Was nach einem Test ins Versuchsprotokoll gehört, steht in Abschnitt 6.
 
 ### Was bedeutet ein zusätzlicher Testlauf?
 
@@ -71,20 +71,22 @@ Für den Versionsvergleich den Sprachmodus ausdrücklich auswählen. Ein erfolgr
 
 | Dokument | Was regelt es? | Praktische Anwendung | Priorität |
 |------------------------|--------------------------|------------------------------------|--------------|
-| ISO/IEC 9899:2018 · C17 | Syntax und Verhalten der Sprache C | Datentypen, Zeiger und Ganzzahlarithmetik verstehen | P1 |
+| ISO/IEC 9899:2018 · C17 (Free Software Foundation o. J.) | Syntax und Verhalten der Sprache C | Datentypen, Zeiger und Ganzzahlarithmetik verstehen | P1 |
 | MISRA C:2025 | Regeln und Empfehlungen zur Verwendung von C in kritischen Systemen | Typumwandlungen, Speicherzugriffe und Kontrollfluss prüfen | P2 |
 | ISO 26262:2018, besonders Teil 6 | Funktionale Sicherheit bei der Entwicklung von Fahrzeugsoftware | Anforderungen mit Entwurf, Implementierung und Tests verknüpfen | P2 |
-| ISO/IEC 9899:2024 · C23 | Neuere Ausgabe des C-Sprachstandards | Neue Funktionen getrennt auf Compilerunterstützung prüfen | P3 |
+| ISO/IEC 9899:2024 · C23 (Free Software Foundation o. J.) | Neuere Ausgabe des C-Sprachstandards | Neue Funktionen getrennt auf Compilerunterstützung prüfen | P3 |
 
-MISRA C:2025 deckt laut Herausgeber C11, C18 und frühere C-Versionen ab. Deshalb ist C17 für die MISRA-Übungen die geeignete Grundlage. Die Einhaltung von Codierregeln allein belegt keine funktionale Sicherheit.
+MISRA C:2025 deckt laut Herausgeber C11, C18 und frühere C-Versionen ab (MISRA o. J.). Deshalb ist C17 für die MISRA-Übungen die geeignete Grundlage. Die Einhaltung von Codierregeln allein belegt keine funktionale Sicherheit.
 
 ## 3. Was behandelt ISO 26262 Teil 6?
 
 **ISO 26262-6:2018 – Produktentwicklung auf Softwareebene** beschreibt, wie sicherheitsbezogene Anforderungen an Fahrzeugsoftware spezifiziert, umgesetzt und überprüft werden. Funktionale Sicherheit betrifft hier Risiken, die durch Fehlverhalten elektrischer oder elektronischer Fahrzeugsysteme entstehen können.
 
-Die Erläuterung folgt der öffentlichen ISO-Beschreibung. Die Normenreihe richtet sich an sicherheitsbezogene Systeme in Serienstraßenfahrzeugen. Am Lernprüfstand dient der Ablauf als Lernmethode. Für den Roboter oder den Prüfstand ergibt sich daraus keine automatische Einstufung nach ISO 26262.
+Gelesen sind nur Inhaltsverzeichnis und Katalogeintrag der Norm. Die Normenreihe richtet sich an sicherheitsbezogene Systeme in Serienstraßenfahrzeugen (ISO 26262-6:2018, Katalogeintrag). Am Lernprüfstand dient der Ablauf als Lernmethode. Für den Roboter oder den Prüfstand ergibt sich daraus keine automatische Einstufung nach ISO 26262.
 
 ### Vom Sicherheitsziel zum Test
+
+Die linke Spalte folgt den Abschnitten 5 bis 11 der Norm (ISO 26262-6:2018, Inhaltsverzeichnis), die Übertragung ist [KI-Ergänzung]:
 
 | Arbeitsschritt nach Teil 6 | Übertragung auf den CAN-Lernprüfstand | Ergebnis für das Laborheft |
 |-------------------------------|-------------------------------------------|--------------------------|
@@ -102,7 +104,7 @@ Die Erläuterung folgt der öffentlichen ISO-Beschreibung. Die Normenreihe richt
 
 Die folgenden Werte sind frei gewählte Übungswerte für eine Simulation. Sie sind keine Vorgaben der ISO 26262 und keine Freigabe für einen realen Antrieb.
 
-**Anforderung CAN-01.** Bei fehlender Nachricht, ungültigem Messwert, einem Abstand von höchstens 200 mm oder einem Datenalter ab 50 ms muss die Freigabelogik bei ihrer nächsten Ausführung den Sollwert auf 0 % setzen. Das gilt auch beim Start vor der ersten gültigen Nachricht. Für die Übung liegt ein Fahrwunsch von 50 % an. Alle übrigen Freigaben gelten als erfüllt.
+**Anforderung CAN-01.** Bei fehlender Nachricht, ungültigem Messwert, einem Abstand von höchstens 200 mm, einem negativen Datenalter oder einem Datenalter ab 50 ms muss die Freigabelogik bei ihrer nächsten Ausführung den Sollwert auf 0 % setzen. Das gilt auch beim Start vor der ersten gültigen Nachricht. Für die Übung liegt ein Fahrwunsch von 50 % an. Alle übrigen Freigaben gelten als erfüllt.
 
 | Test | Abstand | Alter | Messwert gültig | Sollwert |
 |---------------------------------|-------------:|---------------:|------------------|------------------:|
@@ -116,13 +118,13 @@ Die folgenden Werte sind frei gewählte Übungswerte für eine Simulation. Sie s
 
 ### Eindeutiger Vertrag für alle Sprachvarianten
 
-Bei Freigabe übernimmt die Funktion den angeforderten Fahrwunsch, sonst liefert sie 0 %. In der Tabelle beträgt der Fahrwunsch 50 %. Ein weiterer Test mit 37 % erkennt, ob die Funktion versehentlich immer 50 % zurückgibt, wenn sie die Fahrt freigibt.
+Bei Freigabe übernimmt die Funktion den angeforderten Fahrwunsch, sonst liefert sie 0 %. In der Tabelle beträgt der Fahrwunsch 50 %.
 
 Im Testmodell zeigt `has_sample` den Empfang an, `is_sample_valid` beschreibt die Signalqualität der zuletzt empfangenen Nachricht. Bei T01 bleiben Abstand und Alter unbenutzt. Für T05 liegt eine Nachricht vor, deren Inhalt ungültig ist. Bei T06 und T07 war das Signal gültig, ist jetzt aber zu alt.
 
 Ein negatives Alter weist auf einen Zeitstempel in der Zukunft hin. Die Beispiele prüfen das vorzeichenbehaftete Alter direkt. Verwendet eine eigene Umsetzung einen vorzeichenlosen Datentyp, muss sie die Zeitangaben bereits vor der Subtraktion prüfen.
 
-**Freigabe** gilt genau dann, wenn alle vier Bedingungen erfüllt sind.
+**Freigabe** gilt genau dann, wenn alle vier Bedingungen erfüllt sind:
 
 ```text
 has_sample AND is_sample_valid AND distance_mm > 200 AND 0 <= sample_age_ms < 50
@@ -135,7 +137,7 @@ has_sample AND is_sample_valid AND distance_mm > 200 AND 0 <= sample_age_ms < 50
 
 In beiden Zeilen liegt eine gültige Nachricht vor. Vergleiche T03 mit **Z01** und **Z02** mit T06. In jedem Paar ändert sich genau eine Eingabe. **Z03** prüft, dass ohne Empfang selbst bei scheinbar gültigen Restdaten keine Freigabe erfolgt. Alle zehn Fälle stehen in der Liste `cases` im [Leitfaden zum lokalen Testen](Python-C-Cpp-lokal-testen-mit-Git.md).
 
-**Abgleich mit dem Namensblatt.** Dort gilt für die eigenständige Übung `sample_age_ms <= max_age_ms` mit einem eingeschlossenen Höchstalter von 30 ms. CAN-01 verwendet eine Ausschaltgrenze von 50 ms. Ein direkter Aufruf von `wheel_is_sample_fresh(age, 50)` würde T06 falsch bewerten. Für CAN-01 eignet sich der Name `timeout_ms` zusammen mit `sample_age_ms < timeout_ms`.
+**Abgleich mit den Namenskonventionen.** Dort gilt für die eigenständige Übung `sample_age_ms <= max_age_ms` mit einem eingeschlossenen Höchstalter von 30 ms. CAN-01 verwendet eine Ausschaltgrenze von 50 ms. Ein direkter Aufruf von `wheel_is_sample_fresh(age, 50)` würde T06 falsch bewerten. Für CAN-01 eignet sich der Name `timeout_ms` zusammen mit `sample_age_ms < timeout_ms`.
 
 ### Zeitverhalten
 
@@ -161,7 +163,7 @@ Git dokumentiert den Entwicklungsstand pro Projekt. CMake organisiert den Bau vo
 
 Für kleine Trainingsbeispiele im Deep Learning zuerst die Laufzeit auf der CPU messen. Für den Vergleich mit einer GPU dasselbe Modell, dieselben Daten und dieselbe Batchgröße verwenden. Die Aufwärmphase getrennt erfassen.
 
-Die erste CAN-Übung lässt sich allein mit C17 und Python bearbeiten. Für den Modellvergleich zuerst mit `ver` in MATLAB prüfen, ob Simulink und Stateflow installiert sind, und die Lizenzverfügbarkeit beim Start prüfen. Für spätere Aufgaben kommen folgende Home-Erweiterungen infrage.
+Die erste CAN-Übung lässt sich allein mit C17 und Python bearbeiten. Für den Modellvergleich zuerst mit `ver` in MATLAB prüfen, ob Simulink und Stateflow installiert sind, und die Lizenzverfügbarkeit beim Start prüfen. Für spätere Aufgaben kommen folgende Home-Erweiterungen infrage (MathWorks o. J.c):
 
 | Erweiterung | Zukauf sinnvoll, sobald … |
 |---|---|
@@ -173,12 +175,34 @@ Die erste CAN-Übung lässt sich allein mit C17 und Python bearbeiten. Für den 
 
 ## 6. Was gehört ins Laborheft?
 
-Pro Lauf Projekt und Variante, Git-Commit samt lokalen Änderungen, Betriebssystem, Compiler mit Sprachmodus oder Python-Interpreter, Test-ID, Eingaben, Sollwert, Istwert und Ergebnis festhalten. Bei mehreren Repositories auch den Stand der zentralen Tests erfassen. Ein Referenzlauf, ein Test der eigenen Lösung und eine Hardwaremessung sind getrennte Nachweise.
+Pro Lauf Projekt und Variante, Git-Commit samt lokalen Änderungen, Betriebssystem, Compiler mit Sprachmodus oder Python-Interpreter, genaue Paketversionen, Test-ID, Eingaben, Sollwert, Istwert und Ergebnis festhalten. Bei mehreren Repositories auch den Stand der zentralen Tests erfassen. Ein Referenzlauf, ein Test der eigenen Lösung und eine Hardwaremessung sind getrennte Nachweise.
 
-## 7. Quellen und weiterführende Dokumentation
+# Quellen
 
-- [ISO 26262-6:2018 – Geltungsbereich und Aufgaben der Softwareentwicklung](https://www.iso.org/standard/68388.html)
-- [MISRA – unterstützte C-Sprachversionen](https://misra.org.uk/misra-c/)
-- [ISO/IEC 9899:2024 – C23](https://www.iso.org/standard/82075.html) und [GCC – Sprachstandards und Compileroptionen](https://gcc.gnu.org/onlinedocs/gcc/Standards.html)
-- [MathWorks – Python-Kompatibilität nach MATLAB-Release](https://www.mathworks.com/support/requirements/python-compatibility.html)
-- [MathWorks – Apple Silicon und Intel-Macs](https://de.mathworks.com/support/requirements/apple-silicon.html) und [Home-Produktkatalog Deutschland](https://de.mathworks.com/store/products/home/ML)
+Alle Webseiten abgerufen am 01.01.2027.
+
+Espressif (o. J.): *C Support.* ESP-IDF Programming Guide v6.1.1, ESP32-S3. Online unter [docs.espressif.com](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/c.html).
+
+Free Software Foundation (o. J.): *Language Standards Supported by GCC.* Using the GNU Compiler Collection, Abschn. 2. Online unter [gcc.gnu.org](https://gcc.gnu.org/onlinedocs/gcc/Standards.html).
+
+ISO 26262-6:2018: *Road vehicles – Functional safety – Part 6: Product development at the software level.* Gelesen sind nur das Inhaltsverzeichnis, online unter [din.de](https://www.din.de/de/mitwirken/normenausschuesse/naautomobil/veroeffentlichungen/wdc-beuth:din21:300423967/toc-3032791/download), und der Katalogeintrag, online unter [boutique.afnor.org](https://www.boutique.afnor.org/standard/iso-26262-62018/road-vehicles-functional-safety-part-6-product-development-at-the-software-level/article/870323/xs128657).
+
+MathWorks (o. J.a): *Versions of Python Compatible with MATLAB Products by Release.* Online unter [mathworks.com](https://www.mathworks.com/support/requirements/python-compatibility.html).
+
+MathWorks (o. J.b): *MATLAB on Apple Silicon Macs.* Online unter [de.mathworks.com](https://de.mathworks.com/support/requirements/apple-silicon.html).
+
+MathWorks (o. J.c): *Neue Jahreslizenz für MATLAB.* Produktliste zur Home-Lizenz. Online unter [de.mathworks.com](https://de.mathworks.com/store/products/home/ML).
+
+Matplotlib (o. J.): *Matplotlib documentation.* Version 3.11.2. Online unter [matplotlib.org](https://matplotlib.org/stable/).
+
+MISRA (o. J.): *MISRA C.* Online unter [misra.org.uk](https://misra.org.uk/misra-c/).
+
+NumPy (o. J.): *NumPy Documentation.* Online unter [numpy.org](https://numpy.org/doc/).
+
+Open Robotics (o. J.a): *Code style and language versions.* ROS 2 Documentation, Jazzy, gelesen im Quelltext. Online unter [github.com](https://github.com/ros2/ros2_documentation/blob/jazzy/source/The-ROS2-Project/Contributing/Code-Style-Language-Versions.rst).
+
+Open Robotics (o. J.b): *Code style and language versions.* ROS 2 Documentation, Lyrical, gelesen im Quelltext. Online unter [github.com](https://github.com/ros2/ros2_documentation/blob/lyrical/source/The-ROS2-Project/Contributing/Contributing-to-code/Code-Style-Language-Versions.rst).
+
+Project Jupyter (2026): *jupyterlab.* Python-Paket, Version 4.7.0 vom 14.12.2026. Online unter [pypi.org](https://pypi.org/project/jupyterlab/).
+
+SciPy (2026): *Signal processing (scipy.signal).* SciPy v1.18.0 Manual, 19.06.2026. Online unter [docs.scipy.org](https://docs.scipy.org/doc/scipy/reference/signal.html).

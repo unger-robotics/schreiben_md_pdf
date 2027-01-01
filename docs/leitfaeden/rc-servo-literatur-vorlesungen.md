@@ -9,28 +9,28 @@ status: entwurf
 
 # Vorlesungen und Skripte zu RC-Servos und Roboterarmen
 
-**KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-12-06
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
-Ausgangspunkt war eine Liste mit sieben angeblichen Hochschulskripten zu RC-Servos und Roboter-Servos. Jede Quelle wurde am 06.12.2026 aufgerufen und gelesen; dabei fanden sich weitere, besser passende. Am selben Tag kam eine zweite Recherche zu busfähigen Servos hinzu (Abschnitt 3). Die frei verfügbaren Dateien liegen im Ordner `literatur/` im Projekt-Root, zusammen etwa \qty{35}{\mega\byte}. Die Einordnung, wofür eine Quelle im Projekt taugt, ist eine Bewertung der KI [KI-Ergänzung].
+Ausgangspunkt war eine Liste mit sieben angeblichen Hochschulskripten zu RC-Servos und Roboter-Servos. Jede Quelle wurde am 06.12.2026 aufgerufen und gelesen; dabei fanden sich weitere, besser passende. Am selben Tag kam eine zweite Recherche zu busfähigen Servos hinzu (Abschnitt 3). Die Einordnung, wofür eine Quelle im Projekt taugt, ist eine Bewertung der KI [KI-Ergänzung].
 
 ## 1 Überblick
 
 Die Tabelle ordnet jede übernommene Quelle einer Stelle im Projekt zu:
 
-| Quelle | Art und Umfang | Wofür im Projekt [KI-Ergänzung] | Datei in `literatur/` |
-|:------------|:------------|:-----------------|:-----------------|
-| Loviscach (2026a, 2026b, 2026c) | Skripte zur Vorlesung *Cyberphysische Systeme*, Wintersemester 2026/27 | Zustandsautomat, Regelung mit Modell, Kalman-Filter; Stoff des Aufgabenstellers | `loviscach-2026-cps-…` (drei Dateien) |
-| Tira-Thompson (2009) | Technischer Bericht, Carnegie Mellon University, 6 S. | Prüfstand für Tragfähigkeit (M2), Stellungsprüfung mit Kamera-Marker, Totzone durch Reibung | `tira-thompson-cmu-digital-servo-calibration.pdf` |
-| Universität Ulm (2009) | Praktikumsaufgabe, 3 S. | Servosignal mit Zahlen; Kraft aus dem Servostrom schätzen | `uni-ulm-2009-servos-praktikum.pdf` |
-| Zhang (2011a, 2011b) | Vorlesungsfolien, Universität Hamburg, deutsch | Denavit-Hartenberg und inverse Kinematik für Etappe 4 | `zhang-uhh-2011-robotik-v3-…`, `…-v4-…` |
-| Lynch und Park (2019) | Lehrbuch als freier Vorabdruck, 644 S. | inverse Kinematik, Gleichstrommotor und Getriebe zum Nachschlagen | `lynch-park-2019-modern-robotics-preprint.pdf` |
-| Davison (o. J.) | Praktikumsblatt, Imperial College London, 4 S. | Kamera als ebener Sensor, Homographie Tisch zu Bild | `davison-imperial-practical5-planar-camera-calibration.pdf` |
-| Hlaváč (o. J.) | Vorlesungsfolien, ČVUT Prag, 70 Folien | Belege für [[rc-servo-motorbauarten]] | `hlavac-cvut-actuators-in-robotics.pdf` |
-| Asfour und Paus (2019) | Videoaufzeichnung, KIT, 91 Minuten | Gelenkregelung, Visual Servoing, PTP-Bahn mit Rampe | nur online |
-| Sánchez Muñoz (2017) | Bachelorarbeit, Universidad de Sevilla, spanisch | Bus-Servo und RC-Servo im Vergleich, Vor- und Nachteile | `sanchez-us-tfg-herkulex-smart-servos.pdf` |
-| Robotis (o. J.) | Herstellerbeschreibung des Dynamixel-Protokolls 2.0 | Paketaufbau, Halbduplex, Sammelbefehle | nur online |
-| Waveshare (o. J.a, o. J.b, 2022); Feetech (o. J.) | Protokoll, Handbuch, Schaltplan und Datenblatt zum ST3215 | Bus-Servo vom selben Hersteller wie der Arm; Anschluss an einen 3,3-V-Mikrocontroller | `waveshare-…` (drei Dateien), `feetech-st3215-c044-specification.pdf` |
-| Duclusaud et al. (2025) | Fachartikel, Université de Bordeaux, Vorabdruck | Reibungsmodelle und Pendel-Prüfstand für Servos | `duclusaud-2025-extended-friction-models-servo-actuators.pdf` |
+| Quelle | Art und Umfang | Wofür im Projekt [KI-Ergänzung] |
+|:------------|:------------|:-----------------|
+| Loviscach (2026a, 2026b, 2026c) | Skripte zur Vorlesung *Cyberphysische Systeme*, Wintersemester 2026/27 | Zustandsautomat, Regelung mit Modell, Kalman-Filter; Stoff des Aufgabenstellers |
+| Tira-Thompson (2009) | Technischer Bericht, Carnegie Mellon University, 6 S. | Prüfstand für Tragfähigkeit (M2), Stellungsprüfung mit Kamera-Marker, Totzone durch Reibung |
+| Universität Ulm (2009) | Praktikumsaufgabe, 3 S. | Servosignal mit Zahlen; Kraft aus dem Servostrom schätzen |
+| Zhang (2011a, 2011b) | Vorlesungsfolien, Universität Hamburg, deutsch | Denavit-Hartenberg und inverse Kinematik für Etappe 4 |
+| Lynch und Park (2019) | Lehrbuch als freier Vorabdruck, 644 S. | inverse Kinematik, Gleichstrommotor und Getriebe zum Nachschlagen |
+| Davison (o. J.) | Praktikumsblatt, Imperial College London, 4 S. | Kamera als ebener Sensor, Homographie Tisch zu Bild |
+| Hlaváč (o. J.) | Vorlesungsfolien, ČVUT Prag, 70 Folien | Belege für [[rc-servo-motorbauarten]] |
+| Asfour und Paus (2019) | Videoaufzeichnung, KIT, 91 Minuten | Gelenkregelung, Visual Servoing, PTP-Bahn mit Rampe |
+| Sánchez Muñoz (2017) | Bachelorarbeit, Universidad de Sevilla, spanisch | Bus-Servo und RC-Servo im Vergleich, Vor- und Nachteile |
+| Robotis (o. J.) | Herstellerbeschreibung des Dynamixel-Protokolls 2.0 | Paketaufbau, Halbduplex, Sammelbefehle |
+| Waveshare (o. J.a, o. J.b, 2022); Feetech (2025) | Protokoll, Handbuch, Schaltplan und Datenblatt zum ST3215 | Bus-Servo vom selben Hersteller wie der Arm; Anschluss an einen 3,3-V-Mikrocontroller |
+| Duclusaud et al. (2025) | Fachartikel, Université de Bordeaux, Vorabdruck | Reibungsmodelle und Pendel-Prüfstand für Servos |
 
 ## 2 Die Quellen im Einzelnen
 
@@ -44,23 +44,23 @@ Der Aufgabensteller hält im selben Semester die Vorlesung *Cyberphysische Syste
 
 > [!note] Wie die Skripte entstanden sind
 >
-> Laut ihrem Kopf sind die Skripte von Claude-Modellen ausgearbeitet und von Loviscach gepromptet und korrigiert (Loviscach 2026a, 2026b, 2026c). Sie gelten hier als Lehrskripte des Aufgabenstellers. Für Zahlen und Grenzwerte bleiben Datenblatt und Messung die erste Quelle.
+> Laut ihrem Kopf sind die Skripte von Claude-Modellen ausgearbeitet, zwei davon von Loviscach gepromptet und korrigiert (Loviscach 2026b, 2026c), das Skript zum Kalman-Filter nach seinen handschriftlichen Notizen (Loviscach 2026a). Sie gelten hier als Lehrskripte des Aufgabenstellers. Für Zahlen und Grenzwerte bleiben Datenblatt und Messung die erste Quelle.
 
-Weitere Skripte der Vorlesung liegen nur online, darunter Architektur, Sensorik und Vernetzung. Die Termine zu Safety am 18.12.2026 und zu Entwicklungsprozessen mit V-Modell und SIL/HIL-Tests am 15.01.2027 stehen noch aus (Loviscach 2026d).
+Weitere Skripte der Vorlesung liegen nur online, darunter Architektur, Sensorik und Vernetzung. Safety war am 18.12.2026 Thema, Entwicklungsprozesse mit V-Modell und SIL/HIL-Tests folgen am 15.01.2027 (Loviscach 2026d).
 
 ### 2.2 Tira-Thompson: Kalibrieren und Modellieren digitaler Servos
 
 Der Bericht untersucht Dynamixel-Servos (AX-12), seine Zahlen gelten also nicht für MG996R und MG90S. Übertragbar sind die Verfahren, die ausdrücklich ohne teure Messtechnik auskommen sollen (Tira-Thompson 2009, S. 1):
 
-- **Stellung mit Kamera prüfen:** ein Karton mit einem dünnen Streifen als Marker, die Richtung des Streifens wertet die Bildverarbeitung aus (S. 2). Über sieben Servos wich die Stellung im Mittel um \qty{0,36}{\degree} vom Ziel ab (S. 3). Das ist im Kern der ArUco-Ansatz aus [[rc-servo-kinematik-aruco-erklaeren]].
+- **Stellung mit Kamera prüfen:** ein Karton mit einem dünnen Streifen als Marker, die Richtung des Streifens wertet die Bildverarbeitung aus (S. 2). Über sieben Servos betrug die Standardabweichung der rückgemeldeten Stellung vom Ziel \qty{0,36}{\degree}, ohne Last (S. 3). Das ist im Kern der ArUco-Ansatz aus [[rc-servo-kinematik-aruco-erklaeren]].
 - **Prüfstand für die Last:** eine starre Stange mit Aufhängepunkten, Massen von 0, 113, 200, 313 und \qty{500}{\gram} an Radien von \qtyrange{75}{150}{\milli\metre}, gehoben bis \qty{45}{\degree} über die Waagrechte und zurück (S. 4). Das ist eine Vorlage für die Tragfähigkeit in M2.
-- **Totzone durch Reibung:** Unterhalb eines Mindestbefehls bewegt die Haftreibung im Getriebe den Servo nicht (S. 3). Diesen Effekt wird die Messung der Wiederholgenauigkeit zeigen.
+- **Totzone durch Reibung:** Im Drehzahlbetrieb hält die Haftreibung im Getriebe den Servo unterhalb eines Mindestbefehls fest (S. 3). Der Effekt könnte sich auch bei der Messung der Wiederholgenauigkeit zeigen [KI-Ergänzung].
 
 ### 2.3 Universität Ulm: Servosteuerung
 
 Ein Aufgabenblatt aus einem Praktikum im Sommersemester 2009, kein Skript (Universität Ulm 2009). Teil 1 nennt die üblichen Zahlen: \qty{1,5}{\milli\second} für die Mitte, \qty{1}{\milli\second} und \qty{2}{\milli\second} für die Ausschläge, für größere Bereiche \qtyrange{0,7}{2,3}{\milli\second}, bei einer Periode von meist \qty{20}{\milli\second} (S. 1).
 
-Für das Projekt wertvoller ist Teil 2 (S. 3): Der Servo regelt seine Kraft über die Einschaltdauer zwischen den Steuerpulsen. Über einen Shunt und einen Komparator wird daraus ein Digitalsignal gewonnen, aus dem sich die Kraft auf den Servo ableiten lässt. Das ist ein Weg, Last und Drehmoment am Arm ohne Kraftsensor abzuschätzen [KI-Ergänzung].
+Für das Projekt wertvoller ist Teil 2 (S. 3): Ein einfacher analoger Servo regelt seine Kraft über die Einschaltdauer zwischen den Steuerpulsen. Über einen Shunt und einen Komparator wird daraus ein Digitalsignal gewonnen, aus dem sich bei Stillstand oder langsamer Bewegung die Kraft auf den Servo ableiten lässt. Das ist ein Weg, Last und Drehmoment am Arm ohne Kraftsensor abzuschätzen [KI-Ergänzung].
 
 ### 2.4 Zhang: Kinematik und inverse Kinematik
 
@@ -68,7 +68,7 @@ Zwei Foliensätze der Vorlesung *Einführung in die Robotik* der Universität Ha
 
 ### 2.5 Lynch und Park: Modern Robotics
 
-Das Lehrbuch liegt als Vorabdruck der aktualisierten ersten Auflage frei vor. Für das Projekt sind drei Stellen interessant (Lynch und Park 2019):
+Das Lehrbuch liegt als Vorabdruck der aktualisierten ersten Auflage frei vor. Für das Projekt sind drei Stellen interessant (Lynch & Park 2019):
 
 - Abschnitt 6.1, analytische inverse Kinematik (S. 219)
 - Abschnitt 6.2, numerische inverse Kinematik (S. 224)
@@ -78,7 +78,7 @@ Das Buch ist mathematisch anspruchsvoller als die Hamburger Folien und eignet si
 
 ### 2.6 Davison: Kamera als ebener Sensor
 
-Das Praktikumsblatt kalibriert eine Kamera so, dass sie Punkte auf einer Ebene vermisst (Davison o. J., Abschn. 1). Weil die Kamera fest über dem Boden steht, beschreibt eine einzige Homographie, eine 3-mal-3-Matrix, die Abbildung zwischen Bodenebene und Bild (Abschn. 6). Die Kamera am Stativ über der Arbeitsfläche ist genau dieser Fall.
+Das Praktikumsblatt kalibriert eine Kamera so, dass sie Punkte auf einer Ebene vermisst (Davison o. J., Abschn. 1). Weil die Kamera fest über dem Boden steht, beschreibt eine einzige Homographie, eine 3-mal-3-Matrix, die Abbildung zwischen Bodenebene und Bild (Abschn. 5). Die Kamera am Stativ über der Arbeitsfläche ist genau dieser Fall.
 
 ### 2.7 Hlaváč: Actuators in robotics
 
@@ -86,7 +86,7 @@ Die Folien geben einen Überblick über Antriebe in der Robotik, RC-Servos komme
 
 ### 2.8 Asfour und Paus: Robotik I am KIT
 
-Die Vorlesung *Robotik I* des KIT ist als Videoaufzeichnung frei zugänglich; die Folien waren nicht frei als PDF zu finden. Folge 10 aus dem Wintersemester 2019/20 passt am besten (Asfour und Paus 2019):
+Die Vorlesung *Robotik I* des KIT ist als Videoaufzeichnung frei zugänglich; die Folien waren nicht frei als PDF zu finden. Folge 10 aus dem Wintersemester 2019/20 passt am besten (Asfour & Paus 2019):
 
 - Gelenkregelung als Kaskadenregelung, ab 0:07:46
 - positionsbasiertes Visual Servoing, ab 0:34:14
@@ -121,25 +121,25 @@ Die Herstellerbeschreibung des Protokolls 2.0 legt fest (Robotis o. J., Abschn. 
 
 Waveshare, der Hersteller des Arms, verkauft mit dem ST3215 einen Bus-Servo, den Feetech baut. Sein Protokoll unterscheidet sich vom Dynamixel-Protokoll 2.0 schon im Kopf und in der Prüfsumme (Waveshare o. J.a):
 
-- **Rahmen:** Kopf `FF FF`, ID, Länge, Befehl, Parameter und eine Prüfsumme, die die bitweise invertierte Summe der Bytes ist (S. 2–3). Ein Zeichen hat ein Startbit, acht Datenbits und ein Stoppbit, ohne Parität (S. 2).
-- **Rundruf:** ID 254; außer auf PING antwortet dann kein Servo (S. 3).
+- **Rahmen:** Kopf `FF FF`, ID, Länge, Befehl, Parameter und eine Prüfsumme, das unterste Byte der bitweise invertierten Summe aller Bytes nach dem Kopf (S. 2–3). Ein Zeichen hat ein Startbit, acht Datenbits und ein Stoppbit, ohne Parität (S. 2).
+- **Rundruf:** ID 254; Antworten gibt es nur auf PING, das bei mehreren Servos am Bus nicht erlaubt ist (S. 3), und auf SYNC READ, bei dem die Servos nacheinander antworten (S. 10–11).
 - **Gleichzeitig fahren:** REG WRITE speichert einen Befehl, ACTION löst alle gespeicherten zugleich aus (S. 4, 7–8); SYNC WRITE schreibt mehrere Servos in einem Rahmen (S. 9).
 - **Falle:** Servos mit Potentiometer und solche mit Magnetgeber legen Zwei-Byte-Werte in umgekehrter Reihenfolge ab (S. 2).
 
-Das Datenblatt gilt für die Variante ST-3215-C044 mit \qty{7,4}{\volt} Nennspannung und Getriebe 1:191 (Feetech o. J.):
+Das Datenblatt gilt für die Variante ST-3215-C044 mit \qty{7,4}{\volt} Nennspannung und Getriebe 1:191 (Feetech 2025), Momente aus kg·cm umgerechnet:
 
 | Größe | Wert | Stelle |
 |:---------------|:----------------------|:------|
-| Spannungsbereich | \qtyrange{5}{8,4}{\volt} | S. 4, Nr. 5-1 |
-| Blockiermoment bei \qty{6}{\volt} und \qty{7,4}{\volt} | \qty{12,5}{\kilo\gram\centi\metre} und \qty{16}{\kilo\gram\centi\metre} | S. 4, Nr. 5-5 |
-| Blockierstrom bei \qty{6}{\volt} und \qty{7,4}{\volt} | \qty{3,2}{\ampere} und \qty{3,8}{\ampere} | S. 4, Nr. 5-6 |
-| Momentkonstante | \qty{3,9}{\kilo\gram\centi\metre\per\ampere} | S. 5, Nr. 5-10 |
-| Getriebe | 1:191 | S. 6, Nr. 6-10 |
-| Auflösung | \qty{0,088}{\degree} je Schritt, 4096 Schritte je Umdrehung, Mitte bei 2048 | S. 6, Nr. 7-6 und 7-8 |
-| Bus | ID 0 bis 253, \qty{38400}{\baud} bis \qty{1}{\mega\baud} | S. 6, Nr. 7-3 und 7-4 |
-| Rückmeldung | Last, Stellung, Geschwindigkeit, Eingangsspannung, Strom, Temperatur | S. 6, Nr. 7-10 |
+| Spannungsbereich | \qtyrange{5}{8,4}{\volt} | S. 3, Nr. 5-1 |
+| Blockiermoment bei \qty{6}{\volt} und \qty{7,4}{\volt} | \qty{1,23}{\newton\metre} und \qty{1,57}{\newton\metre} (12,5 und 16 kg·cm) | S. 3, Nr. 5-5 |
+| Blockierstrom bei \qty{6}{\volt} und \qty{7,4}{\volt} | \qty{3,2}{\ampere} und \qty{3,8}{\ampere} | S. 3, Nr. 5-6 |
+| Momentkonstante | \qty{0,38}{\newton\metre\per\ampere} (3,9 kg·cm/A) | S. 3, Nr. 5-10 |
+| Getriebe | 1:191 | S. 4, Nr. 6-10 |
+| Auflösung | \qty{0,088}{\degree} je Schritt, 4096 Schritte je Umdrehung, Mitte bei 2048 | S. 4, Nr. 7-6 und 7-8 |
+| Bus | ID 0 bis 253, \qty{38400}{\baud} bis \qty{1}{\mega\baud} | S. 4, Nr. 7-3 und 7-4 |
+| Rückmeldung | Last, Stellung, Geschwindigkeit, Eingangsspannung, Strom, Temperatur | S. 4, Nr. 7-10 |
 
-Waveshare bewirbt den ST3215 dagegen mit \qty{30}{\kilo\gram\centi\metre} bei \qty{12}{\volt}. Das ist eine andere Variante; vor einem Kauf ist zu klären, welche geliefert wird [KI-Ergänzung].
+Waveshare nennt für den ST3215 dagegen \qty{2,94}{\newton\metre} (30 kg·cm) bei \qty{12}{\volt} und ein Getriebe 1:345 (Waveshare o. J.c). Das ist eine andere Variante; vor einem Kauf ist zu klären, welche geliefert wird [KI-Ergänzung].
 
 Wie ein Mikrocontroller mit \qty{3,3}{\volt} an die eine Datenleitung kommt, zeigt der Schaltplan von Waveshare (2022): Zwei Tri-State-Puffer SN74LVC1G125 und SN74LVC1G126 legen je nach Signal TXEN entweder den Sendeausgang oder den Empfangseingang auf die Leitung. Das Handbuch beschreibt vor allem die Treiberplatine mit ESP32, ihre Weboberfläche und die Arduino-Beispiele (Waveshare o. J.b). Daraus wichtig: Servos mit gleicher ID stören sich bei der Abfrage. Deshalb wird jeder einzeln angeschlossen und umnummeriert, bevor er in die Kette kommt (S. 15–16).
 
@@ -170,7 +170,7 @@ Die Ausgangsliste nannte außerdem eine Publikation zur Modellierung von Dynamix
 
 # Quellen
 
-Alle Webseiten abgerufen am 06.12.2026. Heruntergeladene Dateien liegen in `literatur/`.
+Alle Webseiten abgerufen am 06.12.2026, ein anderes Datum steht beim Eintrag.
 
 Asfour, T.; Paus, F. (2019): *Robotik I – Einführung in die Robotik*, Folge 10, Vorlesung vom 25.11.2019. Videoaufzeichnung, Karlsruher Institut für Technologie, Wintersemester 2019/20, 1:31:30. KIT-Bibliothek DIVA-2019-919. Online unter [medienportal.bibliothek.kit.edu](https://medienportal.bibliothek.kit.edu/details/DIVA-2019-919).
 
@@ -180,7 +180,7 @@ Davison, A. (o. J.): *Robotics, Practical 5: Planar Camera Calibration.* Praktik
 
 Duclusaud, M.; Passault, G.; Padois, V.; Ly, O. (2025): *Extended Friction Models for the Physics Simulation of Servo Actuators.* Vorabdruck arXiv:2410.08650, Fassung 4 vom 04.11.2025, 7 S. Université de Bordeaux. Online unter [arxiv.org](https://arxiv.org/abs/2410.08650v4).
 
-Feetech (o. J.): *Product Specification ST-3215-C044.* Shenzhen Feetech RC Model Co., Ltd., Ausgabe A/0, 13 S., chinesisch und englisch. Online beim Händler unter [akizukidenshi.com](https://akizukidenshi.com/goodsaffix/ST-3215-C044%20SEPC.pdf).
+Feetech (2025): *Product Specification ST-3215-C044.* Shenzhen Feetech RC Model Co., Ltd., Ausgabe A/0 vom 15.04.2025, 13 S., chinesisch und englisch. Online beim Händler unter [akizukidenshi.com](https://akizukidenshi.com/goodsaffix/ST-3215-C044%20SEPC.pdf).
 
 Hlaváč, V. (o. J.): *Actuators in robotics.* Vorlesungsfolien, Czech Technical University in Prague, Czech Institute of Informatics, Robotics, and Cybernetics, 70 Folien. Online unter [people.ciirc.cvut.cz](https://people.ciirc.cvut.cz/~hlavac/TeachPresEn/55AutonomRobotics/060ActuatorsForRobots.pdf).
 
@@ -211,6 +211,8 @@ Waveshare (2022): *Bus servo control circuit.* Schaltplan, Rev. 1.0 vom 31.05.20
 Waveshare (o. J.a): *Communication Protocol User Manual.* Protokoll der Serial-Bus-Servos, 12 S. Online unter [files.waveshare.com](https://files.waveshare.com/upload/2/27/Communication_Protocol_User_Manual-EN%28191218-0923%29.pdf).
 
 Waveshare (o. J.b): *ST3215 Servo User Manual.* Handbuch mit der Treiberplatine Servo Driver with ESP32, 26 S. Online unter [files.waveshare.com](https://files.waveshare.com/upload/f/f4/ST3215_Servo_User_Manual.pdf).
+
+Waveshare (o. J.c): *ST3215 Servo.* Produktdokumentation. Online unter [docs.waveshare.com](https://docs.waveshare.com/ST3215_Servo). Abgerufen am 01.01.2027.
 
 Zhang, J. (2011a): *Einführung in die Robotik*, Vorlesung vom 19. April 2011: Kinematik-Gleichungen. Folien, Universität Hamburg, Fachbereich Informatik, Arbeitsbereich TAMS, 14 S. Online unter [tams.informatik.uni-hamburg.de](https://tams.informatik.uni-hamburg.de/lectures/2011ss/vorlesung/Introduction_to_robotics/folien/Vorlesung3_druck2to1.pdf).
 
