@@ -86,9 +86,9 @@ Das `Makefile` ruft die Dateien aus `latex/` in dieser Reihenfolge auf:
 
 ### Abgleich mit logo
 
-Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027.
+Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) und die `BUILD-HINWEISE.md` sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027.
 
-Jede Änderung an Werkzeugen, Build oder Schreibregeln muss auch dort erfolgen. Danach in beiden Repositorys das Datum des Abgleichs nachtragen. `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile` dürfen je Projekt abweichen, dort die Änderung sinngemäß übernehmen.
+Jede Änderung an Werkzeugen, Build oder Schreibregeln muss auch dort erfolgen. Danach in beiden Repositorys das Datum des Abgleichs nachtragen. `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile` dürfen je Projekt abweichen, dort die Änderung sinngemäß übernehmen.
 
 ## Werkzeuge außerhalb des Builds
 

@@ -5,14 +5,15 @@ und zeigt, wie Style (`amr-notes-style.tex`), Filter (`latex/*.lua`) und Helfer
 (`latex/*.py`) sie lösen. Die Schreibregeln für Notizen stehen in der Root-`README.md`
 unter „Schreibregeln für Notizen, die der Build verlangt“.
 
-Die Notizen liegen eine Ebene tief in Themenordnern `docs/<ordner>/` (derzeit
-`konventionen` und `leitfaeden`), einzelne direkt in `docs/`, ihre PDFs entstehen daneben.
-Das Makefile findet jeden Unterordner von `docs/` selbst; `make liste` zeigt die
-gefundenen Notizen. `make` läuft trotzdem im Root: Style, Filter und Schriften
-werden über `latex/…` geladen. Pfade ab Projektstamm bleiben für Titelbilder und
-ältere Notizen gültig. Neue Bilder im Text werden relativ zur Notiz eingebunden
-(`../../images/leitfaeden/datei.svg` unter `docs/leitfaeden/`, `../images/datei.svg` unter `docs/`). Eine einzelne Notiz baut
-`make docs/<ordner>/<notiz>.pdf`.
+Die Notizen liegen in `docs/` oder eine Ebene tiefer in Themenordnern (`docs/<ordner>/`),
+ihre PDFs entstehen daneben. Das Makefile findet jeden Unterordner von `docs/` selbst;
+`make liste` zeigt die gefundenen Notizen. `make` läuft trotzdem im Root: Style, Filter
+und Schriften werden über `latex/…` geladen. Pfade ab Projektstamm bleiben für Titelbilder
+und ältere Notizen gültig. Neue Bilder im Text werden relativ zur Notiz eingebunden
+(`../images/datei.svg` in `docs/`, `../../images/<ordner>/datei.svg` in `docs/<ordner>/`).
+Eine einzelne Notiz baut `make docs/testnotiz.pdf`.
+
+Diese Datei ist in den Repositorys `schreiben_md_pdf` und `logo` gleich.
 
 **Grundsatz:** Ein PDF unter `docs/` mit gleichnamiger `.md` ist ein Artefakt; `make
 clean` löscht es. Nach jeder Änderung an Style oder Filter erst neu bauen
@@ -210,7 +211,7 @@ ist der ganze Kasten ein Absatz und landet im Titel.
 **Prüfen:**
 
 ```bash
-awk '/^> \[!/{t=FNR; titel=$0; getline; if ($0 != ">") print FILENAME":"t": "titel}' docs/*.md docs/*/*.md
+awk '/^> \[!/{t=FNR; titel=$0; getline; if ($0 != ">") print FILENAME":"t": "titel}' $(make liste)
 pdftotext -layout docs/<ordner>/<notiz>.pdf - | grep "qty\|textbackslash"   # findet nur Rohcode aus $…$
 ```
 
@@ -341,8 +342,8 @@ $$
    geänderte Grafik baut so Grafik-PDF und Notiz-PDF neu, und
    `make docs/<ordner>/<notiz>.pdf` baut fehlende Grafik-PDFs vorher mit.
    - Den Pfad der Notiz leitet die Regel aus dem Ziel ab (`$$(basename $$@).md`),
-     nicht aus `$$*`. Bei `docs/leitfaeden/x.pdf` enthält `$$*` in der zweiten Expansion nur
-     `x`. Symptom: `make -n docs/leitfaeden/x.pdf` meldet `sed: x.md: No such file`, die
+     nicht aus `$$*`. Bei `docs/<ordner>/x.pdf` enthält `$$*` in der zweiten Expansion nur
+     `x`. Symptom: `make -n docs/<ordner>/x.pdf` meldet `sed: x.md: No such file`, die
      Grafik-PDFs fehlen in den Voraussetzungen, und `querformat.lua` bindet ein
      nicht vorhandenes PDF ein.
    - `$$(@:.pdf=.md)` geht nicht: Den Doppelpunkt liest Make als Regeltrenner
@@ -720,7 +721,7 @@ kein anderer Filter abdeckt:
    gewöhnlichen Absatz, und die Überschrift fehlte in der Struktur (§20).
 7. **Leeres Inhaltsverzeichnis:** Hat die Notiz keine Überschrift bis zur Tiefe von
    `--toc-depth`, entfällt das Verzeichnis. Sonst stünde nur sein Titel da (bis
-   01.01.2027 in `docs/nutzungsrechte.pdf`). Der Filter setzt `toc: false` in den
+   01.01.2027 in `docs/nutzungsrechte.pdf` von `schreiben_md_pdf`). Der Filter setzt `toc: false` in den
    Metadaten, das hat Vorrang vor `--toc`.
 
 Die Kopfzeile rechts zeigt den ersten Abschnitt, der auf der Seite beginnt
@@ -737,7 +738,8 @@ muss leer bleiben.
 
 **Stand 01.01.2027:** Das Makefile baut jede Notiz mit LuaLaTeX und Tagging, geprüft
 mit TeX Live 2026 und pandoc 3.15. Der Auftrag mit allen Schritten steht in
-`docs/leitfaeden/Anforderungen-modernes-PDF.md`. Eingeschaltet wird das Tagging in
+`docs/leitfaeden/Anforderungen-modernes-PDF.md` im Repository
+[schreiben_md_pdf](https://github.com/unger-robotics/schreiben_md_pdf). Eingeschaltet wird das Tagging in
 `PANDOC_OPTS`:
 
 ```make
