@@ -16,7 +16,7 @@ verwandt: ["[[Normen-Schaltplaene-Kfz-Robotik]]", "[[Quellen-angeben-Kfz-Robotik
 
 Ein modernes PDF ist Ende 2026 eine Datei nach PDF 2.0, die zugleich PDF/UA-2 (barrierefrei) und PDF/A-4 (archivfest) erfüllt. Sie sieht aus wie bisher, enthält aber zusätzlich eine lesbare Struktur: Überschriften, Listen, Tabellen, Formeln und Bilder sind als solche ausgezeichnet.
 
-Alle 15 Notizen erfüllen PDF/UA-2 und PDF/A-4f, soweit veraPDF das prüfen kann, und behalten ihren AMR-Stil (Claude 2027, Messreihe 7). Das Tagging ist für jede Notiz eingeschaltet, `make pruefen` bricht bei einem Verstoß ab. Offen sind Kontrast, Vorlesetest und der Abgleich mit den anderen Repositorys (A7, A8, A10).
+Alle 15 Notizen erfüllen PDF/UA-2 und PDF/A-4f, soweit veraPDF das prüfen kann, und behalten ihren AMR-Stil (Claude 2027, Messreihe 7). Das Tagging ist für jede Notiz eingeschaltet, `make pruefen` bricht bei einem Verstoß ab. Text erreicht einen Kontrast von 4,5:1. Die Vorlesereihenfolge ist technisch geprüft, angehört ist sie noch nicht (A8). Der Abgleich mit `roboterarm` steht aus (A10).
 
 ## Was dazugehört
 
@@ -77,13 +77,31 @@ Ohne Änderung am Style bestanden 11 von 16 Bausteinen die Prüfung nach PDF/UA-
 
 ### Was sich am Seitenbild ändert
 
-Mit Tagging ersetzt LaTeX einige Umgebungen durch eigene Fassungen. Zunächst fehlten deshalb der Kasten um Zitate, die Farben von Listenpunkten und Nummern, die graue Abbildungsunterschrift und der enge Zeilenabstand im Inhaltsverzeichnis (Claude 2027, Messreihe 5). Der Style setzt diese Werte jetzt auch für das Tagging.
+Mit Tagging ersetzt LaTeX einige Umgebungen durch eigene Fassungen. Zunächst fehlten deshalb der Kasten um Zitate, die Farben von Listenpunkten und Nummern, die graue Abbildungsunterschrift und der enge Zeilenabstand im Inhaltsverzeichnis (Claude 2027, Messreihe 5). Der Style setzt diese Werte jetzt auch für das Tagging; jeder steht darin nur einmal (Messreihe 8).
 
 Verglichen mit dem Stand ohne Tagging behält jede Notiz ihre Seitenzahl. Die Wörter stehen auf 0,4 pt genau an ihrem Platz, ein einzelner Akzent in einer Formel weicht 1,2 pt ab (Messreihe 7). Gewollt anders sind Überschriften ab `#####`, die jetzt in einer eigenen Zeile stehen, und die Schlagwörter unter dem Titel von zwei Notizen. Zusammen sind die Dateien rund 50 % größer als ohne Tagging.
 
 ### Was die Prüfsoftware nicht meldet
 
 Fehlt ein Alternativtext, setzt LaTeX den Dateipfad ein. veraPDF wertet das als bestanden. Bei SVG-Grafiken ist es der vollständige Pfad auf dem Rechner, also mit Benutzername und Ordnern; er stünde in jedem veröffentlichten PDF (Claude 2027, Messreihe 3). Seit Schritt 3 haben alle Grafiken der Notizen einen beschreibenden Text, und kein Alternativtext enthält mehr einen Pfad (Messreihe 6). Auch Überschriften, die nur als Absatz ausgezeichnet sind, meldet veraPDF nicht, ebenso wenig den fehlenden Wortlaut einer Überschrift ab `#####` (Messreihe 5). `make pruefen` prüft beides zusätzlich. Ob eine Beschreibung zur Grafik passt, erkennt auch dieser Lauf nicht; er belegt allein noch keine Barrierefreiheit.
+
+### Kontrast
+
+Die Linkfarbe `#007A99` erreichte auf getönten Tabellenzeilen 4,45:1 und im Gefahr-Kasten 4,38:1. Mit `#007796`, demselben Farbton etwas dunkler, sind es 4,63:1 und 4,55:1. Grüne und orange Schrift im Begriffsnetz, das Häkchen erledigter Punkte und ⚠ nehmen die dunkleren Ableger aus der Palette, auf Weiß 5,0:1. Ausgenommen ist der Pfeil an umbrochenen Codezeilen, er ist Schmuck (Claude 2027, Messreihe 8).
+
+### Vorlesen
+
+Die Vorschau von macOS nutzt die Struktur des PDF und reicht sie an VoiceOver weiter. Ausgelesen wurde, was sie für alle Notizen anbietet (Claude 2027, Messreihe 8):
+
+| Inhalt | Was bei VoiceOver ankommt |
+|:-----------------------|:-------------------------------------------------------|
+| Überschriften, Listen, Tabellen, Links | richtig ausgezeichnet, in der Reihenfolge der Notiz |
+| Code | Zeile für Zeile; fehlende Leerzeichen zwischen zwei Farben ergänzt die Vorschau |
+| Formeln | als MathML |
+| Erledigte Aufgaben | zuvor nur ein Ersatzzeichen, jetzt ✓ |
+| Grafiken | ein Platzhalter ohne Beschreibung, auch bei einem PDF aus LaTeX ohne diesen Style |
+
+Die Beschreibungen der Grafiken stehen im PDF, nur die Vorschau gibt sie nicht weiter. Anzuhören sind Grafiken deshalb in Adobe Acrobat.
 
 ## Anforderungen
 
@@ -97,8 +115,8 @@ Auswahl und Rang [KI-Ergänzung]. „Muss“ gilt für die Abnahme, „Soll“ f
 | A4 | Muss | Titel, Autor, Sprache und Schlagwörter stehen in den XMP-Metadaten; Schlagwörter kommen aus `tags`. | `pdfinfo -meta` zeigt alle vier |
 | A5 | Muss | Das Seitenbild bleibt im AMR-Stil. | Testnotiz vorher und nachher nebeneinander, Prüfliste in `BUILD-HINWEISE.md` |
 | A6 | Muss | Die Prüfung läuft mit einem Befehl, etwa `make pruefen`, und bricht bei einem Verstoß ab. | absichtlich entfernter Alternativtext führt zum Abbruch |
-| A7 | Soll | Text erreicht einen Kontrast von 4,5:1. | Linkfarbe `amrcyan` auf getönter Tabellenzeile: heute 4,45:1 |
-| A8 | Soll | Die Lesereihenfolge stimmt auch beim Vorlesen. | Testnotiz einmal mit VoiceOver anhören |
+| A7 | Soll | Text erreicht einen Kontrast von 4,5:1. | jede Textfarbe gegen ihre Fläche im Seitenbild gemessen |
+| A8 | Soll | Die Lesereihenfolge stimmt auch beim Vorlesen. | Ausgabe der Vorschau für VoiceOver auslesen, Testnotiz einmal anhören |
 | A9 | Soll | `README.md` und `BUILD-HINWEISE.md` nennen LuaLaTeX, veraPDF und die neuen Fehlerbilder. | Abschnitte vorhanden |
 | A10 | Soll | Die Repositorys `logo` und `roboterarm` bekommen denselben Stand. | Werkzeuge in `latex/` gleich |
 
@@ -110,7 +128,7 @@ Nicht gefordert sind digitale Signatur, Herkunftsnachweis nach C2PA, Formulare u
 2. Die Bausteine aus der Tabelle oben beheben (A2). Erledigt am 01.01.2027.
 3. Alternativtexte und Metadaten ergänzen (A3, A4). Erledigt am 01.01.2027.
 4. Seitenbild mit Tagging an den AMR-Stil angleichen, `#####` absetzen, dann Tagging für alle Notizen einschalten und `make pruefen` einführen (A1, A5, A6). Erledigt am 01.01.2027.
-5. Kontrast, Vorlesetest und Abgleich der Repositorys (A7, A8, A10). Die Dokumentation (A9) ist mit Schritt 4 erledigt.
+5. Kontrast, Vorlesetest und Abgleich der Repositorys (A7, A8, A10). Kontrast und Abgleich mit `logo` erledigt am 01.01.2027; offen sind das Anhören und `roboterarm`. Die Dokumentation (A9) ist mit Schritt 4 erledigt.
 
 Der Rückweg bleibt offen: Ohne die beiden `pdfstandard`-Angaben bauen die Notizen ohne Tagging, auch Testnotiz und `vorlage.tex` mit XeLaTeX (Claude 2027, Messreihe 7).
 
@@ -123,16 +141,16 @@ Wer mit KI erzeugten Text veröffentlicht, um die Öffentlichkeit über Angelege
 ## Offene Punkte
 
 - Das LaTeX-Projekt führt `titlesec`, `enumitem`, `tcolorbox` und `eso-pic` als teilweise, `caption` und `fvextra` als derzeit nicht verträglich (LaTeX Project 2026a). Die Korrekturen im Style greifen in den Ablauf dieser Pakete und in interne Befehle des Taggings ein; nach einer neuen TeX-Live-Fassung sind sie erneut zu prüfen.
-- In hervorgehobenem Code fehlen in der Struktur Leerzeichen zwischen zwei Farben, im sichtbaren Text nicht. Die Ursache ist nicht geklärt; der Vorlesetest (A8) zeigt, ob es stört.
+- Angehört ist noch nichts. Zu prüfen sind Aussprache und Verständlichkeit: Testnotiz in der Vorschau, die Grafiken darin in Adobe Acrobat (A8). Ob Acrobat in hervorgehobenem Code die Leerzeichen zwischen zwei Farben ergänzt, ist nicht geprüft.
+- `roboterarm` hat noch den alten Stand. In einer Kopie mit den neuen Werkzeugen bestehen alle 39 Notizen `make pruefen`; 22 Grafiken haben dort kein `<desc>` und bekommen ersatzweise die Bildunterschrift (Messreihe 8).
 - `qpdf` meldet seit dem Wechsel zu LuaLaTeX, auch ohne Tagging, einen doppelten Eintrag `/Group` bei eingebundenen PDF-Grafiken: Der Treiber `luatex.def` schreibt ihn zusätzlich zu dem der Grafik. veraPDF beanstandet das nicht.
-- Die Beschreibungen der Grafiken stammen von der KI und sind noch nicht gegengelesen.
 - Die Texte von ISO 32000-2, ISO 14289-2 und ISO 19005-4 sind nicht gelesen. Die Regeln stammen aus den Prüfprofilen von veraPDF.
 
 # Quellen
 
 BFSG: *Barrierefreiheitsstärkungsgesetz.* §§ 1 und 2. Online unter [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bfsg/). Abgerufen am 01.01.2027.
 
-Claude (2027): *Prüfung der Notiz-PDFs gegen PDF/UA-2 und PDF/A-4.* Messung der KI Claude Opus 5.6 (Anthropic). Messreihe 1: Testnotiz aus XeLaTeX mit `pdfinfo`, `pdffonts` und veraPDF 1.30.4. Messreihe 2: 15 Notizen aus gleicher Quelle mit XeLaTeX und LuaLaTeX ohne Tagging, Text, Seitenzahl und Dateigröße. Messreihe 3: 16 Bausteine einzeln mit `pdfstandard` ua-2 und a-4f, geprüft mit veraPDF (Profil ua2) und `qpdf`. Messreihe 4: Varianten des Styles zu Tabelle und Codeblock, Terminal-Grafik mit und ohne Ghostscript. Messreihe 5: 15 Notizen nach den Änderungen mit Tagging in einer Kopie, veraPDF (Profile ua2 und 4f), Strukturbaum und Text mit `pdfinfo -struct-text`; ohne Tagging Seitenbilder vor und nach den Änderungen; Testnotiz und `vorlage.tex` mit XeLaTeX. Messreihe 6: Alternativtexte und XMP-Metadaten der 15 Notizen mit Tagging, dazu eine Probenotiz mit Sonderzeichen, eigenem Autor und Rasterbild; Seitenbilder ohne Tagging vor und nach Schritt 3. Messreihe 7: 15 Notizen mit eingeschaltetem Tagging, `make pruefen`; Lage aller Wörter mit und ohne Tagging mit `pdftotext -bbox`; interne Links; Gegenproben mit fehlendem Alternativtext, Pfad als Alternativtext, fehlender Überschrift und PDF ohne Tagging; Dateigröße; Testnotiz und `vorlage.tex` mit XeLaTeX. Kontrast nach WCAG aus den Farbwerten gerechnet. TeX Live 2026, pandoc 3.15, 01.01.2027.
+Claude (2027): *Prüfung der Notiz-PDFs gegen PDF/UA-2 und PDF/A-4.* Messung der KI Claude Opus 5.6 (Anthropic). Messreihe 1: Testnotiz aus XeLaTeX mit `pdfinfo`, `pdffonts` und veraPDF 1.30.4. Messreihe 2: 15 Notizen aus gleicher Quelle mit XeLaTeX und LuaLaTeX ohne Tagging, Text, Seitenzahl und Dateigröße. Messreihe 3: 16 Bausteine einzeln mit `pdfstandard` ua-2 und a-4f, geprüft mit veraPDF (Profil ua2) und `qpdf`. Messreihe 4: Varianten des Styles zu Tabelle und Codeblock, Terminal-Grafik mit und ohne Ghostscript. Messreihe 5: 15 Notizen nach den Änderungen mit Tagging in einer Kopie, veraPDF (Profile ua2 und 4f), Strukturbaum und Text mit `pdfinfo -struct-text`; ohne Tagging Seitenbilder vor und nach den Änderungen; Testnotiz und `vorlage.tex` mit XeLaTeX. Messreihe 6: Alternativtexte und XMP-Metadaten der 15 Notizen mit Tagging, dazu eine Probenotiz mit Sonderzeichen, eigenem Autor und Rasterbild; Seitenbilder ohne Tagging vor und nach Schritt 3. Messreihe 7: 15 Notizen mit eingeschaltetem Tagging, `make pruefen`; Lage aller Wörter mit und ohne Tagging mit `pdftotext -bbox`; interne Links; Gegenproben mit fehlendem Alternativtext, Pfad als Alternativtext, fehlender Überschrift und PDF ohne Tagging; Dateigröße; Testnotiz und `vorlage.tex` mit XeLaTeX. Messreihe 8: 15 Notizen nach Schritt 5, Seitenbilder vor und nach dem Zusammenführen der Werte im Style mit und ohne Tagging (143 Seiten, pixelgleich); Kontrast jeder Textstelle gegen ihre Fläche im Seitenbild; Bedienungshilfe-Ausgabe von PDFKit (macOS 27.3.1) mit einem eigenen Swift-Programm, ohne VoiceOver; `logo` (2 Notizen) und eine Kopie von `roboterarm` (39 Notizen) mit `make pruefen`. Kontrast nach WCAG 2 aus den Farbwerten gerechnet. TeX Live 2026, pandoc 3.15, 01.01.2027.
 
 EN 301 549 V4.1.1:2026-09: *Accessibility requirements for ICT products and services.* ETSI, CEN, CENELEC. Gelesen: Abschnitt 10 und Literaturangaben. Online unter [etsi.org](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf). Abgerufen am 01.01.2027.
 

@@ -25,6 +25,11 @@
 --      ganz. Die Mono-Schrift trennt selbst nie (HyphenChar=None im Style), nur
 --      LuaLaTeX bricht nach jedem „-“ im Wort um; \nobreak dahinter verhindert das.
 --      Nicht in Überschriften: \allowbreak hätte in Lesezeichen nichts zu suchen.
+--      Zwischen zwei Codestücken („a.pdf–b.pdf“) darf nach dem Halbgeviertstrich
+--      umbrochen werden, auch in Überschriften: LuaLaTeX täte es nie, und die Zeile
+--      liefe aus der Seite.
+--   6. Inhaltsverzeichnis: Hat die Notiz keine Überschrift, die darin stünde
+--      (Ebenen bis --toc-depth), entfällt es. Sonst bliebe nur sein Titel stehen.
 
 if not FORMAT:match("latex") then return {} end
 
@@ -151,11 +156,37 @@ local function code(el)
   return pandoc.RawInline("latex", tex)
 end
 
+-- Umbruch nach „–“ zwischen zwei Codestücken; \texorpdfstring hält Lesezeichen sauber
+local function strich(inlines)
+  for i = #inlines - 1, 2, -1 do
+    local el = inlines[i]
+    if el.t == "Str" and el.text == "–" and inlines[i - 1].t == "Code"
+      and inlines[i + 1].t == "Code" then
+      inlines:insert(i + 1, pandoc.RawInline("latex", "\\texorpdfstring{\\allowbreak}{}"))
+    end
+  end
+  return inlines
+end
+
+-- 6. Leeres Inhaltsverzeichnis ------------------------------------------------
+-- Ein toc in den Metadaten hat Vorrang vor --toc. Erst nach titel_h1 zählen: Die H1,
+-- die nur den Titel wiederholt, steht nicht im Verzeichnis.
+local function verzeichnis(doc)
+  local tiefe, eintrag = PANDOC_WRITER_OPTIONS.toc_depth, false
+  doc:walk({ Header = function(h)
+    local ohne = h.classes:includes("unlisted") and h.classes:includes("unnumbered")
+    if h.level <= tiefe and not ohne then eintrag = true end
+  end })
+  if not eintrag then doc.meta.toc = false end
+end
+
 function Pandoc(doc)
   titel_h1(doc)
   doc = doc:walk({ Header = function(h)
     if h.level > 5 then h.level = 5; return h end
   end })
+  verzeichnis(doc)
+  doc = doc:walk({ Inlines = strich })
   doc.blocks = zusammenhalt(formeln(literatur(doc.blocks)))
   doc = doc:walk({
     traverse = "topdown",

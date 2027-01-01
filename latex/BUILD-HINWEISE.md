@@ -152,9 +152,11 @@ sind harmlos.
 
 **Checkboxen (Style):** pandoc setzt `- [ ]` und `- [x]` als `\square` und
 `\boxtimes`. Der Style ersetzt beide durch DejaVu-Glyphen: ☐ für offen, für
-erledigt nur ein ✓ in `amrgreen` `#0B8A3E` (erledigt = positiv, seit 07.12.2026; vorher Rot), ohne Kästchen. Ein unsichtbares Kästchen
-(`\phantom`, per `\ooalign` unterlegt) hält die Breite, der Text beider
-Zustände steht in einer Flucht. Drei Teile sind nötig:
+erledigt nur ein ✓ in `amrcodegreen` `#0A813A` (erledigt = positiv), ohne Kästchen.
+`\AmrHakenRand` gibt ihm die Breite des Kästchens, der Text beider Zustände steht in
+einer Flucht. Bis 01.01.2027 lag das ✓ per `\ooalign` auf einem `\phantom`; im
+MathML des PDF stand dann nur U+FFFD, beim Vorlesen fehlte „erledigt“. Drei Teile
+sind nötig:
 
 - `\AtBeginDocument`: Erst nach `unicode-math`/`amssymb` sind die Symbole definiert.
 - `\ifdefined`: Dokumente ohne Checkboxen bleiben unberührt.
@@ -173,9 +175,18 @@ Verweise weiter bauen; nicht wieder zu einer eigenen Farbe machen. Das frühere
 `amrred` `#C21E3C` und `amrcheckred` `#FF3B5C` entfallen. Das Linienrot
 `#EE4451` der Palette ist für dunklen Grund und kommt in den Notizen nicht vor.
 
-Abgeleitet für das Code-Panel `#F2F6FA` (§8): `amrcodegreen` `#0A813A` und
-`amrcodeorange` `#B1560E`. `amrgreen` und `amrorange` erreichen dort nur 4,1:1
-und 3,95:1, die Ableger 4,6:1 (WCAG 2, eigene Rechnung).
+**Kontrast:** Schrift erreicht auf jeder Fläche, auf der sie vorkommt, mindestens
+4,5:1 (WCAG 2, eigene Rechnung):
+
+- `amrcyan` `#007796` trägt Links und Wikilinks: 5,15:1 auf Weiß, 4,63:1 auf getönten
+  Tabellenzeilen, 4,55:1 im Gefahr-Kasten. Bis 01.01.2027 war es `#007A99` mit
+  4,95:1, 4,45:1 und 4,38:1. Derselbe Wert steht in `amr-code.theme`.
+- `amrgreen` `#0B8A3E` und `amrorange` `#C25E0F` sind Flächen- und Linienfarben. Als
+  Schrift erreichen sie auf Weiß nur 4,45:1 und 4,28:1, auf dem Code-Panel `#F2F6FA`
+  4,1:1 und 3,95:1. Für Code (§8), ✓, ⚠ und Schrift in Grafiken stehen die Ableger
+  `amrcodegreen` `#0A813A` und `amrcodeorange` `#B1560E` mit 5,0:1 und 4,6:1.
+  Für ✓ und ⚠ genügten als Bildzeichen 3:1.
+- `amrline` ist Schmuck (Linien, Umbruchpfeil im Code) und trägt keinen Text.
 
 Werte und Herkunft stehen bei den `\definecolor`-Zeilen im Style.
 
@@ -209,7 +220,7 @@ pdftotext -layout docs/<ordner>/<notiz>.pdf - | grep "qty\|textbackslash"   # mu
 **Regel (Style, `amr-code.theme`):** Kein Rot im Code. Das Makefile übergibt
 `--syntax-highlighting=latex/amr-code.theme` (pandoc ≥ 3.8, ersetzt
 `--highlight-style`). Das Theme nimmt nur Palettenfarben: Kommentare `amrmut`
-`#5C6E82` kursiv, Schlüsselwörter und Präprozessor `amrcyan` `#007A99` fett,
+`#5C6E82` kursiv, Schlüsselwörter und Präprozessor `amrcyan` `#007796` fett,
 Zeichenketten `amrcodegreen` `#0A813A`, Zahlen und Konstanten `amrcodeorange`
 `#B1560E`, alles andere `amrtxt`. Der Code steht in einem Panel
 (`amrcode`-Stil von tcolorbox: `amrpanel`, Rahmen `amrline`, umbrechbar). Die
@@ -726,8 +737,15 @@ kein anderer Filter abdeckt:
    01.01.2027). **Nie nach dem Punkt:** sonst steht die
    Dateiendung allein am Zeilenanfang (`master/logo-jan-quadrat.` / `svg`,
    gesehen in der Farb-Doku v06; geändert 08.12.2026 in `logo3`).
+   **Halbgeviertstrich zwischen zwei Codestücken** (`` `a.pdf`–`b.pdf` ``): Umbruch
+   danach erlaubt, auch in Überschriften. XeLaTeX brach dort von selbst um, LuaLaTeX
+   nicht; die Überschrift lief aus der Seite (gesehen 01.01.2027 in roboterarm).
 6. **Ebene 6:** `######` setzt der Filter wie `#####`. Pandoc schriebe es sonst als
    gewöhnlichen Absatz, und die Überschrift fehlte in der Struktur (§20).
+7. **Leeres Inhaltsverzeichnis:** Hat die Notiz keine Überschrift bis zur Tiefe von
+   `--toc-depth`, entfällt das Verzeichnis. Sonst stünde nur sein Titel da (bis
+   01.01.2027 in `docs/nutzungsrechte.pdf`). Der Filter setzt `toc: false` in den
+   Metadaten, das hat Vorrang vor `--toc`.
 
 Die Kopfzeile rechts zeigt den ersten Abschnitt, der auf der Seite beginnt
 (LaTeX-Standard `\rightmark`), sonst den laufenden. Unterabschnitte ändern sie
@@ -773,16 +791,24 @@ Tagging, der Style läuft dort aber weiter (`vorlage.tex`).
 | Grafik-PDF | `CIDToGIDMap` fehlt | `cidmap.py` (§10) |
 
 **Aussehen mit Tagging (Style, gleichnamiger Block).** LaTeX ersetzt am Dokumentbeginn
-einige Umgebungen durch eigene Fassungen. `enumitem`, `caption` und der Kasten um
-Zitate wirken dann nicht mehr. Der Style setzt dieselben Werte deshalb ein zweites
-Mal. **Wer Listen, Zitat oder Bildunterschrift ändert, ändert beide Stellen.**
+einige Umgebungen durch eigene Fassungen, `enumitem` und `caption` wirken dann nicht
+mehr. Jeder Wert steht trotzdem nur einmal, im Abschnitt des Bausteins; der Block
+reicht ihn an die Fassung von LaTeX weiter:
+
+| Baustein | Hier ändern |
+|:---------------------|:------------------------------------------------------------------|
+| Listen | `\AmrListeEinzug`, `\AmrListeZeilen`, `\AmrListeRand`, `\AmrListeNummer`; Punkte in `\labelitemi` bis `\labelitemiii` |
+| Zitat | `quote` bei den Merkkästen, gilt mit und ohne Tagging |
+| Bildunterschrift | `\AmrUnterschrift`, `\AmrUnterschriftLabel` |
+
+Was ohne diesen Block anders aussähe:
 
 | Baustein | Mit Tagging ohne Korrektur | Lösung |
 |:---------------------|:------------------------------------------|:------------------------------------------|
 | Listen | Punkte und Nummern schwarz, anderer Einzug und Abstand | `\AmrTagListen`: Werte der Instanzen `listblock-…`, `enum-…` |
-| Zitat | Einzug statt Kasten | `quote` neu setzen, Auszeichnung mit `\AmrTagZitatAn` |
+| Zitat | Einzug statt Kasten | `quote` erst in `\AtBeginDocument` setzen, Auszeichnung mit `\AmrTagZitatAn` |
 | Bildunterschrift | groß und schwarz | `\@makecaption` neu, mit den Sockets des Taggings |
-| Inhaltsverzeichnis | Abstand 1em je Abschnitt | zweites `\patchcmd` auf `\l@section` |
+| Inhaltsverzeichnis | Abstand 1em je Abschnitt | `\AmrVerzeichnisEng` für beide Fassungen von `\l@section` |
 | Titelblock, `flushleft` | Abstände wachsen | `para-vspace` der Instanzen `displayblock-…` |
 | Codezeile | 0,25pt höher je Zeile | `\FV@bgcoloroverlap` hinter der Zeile wiederholen |
 | Fußnoten | direkt unter dem Text statt unten auf der Seite | `footnotes-floats-legacy`, `\footnotemargin` in Fußnotengröße |
@@ -832,12 +858,19 @@ anderer Ort von veraPDF geht als `VERAPDF=/pfad/verapdf`. Geprüft wird:
 - Titel, Autor und Sprache in den Metadaten; fehlende `tags` sind nur ein Hinweis.
 - Jede Überschrift der Notiz steht mit ihrem Wortlaut in der Struktur. Enthält sie
   eine Formel, zählt nur ihre Anzahl.
+- Das Inhaltsverzeichnis hat Einträge (§19).
 
-Die letzten drei Punkte meldet veraPDF nicht oder nicht verlässlich. Den Strukturbaum
+Die letzten vier Punkte meldet veraPDF nicht oder nicht verlässlich. Den Strukturbaum
 zeigt `pdfinfo -struct-text <notiz>.pdf`. Ob eine Beschreibung zur Grafik passt und die
 Lesereihenfolge stimmt, prüft nur ein Mensch.
 
-**Noch offen:**
+**Vorlesen:**
 
-- In hervorgehobenem Code zeigt `pdfinfo -struct-text` zwischen zwei Farben kein
-  Leerzeichen (`raiseValueError`). Im sichtbaren Text ist es da. Ursache ungeklärt.
+- **Vorschau (macOS)** nutzt das Tagging: Reihenfolge, Überschriften, Listen, Tabellen,
+  Code und Formeln (MathML) kommen richtig an. Die Beschreibungen der Grafiken reicht
+  sie nicht weiter, auch nicht bei einem PDF aus reinem LaTeX ohne diesen Style
+  (PDFKit, macOS 27.3). Grafiken deshalb in Adobe Acrobat anhören.
+- **Formelzeichen:** Was im Mathemodus aus übereinandergelegten Boxen besteht, wird in
+  MathML zu U+FFFD (§5). Zeichen direkt setzen, Abstände mit `\kern`.
+- **Code:** `pdfinfo -struct-text` zeigt zwischen zwei Farben kein Leerzeichen
+  (`raiseValueError`), weil im PDF nur ein Abstand steht. Die Vorschau ergänzt es.

@@ -12,7 +12,7 @@ Obsidian-Markdown aus `docs/` und seinen Themenordnern (`docs/<ordner>/`) wird m
 | `latex/` | Style, Lua-Filter, Python-Helfer, Schriften, Logo und QR-Code |
 | `scripts/` | Bildskripte außerhalb des Builds |
 
-Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit den Repositorys [logo](https://github.com/unger-robotics/logo) und [roboterarm](https://github.com/unger-robotics/roboterarm), abgeglichen am 19.12.2026 (zuletzt `querformat.lua` und `feinsatz.lua` aus roboterarm). Die Änderungen vom 01.01.2027 (LuaLaTeX, Tagging, `make pruefen`, BUILD-HINWEISE §20) stehen bisher nur hier. Eine Änderung daran zuerst hier an `docs/testnotiz.md` prüfen (`make -B docs/testnotiz.pdf`, PDF ansehen), dann in beide Projekte übernehmen. Je Projekt verschieden sind `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile`.
+Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027. [roboterarm](https://github.com/unger-robotics/roboterarm) hat noch den Stand vom 19.12.2026, ohne LuaLaTeX, Tagging und `make pruefen` (BUILD-HINWEISE §20). Eine Änderung daran zuerst hier an `docs/testnotiz.md` prüfen (`make -B docs/testnotiz.pdf`, PDF ansehen), dann in beide Projekte übernehmen. Je Projekt verschieden sind `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile`.
 
 ## Schreibregeln für Notizen, die der Build verlangt
 
@@ -101,7 +101,7 @@ make clean                          # erzeugte PDFs löschen
 make -C latex                       # Farbdesign-Blatt AMR-Dashboard-Farbdesign.pdf bauen
 ```
 
-Die PDFs sind nach PDF/UA-2 barrierefrei ausgezeichnet und nach PDF/A-4f archivfest. `make pruefen` bricht ab, wenn ein PDF eine der beiden Normen verletzt, ein Alternativtext fehlt oder eine Überschrift in der Struktur fehlt.
+Die PDFs sind nach PDF/UA-2 barrierefrei ausgezeichnet und nach PDF/A-4f archivfest. `make pruefen` bricht ab, wenn ein PDF eine der beiden Normen verletzt, ein Alternativtext fehlt, eine Überschrift in der Struktur fehlt oder das Inhaltsverzeichnis leer ist. Eine Notiz ohne Zwischenüberschriften bekommt kein Inhaltsverzeichnis.
 
 `make` läuft immer im Root. Die erzeugten PDFs stehen in `.gitignore`, versioniert werden nur die Quellen.
 
@@ -130,7 +130,7 @@ Werkzeuge zum Prüfen, nicht im Build:
 
 | Datei | Zweck |
 |:--|:--|
-| `latex/pruefen.py` | PDF/UA-2, PDF/A-4f, Alternativtexte, Metadaten und Überschriften prüfen; Aufruf über `make pruefen` |
+| `latex/pruefen.py` | PDF/UA-2, PDF/A-4f, Alternativtexte, Metadaten, Überschriften und Inhaltsverzeichnis prüfen; Aufruf über `make pruefen` |
 | `latex/linkziele.py` | interne Links eines PDF prüfen: `qpdf --json=2 --json-key=qpdf docs/<ordner>/<notiz>.pdf \| python3 latex/linkziele.py` |
 | `latex/wortzaehlung.py` | Begriffe zählen; liest nur `*.md` im Root, die Begriffsliste gilt der Kfz-Klimaanlage und ist anzupassen |
 

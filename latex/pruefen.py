@@ -9,6 +9,7 @@ fehlen, noch einen Dateipfad als Alternativtext. Das prüft dieses Skript selbst
   - jede Grafik hat einen Alternativtext, der kein Dateipfad ist
   - Titel, Autor und Sprache stehen in den Metadaten
   - jede Überschrift der Notiz steht mit ihrem Wortlaut in der Struktur
+  - das Inhaltsverzeichnis hat Einträge
 Umgebungsvariable VERAPDF: Pfad zu verapdf, falls es nicht im PATH liegt.
 """
 import json
@@ -172,6 +173,10 @@ def eigene_pruefung(pdf):
             fehler.append("Grafik ohne Alternativtext")
         elif PFAD.search(alt):
             fehler.append(f"Alternativtext ist ein Dateipfad: {alt}")
+
+    arten = {e["/S"] for e in elemente}
+    if "/TOC" in arten and "/TOCI" not in arten:
+        fehler.append("Inhaltsverzeichnis ist leer")
 
     katalog = next((w for w in werte if w.get("/Type") == "/Catalog"), {})
     if not text(katalog.get("/Lang")):
