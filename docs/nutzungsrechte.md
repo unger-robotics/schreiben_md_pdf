@@ -5,18 +5,23 @@ tags: [lizenz, nutzungsrechte, urheberrecht, mit-lizenz, cc-by]
 
 # Nutzungsrechte · schreiben_md_pdf
 
-Jan Unger · 01.01.2027 · [Geltungsbereiche und Ausnahmen](../LIZENZ.md) · [Quellen und KI-Mitwirkung](../DRITTLIZENZEN.md)
+**KI:** Claude Opus 5.6 · **Version:** 2027-01-01
 
-Eigener Code steht unter [MIT](https://github.com/unger-robotics/schreiben_md_pdf/blob/main/LICENSE-MIT). Eigene Texte, Fotos, Grafiken, 3D-Modelle, Filme, Animationen, Ton und Messdaten sind nach [CC BY 4.0](../LICENSE-CC-BY-4.0) nutzbar, soweit eigene Rechte bestehen und keine Sonderregel greift. Frühere MIT-Freigaben bleiben erhalten.
+Für die Bestandteile des Projekts gilt:
 
-[vorlage.tex](../latex/vorlage.tex) und [amr-notes-style.tex](../latex/amr-notes-style.tex) sind MIT-Code. Für eigene Publikationen `latex/logo-jan-rund-klein.pdf` und `latex/qr-github-unger-robotics.*` durch eigene Kennzeichen ersetzen. Die Vorlage lässt die Rechte am gesetzten Inhalt unberührt.
+| Bestandteil | Lizenz | Bei Nutzung und Weitergabe |
+|:-----------------------|:-----------------|:-----------------------------------|
+| Eigener Code, auch [vorlage.tex](../latex/vorlage.tex) und [amr-notes-style.tex](../latex/amr-notes-style.tex) | MIT | Bei Kopien des Codes oder wesentlicher Teile Copyright und Erlaubnistext beibehalten. |
+| Eigene Texte und Grafiken | CC BY 4.0 | Jan Unger, die konkrete Quelle und die Lizenz nennen, vorhandene Hinweise erhalten, Änderungen kennzeichnen. |
+| Logo und QR-Code von Jan Unger | alle Rechte vorbehalten | Für eigene Publikationen durch eigene Kennzeichen ersetzen. |
+| Schriften in `latex/fonts/` | Lizenz der jeweiligen Schrift | Lizenztext beilegen. |
 
-Bei Kopien des MIT-Codes oder wesentlicher Teile Copyright und Erlaubnistext beibehalten.
+Lizenztexte: [MIT](https://github.com/unger-robotics/schreiben_md_pdf/blob/main/LICENSE-MIT), [CC BY 4.0](../LICENSE-CC-BY-4.0), Kurzfassung [auf Deutsch](https://creativecommons.org/licenses/by/4.0/deed.de). Welche Datei unter welche Lizenz fällt, steht unter [Geltungsbereiche und Ausnahmen](../LIZENZ.md), die Herkunft der Schriften unter [Drittlizenzen und KI-Mitwirkung](../DRITTLIZENZEN.md).
 
-Bei Weitergabe unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) Jan Unger, die konkrete Quelle und die Lizenz nennen. Vorhandene Hinweise erhalten und Änderungen kennzeichnen. Eine Quellenangabe für eine bearbeitete Fassung kann so aussehen.
+MIT und CC BY 4.0 gelten, soweit eigene Rechte bestehen und keine Sonderregel greift. Frühere MIT-Freigaben bleiben erhalten. Die Vorlage lässt die Rechte am gesetzten Inhalt unberührt.
 
-> Jan Unger, „schreiben_md_pdf“, [Projekt](https://github.com/unger-robotics/schreiben_md_pdf), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gekürzt und neu gegliedert.
+Die Quellenangabe für eine bearbeitete Fassung nennt die genaue Fundstelle und nur tatsächliche Änderungen, zum Beispiel:
 
-Den Projektlink durch die genaue Fundstelle ergänzen und nur tatsächliche Änderungen angeben.
+> Jan Unger, „Quellen angeben in Notizen zu Kfz und Robotik“, [schreiben_md_pdf](https://github.com/unger-robotics/schreiben_md_pdf/blob/main/docs/leitfaeden/Quellen-angeben-Kfz-Robotik.md), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gekürzt und neu gegliedert.
 
-Name und Logo sind als persönliche Kennzeichen vorbehalten. Die sachliche Namensnennung als Quelle oder Urheber ist auch bei kommerzieller Nutzung erlaubt. Sie bedeutet keine Empfehlung oder Zusammenarbeit. Gesetzliche Nutzungsbefugnisse und Rechte Dritter bleiben unberührt.
+Name und Logo sind als persönliche Kennzeichen vorbehalten. Die sachliche Namensnennung als Quelle oder Urheber ist auch bei kommerzieller Nutzung erlaubt, sie bedeutet keine Empfehlung oder Zusammenarbeit. Gesetzliche Nutzungsbefugnisse und Rechte Dritter bleiben unberührt.

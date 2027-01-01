@@ -1,39 +1,71 @@
 # Notizen als PDF im AMR-Stil
 
-Obsidian-Markdown aus `docs/` und seinen Themenordnern (`docs/<ordner>/`) wird mit `pandoc` und `lualatex` zu PDFs gesetzt; jedes PDF entsteht neben seiner Notiz. Fehlerbilder und ihre Lösungen stehen in `latex/BUILD-HINWEISE.md` (Verweise wie „§7“ meinen deren Abschnitte), die Regeln aus dem wissenschaftlichen Arbeiten in `latex/SCHREIB-HINWEISE.md`; was der Build von jeder Notiz verlangt, steht unten.
+Obsidian-Markdown aus `docs/` und seinen Themenordnern (`docs/<ordner>/`) wird mit `pandoc` und `lualatex` zu PDFs gesetzt; jedes PDF entsteht neben seiner Notiz. Die PDFs sind nach PDF/UA-2 barrierefrei ausgezeichnet und nach PDF/A-4f archivfest.
+
+Verweise wie „§7“ meinen die Abschnitte in [BUILD-HINWEISE.md](latex/BUILD-HINWEISE.md) mit Fehlerbildern und Lösungen. Die Regeln aus dem wissenschaftlichen Arbeiten stehen in [SCHREIB-HINWEISE.md](latex/SCHREIB-HINWEISE.md).
+
+## Bauen
+
+Voraussetzungen: pandoc und LuaLaTeX (geprüft mit pandoc 3.15 und TeX Live 2026, darin `siunitx` und `pdflscape`), `rsvg-convert`, `qpdf`, GNU Make (3.81 genügt), python3. `make pruefen` braucht dazu veraPDF und `pdfinfo` (macOS: `brew install verapdf poppler`). Die Schriften liegen in `latex/fonts/`.
+
+`make` läuft immer im Root:
+
+```bash
+make                                # alle SVGs in images/ und alle Notizen bauen
+make liste                          # gefundene Notizen anzeigen
+make docs/<ordner>/<notiz>.pdf      # eine Notiz bauen
+make -B docs/<ordner>/<notiz>.pdf   # neu bauen, z. B. nach Änderung an einer Schrift
+make pruefen                        # alles bauen und die PDFs prüfen (§20)
+make pruefen PDF=docs/<ordner>/<notiz>.pdf   # nur eine Notiz bauen und prüfen
+make clean                          # erzeugte PDFs löschen
+make -C latex                       # Farbdesign-Blatt AMR-Dashboard-Farbdesign.pdf bauen
+```
+
+`make pruefen` bricht ab, wenn ein PDF eine der beiden Normen verletzt, ein Alternativtext fehlt, eine Überschrift in der Struktur fehlt, das Inhaltsverzeichnis leer ist oder Acrobat eine eingebettete Schrift nicht lesen könnte (§21). Eine Notiz ohne Zwischenüberschriften bekommt kein Inhaltsverzeichnis.
+
+Die erzeugten PDFs stehen in `.gitignore`, versioniert werden nur die Quellen.
 
 ## Ordner
 
 | Ordner | Inhalt |
 |:--|:--|
-| `docs/` | Notizen; `testnotiz.md` deckt alle Bausteine des Builds ab |
-| `docs/leitfaeden/` | Leitfäden zu Quellen, Normen und Vorlesungen sowie zu Codex und Claude Code |
+| `docs/` | Notizen; `testnotiz.md` deckt alle Bausteine des Builds ab, `nutzungsrechte.md` nennt die Regeln zur Weitergabe |
+| `docs/konventionen/` | Namen, Kommentare, Standards und lokales Testen in Fahrzeugtechnik und Robotik |
+| `docs/leitfaeden/` | Leitfäden zu Quellen, Normen, Vorlesungen und modernen PDFs sowie zu Codex und Claude Code |
 | `images/`, `images/<ordner>/` | SVG-Grafiken der Notizen, Pfade relativ zur Notiz, z. B. `../../images/leitfaeden/datei.svg` in `docs/leitfaeden/` |
 | `latex/` | Style, Lua-Filter, Python-Helfer, Schriften, Logo und QR-Code |
 | `scripts/` | Bildskripte außerhalb des Builds |
 
-Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027. [roboterarm](https://github.com/unger-robotics/roboterarm) hat noch den Stand vom 19.12.2026, ohne LuaLaTeX, Tagging und `make pruefen` (BUILD-HINWEISE §20). Eine Änderung daran zuerst hier an `docs/testnotiz.md` prüfen (`make -B docs/testnotiz.pdf`, PDF ansehen), dann in beide Projekte übernehmen. Je Projekt verschieden sind `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile`.
+Ein neuer Themenordner in `docs/` braucht keine Änderung am Makefile.
 
 ## Schreibregeln für Notizen, die der Build verlangt
 
 - Nur Wesentliches: Jeder Satz trägt zu Grundlagen, Erkenntnis, Erklärung oder Thema bei. Keine Sätze über die Notiz selbst, keine Ankündigungen, keine Wiederholungen, keine Einleitungsfloskeln vor Listen.
-
 - Frontmatter mit `title`/`titel`, sonst bricht der Build mit „No \title“ ab. `tags` kommen als Schlagwörter in die Metadaten des PDF, `autor` als Autor; ohne `autor` gilt `AUTOR` aus dem Makefile (§20).
 - Callouts: Nach `> [!typ] Titel` folgt eine Zeile `>`. Im Titel weder Mathe noch `\qty` noch Wikilinks. Im Kasten echte Listen (`> 1.`, `> -`), sonst laufen Zeilen zu einem Absatz zusammen (§7).
 - Messwerte als `\qty{12}{\volt}`, Bereiche als `\qtyrange{0,5}{1}{\volt}`, Einheiten allein als `\unit{\ohm}`. Eigene Einheiten (`\oszidiv`, `\amperehour`, `\baud` …) sind im Style deklariert; nicht `\div` für Oszi-„Div“ verwenden.
 - Inline-Mathe darf `$…$` oder `\(…\)` sein.
 - Tiefgestellte Ziffern als `$\mathrm{C_3H_2F_4}$`, nicht als Unicode `₃`. Griechisch außerhalb von `\mathrm`: `\mathrm{k}\Omega` (§11).
-- SVG-Grafiken als eigener Absatz mit Alt-Text: `![Bildunterschrift](../images/<ordner>/datei.svg){width=100%}` (oder `{.quer}`) gibt eine Querformatseite, `{width=70%}` (unter 100 %, oder cm/mm/in/pt) setzt die Grafik skaliert in den Text, `{.hoch}` in voller Breite. Breite Tabellen kommen in einen Block `::: quer … :::`, Tabellen mit sehr vielen Spalten in `::: {.quer .eng} … :::` (engerer Spaltenabstand). Die SVG selbst nur mit `viewBox`, ohne feste `width`/`height`. Nie `![[images/datei.svg]]` (§10).
+- SVG-Grafiken als eigener Absatz mit Alt-Text: `![Bildunterschrift](../images/<ordner>/datei.svg){width=100%}` (oder `{.quer}`) gibt eine Querformatseite, `{width=70%}` (unter 100 %, oder cm/mm/in/pt) setzt die Grafik skaliert in den Text, `{.hoch}` in voller Breite. Die SVG selbst nur mit `viewBox`, ohne feste `width`/`height`. Nie `![[images/datei.svg]]` (§10).
+- Breite Tabellen kommen in einen Block `::: quer … :::`, Tabellen mit sehr vielen Spalten in `::: {.quer .eng} … :::` (engerer Spaltenabstand, §10).
 - Alternativtext für Screenreader: In der SVG steht direkt hinter `<svg …>` ein `<desc>…</desc>`, das den Inhalt der Grafik beschreibt, nicht nur ihren Titel. `alt="…"` in den geschweiften Klammern am Bild hat Vorrang, ohne beides gilt die Bildunterschrift (§20).
 - Ein Einleitungssatz direkt vor Codeblock, Tabelle, Grafik, Zitat oder Callout endet auf „:“. Nur dann hält der Build ihn samt Überschrift mit dem Block zusammen (§14, §16, §19).
 - Lösungen in `<details><summary>Lösung</summary> … </details>`; das Kurzlabel des Sprungknopfs kommt aus der letzten Überschrift `Aufgabe <Kennung>` (§12).
+- Relative Links nur auf Dateien mit Endung. An `../LICENSE-MIT` hängt LaTeX im PDF `.pdf` an, der Link geht dann ins Leere; dafür die Adresse auf GitHub nehmen.
 - Fehlt ein Zeichen in der Schrift, eine `\newunicodechar`-Zeile im Glyphen-Fallback-Block des Styles ergänzen (§2).
 
 ## Kopfzeile jeder Notiz
 
-Direkt unter der H1 steht eine kurze Zeile, nur dort und nur einmal:
+Direkt unter der H1 steht eine kurze Zeile, nur dort und nur einmal. So beginnt eine Notiz:
 
 ```markdown
+---
+titel: "Titel der Notiz"
+tags: [schlagwort-1, schlagwort-2]
+---
+
+# Titel der Notiz
+
 **KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert · **Version:** 2026-12-07
 ```
 
@@ -66,45 +98,6 @@ Zitiert wird im Autor-Jahr-System (Harvard), wie in den Naturwissenschaften übl
 
 Ein Beispielverzeichnis mit allen Quellenarten steht in `docs/leitfaeden/Quellen-angeben-Kfz-Robotik.md`.
 
-## Neues Projekt aus diesem Ordner
-
-1. Den Ordner ohne `.git/` und ohne erzeugte PDFs kopieren, z. B. nach `kfz-klima`.
-2. Im neuen Ordner `git init` ausführen.
-3. Logo, QR-Code und Autor austauschen (siehe unten).
-4. `make docs/testnotiz.pdf` bauen und das PDF ansehen.
-
-Voraussetzungen: pandoc und LuaLaTeX (geprüft mit pandoc 3.15 und TeX Live 2026, darin `siunitx` und `pdflscape`), `rsvg-convert`, `qpdf`, GNU Make, python3. `make pruefen` braucht dazu veraPDF und `pdfinfo` (macOS: `brew install verapdf poppler`). Die Schriften liegen in `latex/fonts/`.
-
-## Logo und QR-Code
-
-Seite 1 trägt oben links das Logo und unten links den QR-Code. Beide gehören zu Jan Unger; bei einem anderen Projekt austauschen:
-
-| Datei oder Makro | Inhalt |
-|:--|:--|
-| `latex/logo-jan-rund-klein.pdf` | Logo-Kleinform als Vektor-PDF, erzeugt in `design/logo_github` |
-| `latex/qr-github-unger-robotics.pdf` | QR-Code mit Ruhezone, Quelle `qr-github-unger-robotics.svg` |
-| `\AmrBrandURL` in `latex/amr-notes-style.tex` | Linkziel des QR-Codes, steht auch in seinem Alternativtext |
-| `AUTOR` im `Makefile` | Autor in den PDF-Metadaten, wenn die Notiz kein `autor` hat |
-
-Am einfachsten die Dateien unter gleichem Namen ersetzen. Neue Dateinamen stehen in den `\includegraphics`-Zeilen des Styles. Den Abstand von 18 pt zum Papierrand nicht verkleinern (BUILD-HINWEISE §15).
-
-## Bauen
-
-```bash
-make                                # alle SVGs in images/ und alle Notizen bauen
-make liste                          # gefundene Notizen anzeigen
-make docs/<ordner>/<notiz>.pdf      # eine Notiz bauen
-make -B docs/<ordner>/<notiz>.pdf   # neu bauen, z. B. nach Änderung an Style oder Filter
-make pruefen                        # alles bauen und die PDFs prüfen (§20)
-make pruefen PDF=docs/<ordner>/<notiz>.pdf   # nur eine Notiz prüfen
-make clean                          # erzeugte PDFs löschen
-make -C latex                       # Farbdesign-Blatt AMR-Dashboard-Farbdesign.pdf bauen
-```
-
-Die PDFs sind nach PDF/UA-2 barrierefrei ausgezeichnet und nach PDF/A-4f archivfest. `make pruefen` bricht ab, wenn ein PDF eine der beiden Normen verletzt, ein Alternativtext fehlt, eine Überschrift in der Struktur fehlt, das Inhaltsverzeichnis leer ist oder Acrobat eine eingebettete Schrift nicht lesen könnte (§21). Eine Notiz ohne Zwischenüberschriften bekommt kein Inhaltsverzeichnis.
-
-`make` läuft immer im Root. Die erzeugten PDFs stehen in `.gitignore`, versioniert werden nur die Quellen.
-
 ## Skripte
 
 `scripts/` hält zwei Bildskripte außerhalb des Builds. Beide arbeiten standardmäßig auf `images/`, zeigen ohne `--run` nur eine Vorschau und sichern Originale in `images/originals_backup/`; ein vorhandenes Backup bleibt unangetastet. `--help` nennt alle Optionen.
@@ -134,8 +127,35 @@ Werkzeuge zum Prüfen, nicht im Build:
 | `latex/linkziele.py` | interne Links eines PDF prüfen: `qpdf --json=2 --json-key=qpdf docs/<ordner>/<notiz>.pdf \| python3 latex/linkziele.py` |
 | `latex/wortzaehlung.py` | Begriffe zählen; liest nur `*.md` im Root, die Begriffsliste gilt der Kfz-Klimaanlage und ist anzupassen |
 
+## Neues Projekt aus diesem Ordner
+
+1. Den Ordner ohne `.git/` und ohne erzeugte PDFs kopieren, z. B. nach `kfz-klima`.
+2. Im neuen Ordner `git init` ausführen.
+3. Logo, QR-Code und Autor austauschen (siehe unten).
+4. Rechte anpassen: In `LICENSE-MIT` bleibt die Copyright-Zeile von Jan Unger für den übernommenen Code stehen, die eigene kommt dazu. `LIZENZ.md`, `DRITTLIZENZEN.md` und `docs/nutzungsrechte.md` auf das neue Projekt umschreiben.
+5. `make docs/testnotiz.pdf` bauen und das PDF ansehen.
+
+## Logo und QR-Code
+
+Seite 1 trägt links vor dem Titel das Logo und unten rechts den QR-Code. Beide gehören zu Jan Unger; bei einem anderen Projekt austauschen:
+
+| Datei oder Makro | Inhalt |
+|:--|:--|
+| `latex/logo-jan-rund-klein.pdf` | Logo-Kleinform als Vektor-PDF, erzeugt in `design/logo_github` |
+| `latex/qr-github-unger-robotics.pdf` | QR-Code mit Ruhezone, Quelle `qr-github-unger-robotics.svg` |
+| `\AmrBrandURL` in `latex/amr-notes-style.tex` | Linkziel des QR-Codes, steht auch in seinem Alternativtext |
+| `AUTOR` im `Makefile` | Autor in den PDF-Metadaten, wenn die Notiz kein `autor` hat |
+
+Am einfachsten die Dateien unter gleichem Namen ersetzen. Neue Dateinamen stehen in den `\includegraphics`-Zeilen des Styles. Die Module des QR-Codes beginnen 7,7 mm vom Papierrand; näher am Rand schneiden Drucker sie ab (§15).
+
+## Abgleich mit anderen Projekten
+
+Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027. [roboterarm](https://github.com/unger-robotics/roboterarm) hat noch die Fassung mit XeLaTeX, ohne Tagging und `make pruefen` (§20).
+
+Eine Änderung an den Werkzeugen zuerst hier an `docs/testnotiz.md` prüfen (`make -B docs/testnotiz.pdf`, PDF ansehen), dann übernehmen. Je Projekt verschieden sind `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile`.
+
 ## Lizenz
 
-Code (Makefile, Lua-Filter, Python-Helfer, Style, Skripte) unter MIT, Notizen und Grafiken unter CC BY 4.0. Logo und QR-Code sind ausgenommen, die Schriften in `latex/fonts/` haben eigene Lizenzen, die Texte liegen daneben. Einzelheiten in `LIZENZ.md`, die Lizenztexte in `LICENSE-MIT` und `LICENSE-CC-BY-4.0`.
+Code (Makefile, Lua-Filter, Python-Helfer, Style, Skripte) steht unter [MIT](LICENSE-MIT), Notizen und Grafiken stehen unter [CC BY 4.0](LICENSE-CC-BY-4.0). Logo und QR-Code sind ausgenommen, die Schriften in `latex/fonts/` haben eigene Lizenzen, die Texte liegen daneben.
 
-[Geltungsbereiche und Ausnahmen](LIZENZ.md) · [MIT](LICENSE-MIT) · [CC BY 4.0](LICENSE-CC-BY-4.0) · [Nutzungsrechte](docs/nutzungsrechte.md) · [Drittlizenzen und KI-Mitwirkung](DRITTLIZENZEN.md)
+[Geltungsbereiche und Ausnahmen](LIZENZ.md) · [Nutzungsrechte](docs/nutzungsrechte.md) · [Drittlizenzen und KI-Mitwirkung](DRITTLIZENZEN.md)
