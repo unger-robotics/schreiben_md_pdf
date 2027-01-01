@@ -10,12 +10,14 @@ fehlen, noch einen Dateipfad als Alternativtext. Das prüft dieses Skript selbst
   - Titel, Autor und Sprache stehen in den Metadaten
   - jede Überschrift der Notiz steht mit ihrem Wortlaut in der Struktur
   - das Inhaltsverzeichnis hat Einträge
+  - keine TrueType-Schrift enthält eine Glyphe aus Nullbytes (Acrobat, §21)
 Umgebungsvariable VERAPDF: Pfad zu verapdf, falls es nicht im PATH liegt.
 """
 import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import unicodedata
@@ -150,6 +152,42 @@ def fehlende_ueberschriften(md, pdf):
     return fehlt
 
 
+def nullglyphen(ttf):
+    """Nummern der Glyphen, die Daten haben, aber nur Nullbytes (§21)"""
+    tabelle = {}
+    for i in range(struct.unpack(">H", ttf[4:6])[0]):
+        name, _, lage, laenge = struct.unpack(">4sIII", ttf[12 + 16 * i:28 + 16 * i])
+        tabelle[name] = ttf[lage:lage + laenge]
+    anzahl = struct.unpack(">H", tabelle[b"maxp"][4:6])[0] + 1
+    if struct.unpack(">h", tabelle[b"head"][50:52])[0]:
+        loca = struct.unpack(f">{anzahl}I", tabelle[b"loca"][:4 * anzahl])
+    else:
+        loca = [2 * x for x in struct.unpack(f">{anzahl}H", tabelle[b"loca"][:2 * anzahl])]
+    return [i for i, (von, bis) in enumerate(zip(loca, loca[1:]))
+            if bis > von and not any(tabelle[b"glyf"][von:bis])]
+
+
+def schriftfehler(pdf, werte):
+    """Eingebettete TrueType-Schriften, die Acrobat beim Öffnen bemängelt (§21)"""
+    fehler = []
+    for w in werte:
+        if w.get("/Type") != "/FontDescriptor" or "/FontFile2" not in w:
+            continue
+        name = str(w.get("/FontName", "")).lstrip("/")
+        nummer = str(w["/FontFile2"]).split(" ")[0]
+        ttf = subprocess.run(["qpdf", f"--show-object={nummer}", "--filtered-stream-data", pdf],
+                             capture_output=True).stdout
+        try:
+            glyphen = nullglyphen(ttf)
+        except (struct.error, KeyError):
+            fehler.append(f"Schrift {name} ist nicht lesbar")
+            continue
+        if glyphen:
+            fehler.append(f"Schrift {name}: Glyphe {', '.join(map(str, glyphen))} besteht aus "
+                          "Nullbytes, Acrobat meldet beim Öffnen einen Fehler (§21)")
+    return fehler
+
+
 def eigene_pruefung(pdf):
     """(Verstöße, Hinweise) aus Struktur und Metadaten"""
     fehler, hinweise = [], []
@@ -177,6 +215,7 @@ def eigene_pruefung(pdf):
     arten = {e["/S"] for e in elemente}
     if "/TOC" in arten and "/TOCI" not in arten:
         fehler.append("Inhaltsverzeichnis ist leer")
+    fehler += schriftfehler(pdf, werte)
 
     katalog = next((w for w in werte if w.get("/Type") == "/Catalog"), {})
     if not text(katalog.get("/Lang")):

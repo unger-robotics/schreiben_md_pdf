@@ -1,15 +1,17 @@
 # Herkunft und Drittlizenzen · schreiben_md_pdf
 
-[Projektlizenz](LICENSE) · [Nutzungsrechte](docs/nutzungsrechte.md) · Stand 31.12.2026
+[Projektlizenz](LICENSE) · [Nutzungsrechte](docs/nutzungsrechte.md) · Stand 01.01.2027
 
 ## Schriften im Satz
 
 | Dateien in `latex/fonts` | Originalbedingungen |
 |---|---|
 | JetBrains Mono | [SIL OFL 1.1](latex/fonts/OFL-JetBrainsMono.txt) |
-| Oswald | [SIL OFL 1.1](latex/fonts/OFL-Oswald.txt) |
+| Oswald, Regular und SemiBold geändert | [SIL OFL 1.1](latex/fonts/OFL-Oswald.txt) |
 | DejaVu Sans und Serif | [DejaVu mit Bitstream Vera und Arev](latex/fonts/LICENSE-DejaVu.txt) |
 | TeX Gyre Pagella | [GUST Font License](latex/fonts/GUST-FONT-LICENSE-TeXGyre.txt) |
+
+In `Oswald-Regular.ttf` und `Oswald-SemiBold.ttf` hat das Leerzeichen seit dem 01.01.2027 eine unsichtbare Kontur aus einem Punkt, damit Acrobat die eingebettete Schrift lesen kann ([BUILD-HINWEISE §21](latex/BUILD-HINWEISE.md)). Alle anderen Glyphen entsprechen dem Original. Auch die geänderten Dateien stehen unter der SIL OFL 1.1.
 
 Beim Weitergeben der Vorlagen mit Fonts auch die jeweiligen Texte beilegen. Eingebettete Fonts und fremde Zitate behalten ihre Bedingungen. Die Textlizenz eines gesetzten Werkes wird vom jeweiligen Autor festgelegt.
 

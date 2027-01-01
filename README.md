@@ -101,7 +101,7 @@ make clean                          # erzeugte PDFs löschen
 make -C latex                       # Farbdesign-Blatt AMR-Dashboard-Farbdesign.pdf bauen
 ```
 
-Die PDFs sind nach PDF/UA-2 barrierefrei ausgezeichnet und nach PDF/A-4f archivfest. `make pruefen` bricht ab, wenn ein PDF eine der beiden Normen verletzt, ein Alternativtext fehlt, eine Überschrift in der Struktur fehlt oder das Inhaltsverzeichnis leer ist. Eine Notiz ohne Zwischenüberschriften bekommt kein Inhaltsverzeichnis.
+Die PDFs sind nach PDF/UA-2 barrierefrei ausgezeichnet und nach PDF/A-4f archivfest. `make pruefen` bricht ab, wenn ein PDF eine der beiden Normen verletzt, ein Alternativtext fehlt, eine Überschrift in der Struktur fehlt, das Inhaltsverzeichnis leer ist oder Acrobat eine eingebettete Schrift nicht lesen könnte (§21). Eine Notiz ohne Zwischenüberschriften bekommt kein Inhaltsverzeichnis.
 
 `make` läuft immer im Root. Die erzeugten PDFs stehen in `.gitignore`, versioniert werden nur die Quellen.
 
@@ -130,7 +130,7 @@ Werkzeuge zum Prüfen, nicht im Build:
 
 | Datei | Zweck |
 |:--|:--|
-| `latex/pruefen.py` | PDF/UA-2, PDF/A-4f, Alternativtexte, Metadaten, Überschriften und Inhaltsverzeichnis prüfen; Aufruf über `make pruefen` |
+| `latex/pruefen.py` | PDF/UA-2, PDF/A-4f, Alternativtexte, Metadaten, Überschriften, Inhaltsverzeichnis und eingebettete Schriften prüfen; Aufruf über `make pruefen` |
 | `latex/linkziele.py` | interne Links eines PDF prüfen: `qpdf --json=2 --json-key=qpdf docs/<ordner>/<notiz>.pdf \| python3 latex/linkziele.py` |
 | `latex/wortzaehlung.py` | Begriffe zählen; liest nur `*.md` im Root, die Begriffsliste gilt der Kfz-Klimaanlage und ist anzupassen |
 

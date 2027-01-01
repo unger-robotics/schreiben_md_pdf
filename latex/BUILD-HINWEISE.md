@@ -49,6 +49,7 @@ und, wo möglich, **Prüfen**.
 | 18 | KI-Zeile im Titelblock                  | Regel                    | `kisymbol.lua`, `callouts.lua`, Style          |
 | 19 | Satz-Feinheiten (Titel, Formel, Literatur, Inline-Code, Kasten) | Layout | `feinsatz.lua`, Style                  |
 | 20 | LuaLaTeX und Tagging (PDF/UA-2, PDF/A-4f) | Abbruch / stiller Fehler | Makefile, Style, `querformat.lua`, `cidmap.py`, `pruefen.py` |
+| 21 | Acrobat kann Oswald nicht entnehmen     | Meldung in Acrobat       | `fonts/Oswald-Regular.ttf`, `fonts/Oswald-SemiBold.ttf`, `pruefen.py` |
 
 „Stiller Fehler“ heißt: kein Abbruch, keine Warnung, der Fehler zeigt sich nur
 im PDF.
@@ -859,8 +860,9 @@ anderer Ort von veraPDF geht als `VERAPDF=/pfad/verapdf`. Geprüft wird:
 - Jede Überschrift der Notiz steht mit ihrem Wortlaut in der Struktur. Enthält sie
   eine Formel, zählt nur ihre Anzahl.
 - Das Inhaltsverzeichnis hat Einträge (§19).
+- Keine eingebettete TrueType-Schrift enthält eine Glyphe aus Nullbytes (§21).
 
-Die letzten vier Punkte meldet veraPDF nicht oder nicht verlässlich. Den Strukturbaum
+Die letzten fünf Punkte meldet veraPDF nicht oder nicht verlässlich. Den Strukturbaum
 zeigt `pdfinfo -struct-text <notiz>.pdf`. Ob eine Beschreibung zur Grafik passt und die
 Lesereihenfolge stimmt, prüft nur ein Mensch.
 
@@ -874,3 +876,55 @@ Lesereihenfolge stimmt, prüft nur ein Mensch.
   MathML zu U+FFFD (§5). Zeichen direkt setzen, Abstände mit `\kern`.
 - **Code:** `pdfinfo -struct-text` zeigt zwischen zwei Farben kein Leerzeichen
   (`raiseValueError`), weil im PDF nur ein Abstand steht. Die Vorschau ergänzt es.
+
+## 21. Acrobat: „Die eingebettete Schrift … konnte nicht entnommen werden“
+
+**Symptom:** Beim Öffnen einer Notiz meldet Adobe Acrobat (macOS) „Die eingebettete
+Schrift ‚ENDTGW+Oswald-Regular‘ konnte nicht entnommen werden. Einige Zeichen werden
+möglicherweise nicht korrekt angezeigt bzw. gedruckt.“ Nach „OK“ sieht Seite 1 richtig
+aus. Der Build und veraPDF melden nichts.
+
+**Ursache:** Mit Tagging setzt LuaLaTeX zwischen die Wörter echte Leerzeichen (§20).
+Das Leerzeichen in Oswald (Glyphe 700) hat in der Schriftdatei 0 Byte, LuaLaTeX bettet
+dafür 12 Nullbytes ein: eine Glyphe mit Daten, aber ohne Kontur. Daran stört sich
+Acrobat. Es nennt die zuerst gesetzte Schrift, hier Oswald SemiBold im Titel; sie
+heißt in der Schriftdatei ebenfalls „Oswald-Regular“.
+
+Geprüft am 01.01.2027 mit TeX Live 2026:
+
+| Fassung | Meldung in Acrobat |
+|:------------------------------------------------------|:-----------|
+| Oswald mit Tagging | ja |
+| Oswald ohne Tagging, auch als PDF/A-4f | nein |
+| Oswald mit Tagging, ohne Leerzeichen (`\tagpdfsetup{activate/spaces=false}`) | nein |
+| TeX Gyre Pagella (OTF) mit Tagging | nein |
+| Testnotiz, im fertigen PDF nur die 12 Nullbytes entfernt | nein |
+| Testnotiz mit den geänderten Oswald-Dateien | nein |
+
+Nicht die Ursache sind der gleiche Name aller Oswald-Schnitte, `maxStackElements = 0`,
+die Prüfsumme in `head` und die Verweise in `cmap` auf weggefallene Glyphen.
+
+**Fix (`latex/fonts/Oswald-Regular.ttf`, `Oswald-SemiBold.ttf`):** Glyphe 700 hat jetzt
+eine Kontur mit einem einzigen Punkt bei (0, 0). Sie zeichnet nichts, die Breite bleibt
+gleich, und LuaLaTeX bettet sie unverändert ein. Der Eintrag in `glyf` lautet
+`0001 0000 0000 0000 0000 0000 0000 31` (hexadezimal): eine Kontur, Begrenzungsrahmen
+null, letzter Punkt 0, keine Anweisungen, ein Punkt auf der Kurve. Alle anderen Glyphen
+sind unverändert. `Oswald-Medium.ttf` und `Oswald-Bold.ttf` nutzt nur das
+Farbdesign-Blatt (XeLaTeX, ohne Tagging), sie sind im Original.
+
+**Die Reihenfolge der Tabellen in der Schriftdatei muss bleiben.** Wer die Datei beim
+Ändern neu sortiert, verschiebt das Kerning: LuaLaTeX las aus einer nur umsortierten
+Oswald SemiBold für „yg“ −0,17 pt statt −0,1 pt (Schriftgröße 10 pt), obwohl `GPOS`
+gleich war. Mit der ursprünglichen Reihenfolge stimmen die Breiten von 9216
+Zeichenpaaren je Schnitt mit dem Original überein.
+
+Die Leerzeichen abzuschalten ist keine Lösung: Ohne sie fehlen die Wortgrenzen, die ein
+Screenreader braucht.
+
+**Achtung beim Austausch der Schrift:** Eine neue Fassung von Oswald bringt den Fehler
+vermutlich zurück, die Änderung ist dann zu wiederholen. Andere TrueType-Schriften, die
+LuaLaTeX mit Leerzeichen einbettet, kann es genauso treffen (nicht geprüft). Schriften
+stehen nicht in `DEPS`, nach dem Austausch also `make -B`.
+
+**Prüfen:** `make pruefen` meldet „Glyphe 700 besteht aus Nullbytes“ (`nullglyphen` in
+`pruefen.py`). Ob Acrobat still bleibt, zeigt nur das Öffnen in Acrobat.
