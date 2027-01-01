@@ -150,9 +150,9 @@ Am einfachsten die Dateien unter gleichem Namen ersetzen. Neue Dateinamen stehen
 
 ## Abgleich mit anderen Projekten
 
-Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027. [roboterarm](https://github.com/unger-robotics/roboterarm) hat noch die Fassung mit XeLaTeX, ohne Tagging und `make pruefen` (§20).
+Die Werkzeuge in `latex/` (Lua-Filter, Python-Helfer, Style, Code-Theme, Schriften, Logo und QR-Code) sind gleich mit dem Repository [logo](https://github.com/unger-robotics/logo), abgeglichen am 01.01.2027.
 
-Eine Änderung an den Werkzeugen zuerst hier an `docs/testnotiz.md` prüfen (`make -B docs/testnotiz.pdf`, PDF ansehen), dann übernehmen. Je Projekt verschieden sind `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile`.
+Jede Änderung an Werkzeugen, Build oder Schreibregeln muss auch in `logo` erfolgen: zuerst hier an `docs/testnotiz.md` prüfen (`make -B docs/testnotiz.pdf`, PDF ansehen), dann dort übernehmen und das Datum des Abgleichs in beiden Repositorys nachtragen. `BUILD-HINWEISE.md`, `SCHREIB-HINWEISE.md`, `literatur.bib`, `latex/Makefile` und das Root-`Makefile` dürfen je Projekt abweichen; dort die Änderung sinngemäß übernehmen.
 
 ## Lizenz
 

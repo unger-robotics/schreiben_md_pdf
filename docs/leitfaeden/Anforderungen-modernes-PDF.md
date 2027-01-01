@@ -16,7 +16,7 @@ verwandt: ["[[Normen-Schaltplaene-Kfz-Robotik]]", "[[Quellen-angeben-Kfz-Robotik
 
 Ein modernes PDF ist Ende 2026 eine Datei nach PDF 2.0, die zugleich PDF/UA-2 (barrierefrei) und PDF/A-4 (archivfest) erfüllt. Sie sieht aus wie bisher, enthält aber zusätzlich eine lesbare Struktur: Überschriften, Listen, Tabellen, Formeln und Bilder sind als solche ausgezeichnet.
 
-Alle 15 Notizen erfüllen PDF/UA-2 und PDF/A-4f, soweit veraPDF das prüfen kann, und behalten ihren AMR-Stil (Claude 2027, Messreihe 7). Das Tagging ist für jede Notiz eingeschaltet, `make pruefen` bricht bei einem Verstoß ab. Text erreicht einen Kontrast von 4,5:1. Die Vorlesereihenfolge ist technisch geprüft, angehört ist sie noch nicht (A8). Der Abgleich mit `roboterarm` steht aus (A10).
+Alle 15 Notizen erfüllen PDF/UA-2 und PDF/A-4f, soweit veraPDF das prüfen kann, und behalten ihren AMR-Stil (Claude 2027, Messreihe 7). Das Tagging ist für jede Notiz eingeschaltet, `make pruefen` bricht bei einem Verstoß ab. Text erreicht einen Kontrast von 4,5:1. Die Vorlesereihenfolge ist technisch geprüft, angehört ist sie noch nicht (A8).
 
 ## Was dazugehört
 
@@ -118,7 +118,7 @@ Auswahl und Rang [KI-Ergänzung]. „Muss“ gilt für die Abnahme, „Soll“ f
 | A7 | Soll | Text erreicht einen Kontrast von 4,5:1. | jede Textfarbe gegen ihre Fläche im Seitenbild gemessen |
 | A8 | Soll | Die Lesereihenfolge stimmt auch beim Vorlesen. | Ausgabe der Vorschau für VoiceOver auslesen, Testnotiz einmal anhören |
 | A9 | Soll | `README.md` und `BUILD-HINWEISE.md` nennen LuaLaTeX, veraPDF und die neuen Fehlerbilder. | Abschnitte vorhanden |
-| A10 | Soll | Die Repositorys `logo` und `roboterarm` bekommen denselben Stand. | Werkzeuge in `latex/` gleich |
+| A10 | Soll | Das Repository `logo` bekommt denselben Stand. | Werkzeuge in `latex/` gleich |
 
 Nicht gefordert sind digitale Signatur, Herkunftsnachweis nach C2PA, Formulare und PDF/X für die Druckerei [KI-Ergänzung]. Keiner dieser Punkte hilft beim Lesen oder Archivieren einer Notiz.
 
@@ -128,7 +128,7 @@ Nicht gefordert sind digitale Signatur, Herkunftsnachweis nach C2PA, Formulare u
 2. Die Bausteine aus der Tabelle oben beheben (A2). Erledigt am 01.01.2027.
 3. Alternativtexte und Metadaten ergänzen (A3, A4). Erledigt am 01.01.2027.
 4. Seitenbild mit Tagging an den AMR-Stil angleichen, `#####` absetzen, dann Tagging für alle Notizen einschalten und `make pruefen` einführen (A1, A5, A6). Erledigt am 01.01.2027.
-5. Kontrast, Vorlesetest und Abgleich der Repositorys (A7, A8, A10). Kontrast und Abgleich mit `logo` erledigt am 01.01.2027; offen sind das Anhören und `roboterarm`. Die Dokumentation (A9) ist mit Schritt 4 erledigt.
+5. Kontrast, Vorlesetest und Abgleich mit `logo` (A7, A8, A10). Kontrast und Abgleich erledigt am 01.01.2027; offen ist das Anhören. Die Dokumentation (A9) ist mit Schritt 4 erledigt.
 
 Der Rückweg bleibt offen: Ohne die beiden `pdfstandard`-Angaben bauen die Notizen ohne Tagging, auch Testnotiz und `vorlage.tex` mit XeLaTeX (Claude 2027, Messreihe 7).
 
@@ -142,7 +142,6 @@ Wer mit KI erzeugten Text veröffentlicht, um die Öffentlichkeit über Angelege
 
 - Das LaTeX-Projekt führt `titlesec`, `enumitem`, `tcolorbox` und `eso-pic` als teilweise, `caption` und `fvextra` als derzeit nicht verträglich (LaTeX Project 2026a). Die Korrekturen im Style greifen in den Ablauf dieser Pakete und in interne Befehle des Taggings ein; nach einer neuen TeX-Live-Fassung sind sie erneut zu prüfen.
 - Angehört ist noch nichts. Zu prüfen sind Aussprache und Verständlichkeit: Testnotiz in der Vorschau, die Grafiken darin in Adobe Acrobat (A8). Ob Acrobat in hervorgehobenem Code die Leerzeichen zwischen zwei Farben ergänzt, ist nicht geprüft.
-- `roboterarm` hat noch den alten Stand. In einer Kopie mit den neuen Werkzeugen bestehen alle 39 Notizen `make pruefen`; 22 Grafiken haben dort kein `<desc>` und bekommen ersatzweise die Bildunterschrift (Messreihe 8).
 - `qpdf` meldet seit dem Wechsel zu LuaLaTeX, auch ohne Tagging, einen doppelten Eintrag `/Group` bei eingebundenen PDF-Grafiken: Der Treiber `luatex.def` schreibt ihn zusätzlich zu dem der Grafik. veraPDF beanstandet das nicht.
 - Die Texte von ISO 32000-2, ISO 14289-2 und ISO 19005-4 sind nicht gelesen. Die Regeln stammen aus den Prüfprofilen von veraPDF.
 
